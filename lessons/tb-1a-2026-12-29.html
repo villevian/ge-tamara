@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Teacher’s Book · Tamara · 1A · 29 Dec</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#fafaf7;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #f0d47a}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#6b5200;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9a700;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#f0d47a;justify-self:end}.msg.m{background:#fafaf7}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.films>div{border:1px solid var(--line);border-top:4px solid var(--yellow);padding:14px 16px;background:#fff}.films h3{font-size:16px;font-weight:700}.films .fm{font-size:12.5px;color:var(--muted);margin:2px 0 8px}.films p{font-size:14px;line-height:1.5}.row s{color:#8a5a50}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main{max-width:980px!important}body.layout-horizontal .lesson-head,body.layout-horizontal .crumb{max-width:980px}main section{margin-bottom:44px;scroll-margin-top:20px}.section-head{align-items:center;flex-wrap:wrap}.section-head .btn{margin-left:auto;min-height:44px;background:#fff}.section-kind{letter-spacing:.04em}
+.stu{font-size:14.5px;line-height:1.65}.stu p{margin:6px 0}.ls{list-style:none}.ls li{background:#fafaf7;padding:9px 12px;margin-bottom:6px}.a{background:#ecfdf5;color:#047857;font-weight:600;padding:1px 5px}.stu s{color:#8a5a50}
+.script{margin-top:18px;border-left:4px solid var(--yellow);background:#fffdf4;padding:14px 18px;font-size:15px;line-height:1.6}.script h3{font-size:14px;margin-bottom:8px}.script p{margin:7px 0}.script .s{color:#2e5a40;font-style:italic;padding-left:18px}.script .n{background:#fff;border:1px dashed #f0d47a;padding:8px 12px;font-size:14px;color:#555}
+.plan{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;margin-bottom:40px}.plan td,.plan th{border:1px solid var(--line);padding:9px 12px;text-align:left}.plan th{background:var(--yellow-soft)}.plan a{color:var(--ink);font-weight:600}
+</style></head><body class="layout-horizontal"><nav class="crumb"><div class="crumb-left"><span>Teacher’s Book</span><span class="crumb-sep">›</span><span>Tamara</span><span class="crumb-sep">›</span><span class="crumb-current">1A In class</span></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1A</span><span class="lesson-tag-section">Tuesday 29 December · 11:00 Kyiv · 60 min</span></div><h1 class="lesson-title">What kind of things are you into?</h1><p class="hwlead">Flipped lesson. Tamara has done the listening, the rules and the words at home. In class she speaks: you ask, she tells, compares, disagrees and decides.</p></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">By the end she can:</div><ul><li class="active">talk about her tastes, then and now</li><li>explain when would is not possible</li><li>choose between disturb and distract</li><li>disagree politely and agree on one film</li></ul></aside></header>
+<main><table class="plan"><tr><th>Time</th><th>What you do</th><th>Homework it builds on</th></tr><tr><td>0–5</td><td><a href="#t0">Hello and her questions</a></td><td>7C</td></tr><tr><td>5–15</td><td><a href="#t1">Then and now</a></td><td>7A, 7B</td></tr><tr><td>15–25</td><td><a href="#t2">Used to or would?</a></td><td>3B, 4A</td></tr><tr><td>25–32</td><td><a href="#t3">Close words</a></td><td>5A</td></tr><tr><td>32–42</td><td><a href="#t4">Disagree politely</a></td><td>new in class</td></tr><tr><td>42–55</td><td><a href="#t5">Film club</a></td><td>2B, 5A</td></tr><tr><td>55–60</td><td><a href="#t6">One minute, no notes</a></td><td>everything</td></tr></table><section id="t0"><div class="section-head"><span class="section-kind">0–5</span><h2 class="section-sub"><b>Hello and her questions</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/bp-admin/" target="_blank" rel="noopener">▶ Her homework in the admin</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">0</span><div class="ex-instr">Before the first task<span class="ex-tip">Outcome: she knows where the lesson is going, and you know what to focus on.</span></div></div><div class="stu"><p>Nothing on the screen yet. Have her homework open in another tab: step 7 has her list and her questions.</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Hi Tamara! How are you? How was your weekend?</p><p class="s">Tamara: Good, thanks… (a short answer)</p><p><b>T:</b> First of all, thank you for your patience on Saturday. Today everything works, and we won’t spend time on listening, because you’ve already done it at home.</p><p><b>T:</b> So here’s the plan. First we talk about your list, then we look at two small but important differences, and at the end we choose a film together. By the end you’ll be able to talk about your tastes, then and now, and disagree with me politely.</p><p><b>T:</b> Before we start: what was easy at home, and what was still not clear?</p><p class="s">Tamara: Easy: the words. Not clear: would and used to… (or her own question)</p><p class="n"><b>If she asks about would / used to:</b> “Great question, that’s our second task. Let’s keep it for ten minutes.” Answer anything else in one or two sentences now.</p><p class="n"><b>If she hasn’t done the homework:</b> open steps 3 and 7 together, do 3A aloud in three minutes, and let her name three titles without writing. Then go on as planned.</p></div></article></section><section id="t1"><div class="section-head"><span class="section-kind">5–15</span><h2 class="section-sub"><b>Step 1 · Then and now</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#1" target="_blank" rel="noopener">▶ Open step 1</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">1A</span><div class="ex-instr">Tell me about the three things from your list. I’ll ask two questions about each. Then we swap.<span class="ex-tip">5 minutes. Outcome: she uses homework phrases about her own life, without reading.</span></div></div><div class="stu"><p><b>Example:</b> “When I was ten, I <span class="a">used to watch</span> The Snow Queen every winter. I <span class="a">would sit</span> on the floor right in front of the TV. These days I <span class="a">hardly ever</span> watch cartoons, but that one still gives me goosebumps.”</p><p><b>Her answer:</b> <span class="a">open. Listen for one phrase about the effect (it kept me…, it cracked me up, I cried my eyes out) and one habit form</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Open step 1. You’ve got your list, so tell me: what’s the one you loved? What did it do to you?</p><p class="s">Tamara: I loved Harry Potter. It kept me on the edge of my seat…</p><p><b>T:</b> Oh, nice. And how often do you go back to it?</p><p class="s">Tamara: I tend to watch it every winter.</p><p><b>T:</b> Would you recommend it to somebody who’s never seen it? Why?</p><p class="s">Tamara: Yes, because…</p><p><b>T:</b> Now the one you didn’t like. What went wrong?</p><p class="s">Tamara: It fell flat. / It was over the top.</p><p><b>T:</b> And the one from your childhood? Tell me when and where you used to watch it.</p><p class="s">Tamara: When I was a child, we used to… We would…</p><p><b>T:</b> My turn. Ask me two questions about mine. When I was little, I used to watch The Snow Queen every winter…</p><p class="s">Tamara: Did you use to watch it alone? Would you watch it again?</p><p class="n"><b>If she says only “it was good”:</b> “Good how? What did it do to you?” Wait three seconds. If nothing comes, point at the word list at the top of the page.</p><p class="n"><b>If she says “I was watching it every winter”:</b> repeat it back naturally: “Ah, you used to watch it every winter!” Don’t stop the story. Write it down for the end.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">1B</span><div class="ex-instr">How have your habits changed? Choose two topics. Say how it was, how it is now and why it changed.<span class="ex-tip">5 minutes. Outcome: past and present habits in one connected answer, with a reason.</span></div></div><div class="stu"><p>Topics: films · music · reading · food · family evenings</p><p><b>Sample:</b> <span class="a">I used to read a book a week. These days I tend to fall asleep after two pages, because I’m exhausted in the evening.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now let’s go wider. Films, music, reading, food, family evenings: which two have changed the most for you?</p><p class="s">Tamara: Reading and food.</p><p><b>T:</b> Okay, reading. How was it before?</p><p class="s">Tamara: I used to read a lot. I would read at night…</p><p><b>T:</b> And these days?</p><p class="s">Tamara: These days I hardly ever… / I tend to…</p><p><b>T:</b> And why did it change? What happened?</p><p class="s">Tamara: Because…</p><p><b>T:</b> Interesting! Same question about food. You’ve lived in Sweden for sixteen years. What did you use to eat, and what do you tend to eat now?</p><p class="s">Tamara: We used to… Now we tend to…</p><p class="n"><b>Listen for present simple:</b> “she lives, he has, I tend to”. This is her pattern from 26 December. If she says “I’m living in Sweden”, ask: “Is it temporary?” She’ll correct it herself.</p></div></article></section><section id="t2"><div class="section-head"><span class="section-kind">15–25</span><h2 class="section-sub"><b>Step 2 · Used to or would?</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#2" target="_blank" rel="noopener">▶ Open step 2</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">2A</span><div class="ex-instr">Can you use would here? If yes, write the sentence with would. If not, write no and tell me why.<span class="ex-tip">6 minutes. Outcome: she can explain when would is impossible.</span></div></div><div class="stu"><p><b>In the box:</b> We <span class="a">used to spend</span> every summer at my uncle’s house. He <span class="a">would wake</span> us up at six, and we <span class="a">would run</span> to the lake. There <span class="a">used to be</span> an old boat there. I <span class="a">used to love</span> it.</p><ul class="ls"><li>a) My grandmother used to read to us every evening. → <span class="a">My grandmother would read to us every evening.</span></li><li>b) I used to believe in Father Frost. → <span class="a">no: believe is a state</span></li><li>c) There used to be a video shop on our street. → <span class="a">no: be is a state</span></li><li>d) My brother used to hide the remote control. → <span class="a">My brother would hide the remote control.</span></li><li>e) She used to hate black-and-white films. → <span class="a">no: hate is a state</span></li><li>f) We used to order pizza and argue about the film. → <span class="a">We would order pizza and argue about the film.</span></li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> At home you explained why “I would have a dog” is wrong. Say it again for me in one sentence.</p><p class="s">Tamara: Because have is a state, not an action.</p><p><b>T:</b> Exactly. Now read the story in the green box. Which form opens the story?</p><p class="s">Tamara: Used to.</p><p><b>T:</b> And what comes next, when we already know it’s the past?</p><p class="s">Tamara: Would.</p><p><b>T:</b> Right. That’s how people really tell stories: used to opens the door, would walks in. Now look at a). Can I use would?</p><p class="s">Tamara: Yes. She did it every evening.</p><p><b>T:</b> Good. Do the others, and tell me why each time.</p><p class="s">Tamara: b) no, believe is a state… c) no… d) yes…</p><p class="n"><b>If she isn’t sure:</b> “Can you count it? How many times did your brother hide it?” If you can count it, would is possible. You can’t count believing or hating.</p><p class="n"><b>If she asks “So is used to always correct?”</b> Yes, for past habits and states. Would is a choice, not a must. It just makes a story sound more natural.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">2B</span><div class="ex-instr">Continue the story aloud: three sentences with would and one with used to for a state.<span class="ex-tip">4 minutes. Outcome: both forms in one natural story.</span></div></div><div class="stu"><p>“When I was a child, we used to celebrate New Year at my grandmother’s flat. She <span class="a">would cook for two days. My cousins would come early, and we would hide under the table. I used to believe that Father Frost came through the balcony.</span>”</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now you’re the storyteller. I’ll start: when I was a child, we used to celebrate New Year at my grandmother’s flat. She would… Go on.</p><p class="s">Tamara: She would cook… We would… I used to love…</p><p><b>T:</b> Lovely. And how do you tend to celebrate it now, in Sweden?</p><p class="s">Tamara: Now we tend to…</p><p class="n"><b>If she goes into past simple all the time:</b> that’s correct English too. Say: “All true! Now make it sound like it happened every year.”</p></div></article></section><section id="t3"><div class="section-head"><span class="section-kind">25–32</span><h2 class="section-sub"><b>Step 3 · Close words</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#3" target="_blank" rel="noopener">▶ Open step 3</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">3A</span><div class="ex-instr">Write the right form of disturb or distract. In e) and f), use the verb in brackets.<span class="ex-tip">4 minutes. Outcome: she chooses by meaning: attention, peace or a feeling.</span></div></div><div class="stu"><ul class="ls"><li>a) I put my phone in another room because it <span class="a">distracts</span> me when I read.</li><li>b) Please don’t <span class="a">disturb</span> Dad. He worked all night and now he’s asleep.</li><li>c) Sorry, what did you say? I got <span class="a">distracted</span> by the cat.</li><li>d) I was really <span class="a">disturbed</span> by the way he spoke to the child. I thought about it all evening.</li><li>e) My son was so <span class="a">gripped</span> (grip) that he didn’t hear me calling.</li><li>f) It was a long, <span class="a">boring</span> (bore) meeting, so I started drawing.</li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> On Saturday you asked a really good question about disturb. Let’s finish it. If my phone rings and I lose my idea, am I distracted or disturbed?</p><p class="s">Tamara: Distracted.</p><p><b>T:</b> Yes, it took my attention. And if somebody wakes me up at five?</p><p class="s">Tamara: Disturbed.</p><p><b>T:</b> Right, that’s my peace. Now do a) to f). Before each one, ask yourself: attention or peace?</p><p class="s">Tamara: a) distracts… b) disturb…</p><p><b>T:</b> Look at c) and f). Why distracted with -ed, but boring with -ing?</p><p class="s">Tamara: Because I feel distracted, and the meeting is boring.</p><p class="n"><b>If she writes “distracting” in c):</b> “Is the cat’s effect on you, or are you the problem now?” Smile. She’ll change it to -ed.</p><p class="n"><b>Nuance if she asks:</b> “Sorry to disturb you” is polite and formal, for example at an office door. “Don’t distract me” is what you say to your son when you’re working.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">3B</span><div class="ex-instr">What distracts you most when you watch a film at home? What do you do when you don’t want anybody to disturb you?<span class="ex-tip">3 minutes. Outcome: the two words move into her own life.</span></div></div><div class="stu"><p><span class="a">Open. e.g. My phone distracts me, so I leave it in the kitchen. When I don’t want anybody to disturb me, I put my headphones on.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> And in real life? What distracts you most when you watch a film at home?</p><p class="s">Tamara: My phone / the cat distracts me.</p><p><b>T:</b> And when you really don’t want anybody to disturb you, what do you tend to do?</p><p class="s">Tamara: I tend to…</p><p class="n">Keep it short: two minutes. If she’s talking well, let her talk and take a minute from step 4.</p></div></article></section><section id="t4"><div class="section-head"><span class="section-kind">32–42</span><h2 class="section-sub"><b>Step 4 · Disagree politely</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#4" target="_blank" rel="noopener">▶ Open step 4</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">4A</span><div class="ex-instr">B is too direct. Say the same thing politely, then write your best version.<span class="ex-tip">6 minutes. Outcome: she has two or three softening phrases that feel like her own.</span></div></div><div class="stu"><ul class="ls"><li>a) A: We watched three musicals last weekend! B: <s>I don’t like musicals. They’re too long.</s> → <span class="a">Yeah? To be honest, I’m not that keen on musicals. They’re a bit long for my liking.</span></li><li>b) A: “Dragon Kings 5” is the best film of the year. B: <s>It was bad. The ending was over the top.</s> → <span class="a">The effects were OK, I suppose, but the ending was a bit over the top for my liking.</span></li><li>c) A: Let’s watch a horror film tonight. B: <s>No. Horror films are disturbing.</s> → <span class="a">Horror’s not really my kind of thing, to be honest. I find it a bit disturbing.</span></li></ul><p>Other polite versions are fine too.</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Imagine I say: I love reality shows! And you say: They’re stupid. How do I feel?</p><p class="s">Tamara: Bad. / Hurt.</p><p><b>T:</b> In English we usually soften it. Look at the four phrases on the left. Which one do you like best?</p><p class="s">Tamara: Not really my kind of thing.</p><p><b>T:</b> Great, use it. Read a). B says: I don’t like musicals. How can you say it more softly?</p><p class="s">Tamara: To be honest, I’m not that keen on musicals…</p><p><b>T:</b> Perfect. First say it, then write it. Now b): find one good thing first.</p><p class="s">Tamara: The effects were OK, I suppose, but…</p><p class="n"><b>If she forgets “a bit”:</b> “Long, or a bit long? Which one is softer?”</p><p class="n"><b>Voice matters:</b> a flat “It’s OK” can sound rude. Model it with your voice going up on “OK”, and let her copy you once.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">4B</span><div class="ex-instr">Quick fire. I say it, you disagree politely in five seconds. Don’t use the same phrase twice in a row.<span class="ex-tip">4 minutes. Outcome: polite disagreement without preparation.</span></div></div><div class="stu"><p>You read the six sentences. She doesn’t see them.</p><ul class="ls"><li>Herring under a fur coat is the best salad in the world. → <span class="a">It’s OK, I suppose, but it’s a bit heavy for my liking.</span></li><li>Christmas without snow is terrible. → <span class="a">To be honest, I don’t mind it.</span></li><li>Everybody should get up at five. → <span class="a">Hmm, that’s a bit early for my liking!</span></li><li>Books are always better than films. → <span class="a">Not always, to be honest. Some films are…</span></li><li>Cats are boring. → <span class="a">Really? I’m not sure about that, to be honest.</span></li><li>We should watch only black-and-white films. → <span class="a">They’re not really my kind of thing, I’m afraid.</span></li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now fast! I say something, and you disagree politely. Five seconds. Ready? Herring under a fur coat is the best salad in the world.</p><p class="s">Tamara: It’s OK, I suppose, but…</p><p><b>T:</b> Everybody should get up at five!</p><p class="s">Tamara: That’s a bit early for my liking!</p><p><b>T:</b> Cats are boring.</p><p class="s">Tamara: Really? To be honest…</p><p class="n">Keep the speed and have fun. Don’t correct grammar here, only listen to whether it sounds polite.</p></div></article></section><section id="t5"><div class="section-head"><span class="section-kind">42–55</span><h2 class="section-sub"><b>Step 5 · Film club</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#5" target="_blank" rel="noopener">▶ Open step 5</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">5A</span><div class="ex-instr">We’re watching a film together tonight, but we want different things. Suggest, disagree politely and find one film for both of us.<span class="ex-tip">9 minutes. Outcome: she suggests, gives reasons, disagrees and reaches a decision.</span></div></div><div class="stu"><p><b>Her role (she sees it):</b> tired, gets up at six, cried her eyes out last week, wants something light. She can say no to two films only.</p><p><b>Your role (only here):</b> you want something gripping. You can’t stand sad films, and you think comedies are often silly. You can also say no to two films only.</p><ul class="ls"><li>The Lighthouse Job: crime series, 6 episodes</li><li>Dad Can Dance: comedy, 1 h 35 min</li><li>Winter Dog: drama, 2 h 10 min</li><li>Dragon Kings 5: action, 2 h 40 min</li><li>Grandma Goes Surfing: feel-good film, 1 h 25 min</li><li>The Quiet Street: horror, 1 h 50 min</li></ul><p><b>Possible ending:</b> <span class="a">Grandma Goes Surfing (short and uplifting), or one episode of The Lighthouse Job</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> It’s eight in the evening, and we’re choosing a film for tonight. Read your role and the six films. Take one minute.</p><p class="n">Give her a real minute of silence.</p><p><b>T:</b> So, what are we watching? I’d love to see The Lighthouse Job. People say you can’t stop after one episode!</p><p class="s">Tamara: It sounds gripping, but to be honest, I have to get up at six…</p><p><b>T:</b> Fair enough. What about The Quiet Street? It keeps you on the edge of your seat.</p><p class="s">Tamara: Horror’s not really my kind of thing. How about Dad Can Dance?</p><p><b>T:</b> Hmm, it’s a bit silly for my liking, to be honest. Do you tend to like comedies?</p><p class="s">Tamara: Yes, I do, when I’m tired…</p><p><b>T:</b> Okay, so we both need to give up something. What’s most important for you tonight?</p><p class="s">Tamara: Something short and light.</p><p><b>T:</b> And I don’t want to fall asleep! So what’s our decision?</p><p class="s">Tamara: Let’s watch…</p><p class="n"><b>Don’t agree too fast.</b> Say no politely twice, so that she has to give reasons.</p><p class="n"><b>If she gets stuck:</b> “Tell me what it would do to us: crack us up, or make us cry?”</p><p class="n"><b>If she agrees with everything:</b> “Wait, you cried your eyes out last week. Are you sure about Winter Dog?”</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">5B</span><div class="ex-instr">Say what we chose and why. Include one thing you gave up and one thing you got.<span class="ex-tip">4 minutes. Outcome: she sums up a decision in past simple.</span></div></div><div class="stu"><p><span class="a">e.g. We chose Grandma Goes Surfing because it’s short and uplifting. I gave up my comedy, but at least I’ll be in bed by ten.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now tell me as if I were a friend who wasn’t there. What did you two choose, and why?</p><p class="s">Tamara: We chose… because… I gave up…, but…</p><p><b>T:</b> Great, that was a real negotiation!</p><p class="n">Listen for past simple: chose, gave up, got. It’s a finished story.</p></div></article></section><section id="t6"><div class="section-head"><span class="section-kind">55–60</span><h2 class="section-sub"><b>Step 6 · One minute, no notes</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1a-2026-12-29.html#6" target="_blank" rel="noopener">▶ Open step 6</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">6</span><div class="ex-instr">6A Talk for one minute: my evenings then and now. 6B What can you do better than an hour ago? 6C Write one phrase you want to use this week.<span class="ex-tip">5 minutes. Outcome: she hears what she did well and leaves with one phrase.</span></div></div><div class="stu"><p><span class="a">Open. A strong answer has used to, would, tend to or hardly ever, and one phrase about what a film or book did to her.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Last one. One minute, no notes: my evenings, then and now. I’ll just listen. Go!</p><p class="s">Tamara: I used to… I would… These days I tend to…</p><p class="n">Write down three good sentences and one thing to fix. Use her exact words.</p><p><b>T:</b> Your three best sentences were: … [read them]. And one small thing to fix: … Can you say that one again?</p><p class="s">Tamara: (says it correctly)</p><p><b>T:</b> What can you do better than an hour ago?</p><p class="s">Tamara: I know when I can use would…</p><p><b>T:</b> And which phrase are you taking with you this week?</p><p class="s">Tamara: Not really my kind of thing!</p><p><b>T:</b> Perfect. Your feedback and your next homework will be on your page. Thank you, Tamara, it was a pleasure. See you next time, bye!</p></div></article></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p></body></html>
