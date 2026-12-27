@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Teacher’s Book · Tamara · 1C</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#fafaf7;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #f0d47a}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#6b5200;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9a700;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#f0d47a;justify-self:end}.msg.m{background:#fafaf7}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ex-num{width:auto!important;min-width:34px;padding:0 9px;white-space:nowrap}
+.pic{margin:14px 0}.pic img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line)}.pic figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.read{font-size:15.5px;line-height:1.75;margin-top:10px}.read p{margin:0 0 12px}.read h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ql{margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.6}.ql li{margin-bottom:9px;padding-left:4px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:12px;font-size:14.5px;line-height:1.6}.two>div>div{padding:9px 12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.opt{min-height:40px;padding:6px 13px;border:1px solid #9aa5ad;background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}.opt[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow-dark);font-weight:700}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.mc{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.mc .opt b{margin-right:7px}input.hid{display:none}
+.kw{margin:4px 0;font-weight:700}.lines{margin-top:12px;font-size:15px}.ln{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.ln .ip{display:flex;gap:5px}.ln input.g{width:100px;min-height:38px;padding:4px 8px}.tk{width:40px;min-height:38px;border:1px solid #9aa5ad;background:#fff;font-size:16px;cursor:pointer}
+.wf{display:grid;grid-template-columns:1fr 130px;gap:4px 14px;align-items:center;margin-top:12px;font-size:15.5px;line-height:1.6}.wf .cap{font-weight:700;font-size:14px}.wf input.g,.cloze input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);min-height:36px;padding:2px 8px;font-size:15px;font-weight:600;font-family:inherit}.cloze{font-size:15.5px;line-height:2.5;margin-top:10px}.cloze p{margin-bottom:10px;line-height:2.5}.cloze b{margin:0 3px}
+.res{flex:1 1 100%;background:#fff;border:2px solid var(--yellow-dark);padding:18px 20px}.res h3{font-size:20px}.res table{border-collapse:collapse;margin-top:10px;font-size:14.5px}.res td{padding:6px 18px 6px 0}
+.box{border:1px solid var(--line);background:#fff;padding:14px 18px;margin-top:12px;font-size:14.5px;line-height:1.7}.quote{border-left:4px solid var(--yellow);padding:8px 16px;margin:12px 0;font-size:16px;font-style:italic;background:#fff}.quote span{display:block;font-size:13px;font-style:normal;color:var(--muted)}
+.opt:focus-visible,.tk:focus-visible{outline:3px solid var(--yellow-dark)}
+@media(max-width:700px){.pics,.two{grid-template-columns:1fr}.mc{grid-template-columns:28px 1fr 1fr}.mc .opt:nth-of-type(3){grid-column:2}.ln{grid-template-columns:28px 1fr}.ln .tx{grid-column:1/-1}.wf{grid-template-columns:1fr}.wf .cap{margin-bottom:8px}}
+
+main{max-width:980px!important}body.layout-horizontal .lesson-head,body.layout-horizontal .crumb{max-width:980px}main section{margin-bottom:44px;scroll-margin-top:20px}.section-head{align-items:center;flex-wrap:wrap}.section-head .btn{margin-left:auto;min-height:44px;background:#fff}.section-kind{letter-spacing:.04em}.exercise-card{margin-bottom:20px}
+.ow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px;font-size:14px;line-height:1.55}.ow>div{background:var(--yellow-soft);padding:11px 14px}.ow b{display:block;font-size:12.5px}
+.stu{font-size:14.5px;line-height:1.65}.stu p{margin:6px 0}.ls{list-style:none;padding:0}.ls li{background:#fafaf7;padding:9px 12px;margin-bottom:6px}.a{background:#ecfdf5;color:#047857;font-weight:600;padding:1px 5px}.stu img{max-width:240px;width:48%;height:auto;margin:6px 6px 0 0}
+.script{margin-top:18px;border-left:4px solid var(--yellow);background:#fffdf4;padding:14px 18px;font-size:15px;line-height:1.6}.script h3{font-size:14px;margin-bottom:8px}.script p{margin:7px 0}.script .s{color:#2e5a40;font-style:italic;padding-left:18px}.script .n{background:#fff;border:1px dashed #f0d47a;padding:8px 12px;font-size:14px;color:#555}
+.more{margin-top:14px;font-size:14px;line-height:1.55}.more .ls{margin-top:6px}.plan{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;margin-bottom:26px}.plan td,.plan th{border:1px solid var(--line);padding:9px 12px;text-align:left}.plan th{background:var(--yellow-soft)}.plan a{color:var(--ink);font-weight:600}.idea{background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 20px;margin-bottom:26px;font-size:15px;line-height:1.65}.idea p{margin:6px 0}
+@media(max-width:640px){.ow{grid-template-columns:1fr}}</style></head><body class="layout-horizontal"><nav class="crumb"><div class="crumb-left"><span>Teacher’s Book</span><span class="crumb-sep">›</span><span>Tamara</span><span class="crumb-sep">›</span><span class="crumb-current">1C</span></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1C</span><span class="lesson-tag-section">In class · 60 min</span></div><h1 class="lesson-title">In the picture</h1><p class="hwlead">The book lesson with all its exercises and paintings. Tamara has done the vocabulary, listening and grammar at home (3–5 and 7–10). In class she speaks (1, 2, 6, 11, 12).</p></div><aside class="lesson-outcomes"><div class="lesson-outcomes-label">By the end she can:</div><ul><li>explain what a picture shows and what it may mean</li><li>say how sure she is</li><li>choose between adjectives and adverbs</li><li>present a painting for two minutes</li></ul></aside></header>
+<main><div class="idea"><p><b>The idea of the lesson.</b> The book gives the content, and the class gives the voice. The paintings are only a reason: what she really learns is to guess politely and to hold a listener’s attention.</p><p><b>How to work with words (lexical approach).</b> Teach the phrase, not the word: write “driven <i>by curiosity</i>”, never just “driven”. When she uses a simpler word, don’t stop her. Say her sentence back with the better phrase and let her say it again. Keep a list of six to eight phrases she really needed, and send it with the feedback.</p></div><table class="plan"><tr><th>Time</th><th>What you do</th><th>Homework it builds on</th></tr><tr><td>0–3</td><td><a href="#t0">Hello and today’s plan</a></td><td>11C</td></tr><tr><td>3–11</td><td><a href="#t1">What is art?</a></td><td>new in class</td></tr><tr><td>11–20</td><td><a href="#t2">Who is he?</a></td><td>3, 4, 5</td></tr><tr><td>20–30</td><td><a href="#t3">You’re the guide</a></td><td>6, 7, 8</td></tr><tr><td>30–37</td><td><a href="#t4">Small words, big difference</a></td><td>9, 10</td></tr><tr><td>37–43</td><td><a href="#t5">Game: Fortunately, unfortunately</a></td><td>10</td></tr><tr><td>43–56</td><td><a href="#t6">Present a painting</a></td><td>11A, 11B</td></tr><tr><td>56–60</td><td><a href="#t7">My outcomes</a></td><td>the whole unit</td></tr></table><section id="t0"><div class="section-head"><span class="section-kind">0–3</span><h2 class="section-sub"><b>Hello and today’s plan</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/bp-admin/" target="_blank" rel="noopener">▶ Her answers in the admin</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">0</span><div class="ex-instr">Before the first task</div></div><div class="ow"><div><b>Outcome</b>She knows the goal and has asked her question.</div><div><b>Why we do it</b>A clear beginning saves time later.</div></div><div class="stu"><p>Keep her homework open. Look at step 2 (what she agreed with in exercise 4), step 5 (notes for her painting) and 11C (her questions).</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Hi Tamara! How’s it going? Did you give your phrase from last time a try? What was it, “the tip of the iceberg”?</p><p class="s">Tamara: Yes, I said… / No, I forgot!</p><p><b>T:</b> Good. Today we’re going to a gallery. You’ve already listened to the guide and done the grammar at home, so in class you’ll be the guide.</p><p><b>T:</b> By the end you’ll be able to describe any picture, say how sure you are, and present a painting to somebody who’s never seen it. Is there anything you’d like to ask before we start?</p><p class="s">Tamara: (her question from 11C)</p><p class="n"><b>If she hasn’t done the homework:</b> spend five minutes on step 2 of the homework together (exercise 4), and make the game in the middle of the lesson shorter.</p></div></article></section><section id="t1"><div class="section-head"><span class="section-kind">3–11</span><h2 class="section-sub"><b>What is art?</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#1" target="_blank" rel="noopener">▶ Open step 1</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">1</span><div class="ex-instr">Discuss what you think each quotation means. How far do you agree with each one? Explain why.</div></div><div class="ow"><div><b>Outcome</b>She explains an idea in her own words and says how far she agrees.</div><div><b>Why we do it</b>Quotations have no right answer, so she has to explain and defend her opinion.</div></div><div class="stu"><ul class="ls"><li>Modern art = I could do that + Yeah, but you didn’t. (Craig Damrauer)<br><span class="a">It may look easy, but the hard part is thinking of it.</span></li><li>Advertising is the greatest art form of the 20th century. (Marshall McLuhan)<br><span class="a">Adverts use art to sell, and they need very creative people.</span></li><li>Art is eternal, but life is short. (Evelyn de Morgan)<br><span class="a">Paintings live much longer than people.</span></li><li>The more minimal the art, the more maximum the explanation. (Hilton Kramer)<br><span class="a">If there’s almost nothing in the picture, somebody has to explain it.</span></li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> Let’s start with two words: modern art. What’s the first adjective that comes to your mind?</p><p class="s">Tamara: Strange. / Interesting.</p><p><b>T:</b> Why strange?</p><p class="s">Tamara: Because…</p><p><b>T:</b> Open step 1 and read the first quotation. What does he mean?</p><p class="s">Tamara: People say “I could do that”, but they didn’t have the idea.</p><p><b>T:</b> How far do you agree?</p><p class="s">Tamara: I agree up to a point, but…</p><p><b>T:</b> Which of the four do you like best?</p><p class="s">Tamara: Number…, because…</p><p><b>T:</b> I couldn’t disagree more with number two, to be honest. Adverts just want my money. Convince me!</p><p class="s">Tamara: But some adverts are really clever…</p><p class="n">You don’t need all four in detail. Two with a real discussion are enough.</p><p class="n"><b>Who they are, if she asks:</b> Damrauer is an artist, McLuhan was a Canadian philosopher of media, de Morgan was an English painter (1855–1919), Kramer was an American art critic.</p><p class="n"><b>Language to give:</b> “I agree up to a point”, “I see what he means, but…”.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>Have you ever stood in front of a picture and thought “I could do that”?</li><li>What’s the most beautiful advert you remember?</li><li>Would you hang a completely white painting at home? What if it were free?</li></ul></div></article></section><section id="t2"><div class="section-head"><span class="section-kind">11–20</span><h2 class="section-sub"><b>Who is he?</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#2" target="_blank" rel="noopener">▶ Open step 2</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">2–4</span><div class="ex-instr">Who might the character be? Which adjectives fit? Which sentence do you disagree with most?</div></div><div class="ow"><div><b>Outcome</b>She guesses and shows how sure she is.</div><div><b>Why we do it</b>Guessing politely is something she’ll need every day: about people, news and plans, not only about art.</div></div><div class="stu"><img src="img/friedrich-wanderer.jpg" alt=""><p><b>Who?</b> <span class="a">He could be an artist, an explorer, a rich traveller or simply somebody who’s trying to make sense of his life.</span></p><p><b>Adjectives from exercise 3:</b> <span class="a">bold, dramatic, atmospheric, ambiguous, open to interpretation</span></p><p><b>Exercise 4 has no fixed answers.</b> The phrases matter: <span class="a">must, obviously (sure) · could well (quite likely) · seems to, appears to, looks, I get the impression (that’s how it looks)</span></p><p><b>Exercise 5 (done at home):</b> <span class="a">1 well · 2 as if · 3 impression, looks · 4 obviously · 5 must, like · 6 seems</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Look at the painting in step 2. Who is this man?</p><p class="s">Tamara: He could be an artist.</p><p><b>T:</b> What makes you think so?</p><p class="s">Tamara: He looks as if he’s…</p><p><b>T:</b> Is it possible that he’s a politician?</p><p class="s">Tamara: He could well be, because he looks proud.</p><p><b>T:</b> Which three adjectives did you choose at home?</p><p class="s">Tamara: Dramatic, atmospheric…</p><p><b>T:</b> Is it realistic? Look at the rocks.</p><p class="s">Tamara: Yes and no…</p><p><b>T:</b> At home you decided which sentences you agree with. Which one do you disagree with most?</p><p class="s">Tamara: “He’s obviously a sad and lonely man.” I don’t think it’s obvious.</p><p><b>T:</b> So how can you say it more carefully?</p><p class="s">Tamara: He seems to be lonely. / He could be lonely.</p><p class="n"><b>The rule in one line:</b> look + adjective (looks proud), look like + noun (looks like a poet), look as if + sentence (looks as if he’s waiting). If she mixes them, write the three on the screen and ask: “What comes after it: an adjective, a noun or a sentence?”</p><p class="n"><b>Pronunciation:</b> the b in “subtle” is silent. Stress: draMAtic, atmosPHEric, amBIguous, conVENtional.</p><p class="n"><b>About the painting:</b> Friedrich painted it in about 1818. We see the man from behind, so we look at the fog together with him, and nobody knows what he feels.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What’s he going to do in the next five minutes?</li><li>What would this picture look like if it were painted today?</li><li>Where would you hang it: in a bedroom, an office or a café?</li></ul></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game A</span><div class="ex-instr">Now he turns round. What does his face look like, and what does he say to you?</div></div><div class="ow"><div><b>Outcome</b>She uses the phrases without the page.</div><div><b>Why we do it</b>After the careful work she needs a moment of play, where the language comes out quickly.</div></div><div class="stu"><p><span class="a">e.g. He looks as if he hasn’t slept. He seems to be surprised to see me. He says: “Have you got a map?”</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now imagine: he turns round and looks at you. Describe his face.</p><p class="s">Tamara: He looks tired…</p><p><b>T:</b> And what does he say to you?</p><p class="s">Tamara: He says…</p><p><b>T:</b> Ha! And what do you answer?</p><p class="n">Two minutes. Laugh, but keep asking for the phrases: “He looks as if…?”</p></div></article></section><section id="t3"><div class="section-head"><span class="section-kind">20–30</span><h2 class="section-sub"><b>You’re the guide</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#3" target="_blank" rel="noopener">▶ Open step 3</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">6</span><div class="ex-instr">Show me the two paintings. Then discuss the questions.</div></div><div class="ow"><div><b>Outcome</b>She explains what we see and what it may mean.</div><div><b>Why we do it</b>She uses the listening as a model and makes it her own. That’s stronger than checking answers.</div></div><div class="stu"><img src="img/metsu-man-writing.jpg" alt=""><img src="img/metsu-woman-reading.jpg" alt=""><p><b>Exercise 7 (done at home):</b> <span class="a">conventional, realistic, open to interpretation, domestic, bold(er), subtle</span></p><p><b>Exercise 8 (done at home):</b></p><ul class="ls"><li>1 <span class="a">Leiden, in Holland</span></li><li>2 <span class="a">Yes: widely admired and reasonably successful</span></li><li>3 <span class="a">They were made to hang together: he writes a love letter, she reads it</span></li><li>4 <span class="a">They look calm, but there’s trouble and passion beneath the surface</span></li><li>5 <span class="a">To show that he’s well travelled and wealthy</span></li><li>6 <span class="a">Hidden meanings: he’s a man of the world, and the stormy sea is a symbol of difficult love</span></li></ul><p><b>What the guide points at:</b> <span class="a">the globe, the Turkish rug, the landscape, the shoe, the maid with a second letter, the stormy sea behind the curtain</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> At home you listened to a guide. Now it’s your job. I’m a tourist, I know nothing about art, and I’m a bit bored. Start with “On the surface, this looks like…”</p><p class="s">Tamara: On the surface, this looks like a man who is writing a letter…</p><p><b>T:</b> So what’s special about it? I write emails every day.</p><p class="s">Tamara: But look carefully and you’ll notice the rug. It’s expensive…</p><p><b>T:</b> What does that tell us?</p><p class="s">Tamara: He’s wealthy and he’s well travelled.</p><p><b>T:</b> And why is there a shoe on the floor?</p><p class="s">Tamara: Maybe she was so excited that…</p><p><b>T:</b> Oh, I like that! What’s behind the green curtain?</p><p class="s">Tamara: Ships on a stormy sea. It could well be a symbol of…</p><p><b>T:</b> Thank you, that was a great tour. Were your own ideas before the listening different?</p><p class="s">Tamara: At first I thought that…</p><p><b>T:</b> What do you think he wrote in the letter?</p><p class="s">Tamara: …</p><p class="n"><b>If she forgets details:</b> point: “What’s this?” Don’t explain, let her remember.</p><p class="n"><b>Useful phrases from the recording:</b> compose a letter (write it carefully), digest a letter (take it in slowly), a man of the world (experienced), beneath the surface (hidden).</p><p class="n"><b>If exercise 8 was hard for her:</b> play the recording from “However, not everything is as it first appears” once. One minute is enough.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What’s in the second letter that the maid is holding?</li><li>How would you tell this story in five photos on Instagram?</li><li>Have you got a letter that you’ve kept for years?</li></ul></div></article></section><section id="t4"><div class="section-head"><span class="section-kind">30–37</span><h2 class="section-sub"><b>Small words, big difference</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#4" target="_blank" rel="noopener">▶ Open step 4</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">9–10</span><div class="ex-instr">Choose the right word and explain the difference.</div></div><div class="ow"><div><b>Outcome</b>She chooses between an adjective and an adverb by meaning.</div><div><b>Why we do it</b>The rules are done at home. Class time goes to the places where the two forms really mean different things.</div></div><div class="stu"><p><b>Rules (exercise 9):</b> <span class="a">1 before, after · 2 -ly, adjectives</span></p><p><b>Exercise 10 (done at home):</b> <span class="a">1 Famously, severe · 2 severely, unfortunately · 3 lovely, Amazingly · 4 Obviously, weird, hopefully · 5 Initially, gradually, experimental · 6 serious, amazing, honestly</span></p><ul class="ls"><li>a) She studied <span class="a">hard</span> all year and passed.</li><li>b) You’ve <span class="a">hardly</span> touched your soup.</li><li>c) Have you been to any good exhibitions <span class="a">lately</span>?</li><li>d) The guide looked <span class="a">nervous</span>. His hands were shaking.</li><li>e) The guide looked <span class="a">nervously</span> at his watch.</li><li>f) The soup smells <span class="a">strange</span>.</li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> Look at the green box. “She worked hard.” Did she work a lot or a little?</p><p class="s">Tamara: A lot.</p><p><b>T:</b> And “She hardly worked”?</p><p class="s">Tamara: Almost not.</p><p><b>T:</b> So one little ending changes everything. Now do a) to f). After each one, tell me why.</p><p class="s">Tamara: a) hard, because she studied a lot…</p><p><b>T:</b> Look at d) and e). It’s the same verb, “look”. Why are the answers different?</p><p class="s">Tamara: In d) it means “seem”. In e) he really looks at something.</p><p><b>T:</b> Exactly. And the soup: strange or strangely?</p><p class="s">Tamara: Strange, because it’s about the soup.</p><p class="n"><b>Quick test:</b> can you put “is” instead of the verb? The guide <i>is</i> nervous: yes → adjective. The guide <i>is</i> at his watch: no → adverb.</p><p class="n"><b>If she made mistakes in exercise 10:</b> take only those sentences. The most typical one is “lovely”: it ends in -ly, but it’s an adjective.</p><p class="n"><b>Rhythm:</b> adverbs at the start take a small pause after them: “Unfortunately, | it couldn’t be restored.”</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What have you hardly done this month?</li><li>Who works hardest in your family?</li><li>Have you read anything good lately?</li></ul></div></article></section><section id="t5"><div class="section-head"><span class="section-kind">37–43</span><h2 class="section-sub"><b>Game: Fortunately, unfortunately</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#5" target="_blank" rel="noopener">▶ Open step 5</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game B</span><div class="ex-instr">Tell a story together, one sentence each.</div></div><div class="ow"><div><b>Outcome</b>Comment adverbs come out without thinking.</div><div><b>Why we do it</b>This is the game that the Teacher’s Book offers for this grammar. It trains the pause and the stress as well.</div></div><div class="stu"><p><b>Start:</b> One day a museum guard fell asleep in front of a very expensive painting.</p><ul class="ls"><li><span class="a">Unfortunately, he was still holding his coffee.</span></li><li><span class="a">Fortunately, the cup was almost empty.</span></li><li><span class="a">Sadly, “almost” isn’t “completely”.</span></li><li><span class="a">Amazingly, nobody noticed.</span></li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> Let’s make up a story. I start, you go on with “Unfortunately”, and I answer with “Fortunately”. Ready? One day a museum guard fell asleep in front of a very expensive painting.</p><p class="s">Tamara: Unfortunately, …</p><p><b>T:</b> Fortunately, …</p><p class="s">Tamara: Unfortunately, …</p><p><b>T:</b> Now you can’t use those two. Choose another one: sadly, amazingly, interestingly…</p><p class="s">Tamara: Amazingly, …</p><p><b>T:</b> And how does it end? Finally, …</p><p class="s">Tamara: …</p><p class="n">Keep it fast. Don’t correct the grammar. Write down one funny sentence and read it at the end.</p><p class="n">More beginnings are on the <a href="games-unit-1.html">games page</a>, card game 4.</p></div></article></section><section id="t6"><div class="section-head"><span class="section-kind">43–56</span><h2 class="section-sub"><b>Present a painting</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#6" target="_blank" rel="noopener">▶ Open step 6</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">11–12</span><div class="ex-instr">Present your painting. Then listen to mine and ask two questions.</div></div><div class="ow"><div><b>Outcome</b>She gives a clear two-minute presentation and asks good questions.</div><div><b>Why we do it</b>This is the final task of the unit. It needs everything: adjectives, guessing, adverbs and the skill of holding a listener’s attention.</div></div><div class="stu"><img src="img/velazquez-las-meninas.jpg" alt=""><img src="img/seurat-grande-jatte.jpg" alt=""><p><b>Her painting, some facts:</b> <span class="a">Velázquez, 1656, the Spanish court. In the foreground there’s Princess Margarita with her maids and a dog. To the left, the painter himself. In the mirror at the back we can just see the king and queen.</span></p><p><b>Your painting. A model to tell:</b> “This is A Sunday on La Grande Jatte by Georges Seurat. It shows people relaxing by the river on a sunny afternoon. In the foreground, on the right, there’s an elegant couple with a monkey. Yes, a monkey! In the background you can just see some boats. Interestingly, the whole picture is made of tiny dots of colour. It took him about two years. Everyone seems to be enjoying the sun, but look carefully: hardly anybody is talking. I get the impression that they’re all a bit lonely. Sadly, Seurat died at thirty-one, so he painted very few big pictures.”</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> And now the main part. I’m a visitor in your gallery. You’ve got two minutes. Tell me about your painting.</p><p class="s">Tamara: The painting shows…</p><p class="n">Listen without interrupting. Write down three good phrases and one or two things to fix.</p><p><b>T:</b> What gives you the impression that the girl is bored?</p><p class="s">Tamara: She looks as if…</p><p><b>T:</b> Why do you think the painter put himself in the picture?</p><p class="s">Tamara: Maybe he wanted to…</p><p><b>T:</b> Who are the people in the mirror?</p><p class="s">Tamara: They could be…</p><p><b>T:</b> Thank you! Now it’s my turn. Listen and ask me at least two questions.</p><p class="n">Tell your story about Seurat, but leave out one interesting thing (for example, the monkey) and let her find it.</p><p class="s">Tamara: Why is there a monkey?</p><p><b>T:</b> Good question! It could well be a joke about rich people. What do you think?</p><p class="s">Tamara: …</p><p><b>T:</b> So, which of the two would you put on your wall, and why?</p><p class="s">Tamara: I’d choose…, because…</p><p><b>T:</b> I loved it when you said: … (read her phrases). And let’s fix one thing: …</p><p class="n"><b>If she stops:</b> “What’s happening in the background?” or “How do you feel when you look at it?”</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What happened one minute after this moment?</li><li>Which person in the picture would you like to talk to?</li><li>If the painting had a sound, what would you hear?</li></ul></div></article></section><section id="t7"><div class="section-head"><span class="section-kind">56–60</span><h2 class="section-sub"><b>My outcomes</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1c.html#7" target="_blank" rel="noopener">▶ Open step 7</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">★</span><div class="ex-instr">Look back at Unit 1.</div></div><div class="ow"><div><b>Outcome</b>She can name her progress and choose her next step.</div><div><b>Why we do it</b>When she sees her own progress, she keeps going. Her answers also tell you what to put into the next lessons.</div></div><div class="stu"><ul class="ls"><li>What conversations, listening texts or reading texts did you enjoy the most and why?</li><li>Can you talk about music, books and films more confidently? If so, why? How has this unit helped?</li><li>Which of the four skills do you find the most challenging? How has this unit helped with this skill?</li><li>What can you do outside the classroom to revise language or skills from this unit?</li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> We’ve finished Unit 1! Let’s look back. Which text or conversation did you enjoy most?</p><p class="s">Tamara: I liked the one about…, because…</p><p><b>T:</b> What feels easier now than three lessons ago?</p><p class="s">Tamara: I can…</p><p><b>T:</b> And which skill is still the hardest for you?</p><p class="s">Tamara: Listening / speaking, because…</p><p><b>T:</b> Okay, so let’s choose one small thing you can do this week. Five minutes a day, no more. What will it be?</p><p class="s">Tamara: I’ll describe one picture every day.</p><p><b>T:</b> Perfect, write it down. Your feedback and the test in the First format will be on your page. Don’t worry about the score: it shows us what to work on next. Thank you, Tamara! You were a brilliant guide. See you next time, bye!</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>Which phrase from Unit 1 have you already used in real life?</li></ul></div></article></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p></body></html>
