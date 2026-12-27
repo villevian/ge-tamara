@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Teacher’s Book · Tamara · 1B</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#fafaf7;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #f0d47a}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#6b5200;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9a700;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#f0d47a;justify-self:end}.msg.m{background:#fafaf7}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ex-num{width:auto!important;min-width:34px;padding:0 9px;white-space:nowrap}
+.pic{margin:14px 0}.pic img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line)}.pic figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.read{font-size:15.5px;line-height:1.75;margin-top:10px}.read p{margin:0 0 12px}.read h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ql{margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.6}.ql li{margin-bottom:9px;padding-left:4px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:12px;font-size:14.5px;line-height:1.6}.two>div>div{padding:9px 12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.opt{min-height:40px;padding:6px 13px;border:1px solid #9aa5ad;background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}.opt[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow-dark);font-weight:700}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.mc{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.mc .opt b{margin-right:7px}input.hid{display:none}
+.kw{margin:4px 0;font-weight:700}.lines{margin-top:12px;font-size:15px}.ln{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.ln .ip{display:flex;gap:5px}.ln input.g{width:100px;min-height:38px;padding:4px 8px}.tk{width:40px;min-height:38px;border:1px solid #9aa5ad;background:#fff;font-size:16px;cursor:pointer}
+.wf{display:grid;grid-template-columns:1fr 130px;gap:4px 14px;align-items:center;margin-top:12px;font-size:15.5px;line-height:1.6}.wf .cap{font-weight:700;font-size:14px}.wf input.g,.cloze input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);min-height:36px;padding:2px 8px;font-size:15px;font-weight:600;font-family:inherit}.cloze{font-size:15.5px;line-height:2.5;margin-top:10px}.cloze p{margin-bottom:10px;line-height:2.5}.cloze b{margin:0 3px}
+.res{flex:1 1 100%;background:#fff;border:2px solid var(--yellow-dark);padding:18px 20px}.res h3{font-size:20px}.res table{border-collapse:collapse;margin-top:10px;font-size:14.5px}.res td{padding:6px 18px 6px 0}
+.box{border:1px solid var(--line);background:#fff;padding:14px 18px;margin-top:12px;font-size:14.5px;line-height:1.7}.quote{border-left:4px solid var(--yellow);padding:8px 16px;margin:12px 0;font-size:16px;font-style:italic;background:#fff}.quote span{display:block;font-size:13px;font-style:normal;color:var(--muted)}
+.opt:focus-visible,.tk:focus-visible{outline:3px solid var(--yellow-dark)}
+@media(max-width:700px){.pics,.two{grid-template-columns:1fr}.mc{grid-template-columns:28px 1fr 1fr}.mc .opt:nth-of-type(3){grid-column:2}.ln{grid-template-columns:28px 1fr}.ln .tx{grid-column:1/-1}.wf{grid-template-columns:1fr}.wf .cap{margin-bottom:8px}}
+
+main{max-width:980px!important}body.layout-horizontal .lesson-head,body.layout-horizontal .crumb{max-width:980px}main section{margin-bottom:44px;scroll-margin-top:20px}.section-head{align-items:center;flex-wrap:wrap}.section-head .btn{margin-left:auto;min-height:44px;background:#fff}.section-kind{letter-spacing:.04em}.exercise-card{margin-bottom:20px}
+.ow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 14px;font-size:14px;line-height:1.55}.ow>div{background:var(--yellow-soft);padding:11px 14px}.ow b{display:block;font-size:12.5px}
+.stu{font-size:14.5px;line-height:1.65}.stu p{margin:6px 0}.ls{list-style:none;padding:0}.ls li{background:#fafaf7;padding:9px 12px;margin-bottom:6px}.a{background:#ecfdf5;color:#047857;font-weight:600;padding:1px 5px}.stu img{max-width:240px;width:48%;height:auto;margin:6px 6px 0 0}
+.script{margin-top:18px;border-left:4px solid var(--yellow);background:#fffdf4;padding:14px 18px;font-size:15px;line-height:1.6}.script h3{font-size:14px;margin-bottom:8px}.script p{margin:7px 0}.script .s{color:#2e5a40;font-style:italic;padding-left:18px}.script .n{background:#fff;border:1px dashed #f0d47a;padding:8px 12px;font-size:14px;color:#555}
+.more{margin-top:14px;font-size:14px;line-height:1.55}.more .ls{margin-top:6px}.plan{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;margin-bottom:26px}.plan td,.plan th{border:1px solid var(--line);padding:9px 12px;text-align:left}.plan th{background:var(--yellow-soft)}.plan a{color:var(--ink);font-weight:600}.idea{background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 20px;margin-bottom:26px;font-size:15px;line-height:1.65}.idea p{margin:6px 0}
+@media(max-width:640px){.ow{grid-template-columns:1fr}}</style></head><body class="layout-horizontal"><nav class="crumb"><div class="crumb-left"><span>Teacher’s Book</span><span class="crumb-sep">›</span><span>Tamara</span><span class="crumb-sep">›</span><span class="crumb-current">1B</span></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1B</span><span class="lesson-tag-section">In class · 60 min</span></div><h1 class="lesson-title">Can a hobby make you smarter?</h1><p class="hwlead">The order of tasks is the same as in Outcomes 1B, but the topic is hobbies and the mind, not films. Tamara has read and collected the words at home.</p></div><aside class="lesson-outcomes"><div class="lesson-outcomes-label">By the end she can:</div><ul><li>retell a text in her own words</li><li>say why something is a myth or a fact</li><li>use the new phrases about her own life</li><li>convince somebody who says no</li></ul></aside></header>
+<main><div class="idea"><p><b>The idea of the lesson.</b> She gets a real reason to speak in every task: she knows something you don’t (tango), she has to prove a point (myth or fact), and she has to win (sell me your hobby). Try to speak less than half of the time.</p><p><b>How to work with words (lexical approach).</b> Teach the phrase, not the word: write “driven <i>by curiosity</i>”, never just “driven”. When she uses a simpler word, don’t stop her. Say her sentence back with the better phrase and let her say it again. Keep a list of six to eight phrases she really needed, and send it with the feedback.</p></div><table class="plan"><tr><th>Time</th><th>What you do</th><th>Homework it builds on</th></tr><tr><td>0–4</td><td><a href="#t0">Hello and today’s plan</a></td><td>8C</td></tr><tr><td>4–12</td><td><a href="#t1">For the mind or for fun?</a></td><td>2A</td></tr><tr><td>12–24</td><td><a href="#t2">Tango and chess</a></td><td>3A–3C</td></tr><tr><td>24–34</td><td><a href="#t3">Game: Myth or fact?</a></td><td>2B</td></tr><tr><td>34–43</td><td><a href="#t4">Questions with the new words</a></td><td>6A–6D</td></tr><tr><td>reserve, 4 min</td><td><a href="#t5">Extra game: Find common ground</a></td><td>8A</td></tr><tr><td>43–56</td><td><a href="#t6">Sell me your hobby</a></td><td>8A, 8B</td></tr><tr><td>56–60</td><td><a href="#t7">One minute, no notes</a></td><td>everything</td></tr></table><section id="t0"><div class="section-head"><span class="section-kind">0–4</span><h2 class="section-sub"><b>Hello and today’s plan</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/bp-admin/" target="_blank" rel="noopener">▶ Her answers in the admin</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">0</span><div class="ex-instr">Before the first task</div></div><div class="ow"><div><b>Outcome</b>She knows where the lesson is going and why.</div><div><b>Why we do it</b>A clear goal makes it easier to speak: she knows which skill she’s training.</div></div><div class="stu"><p>Keep her homework open in another tab. Look at step 6 (her three topics) and 8C (her questions).</p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Hi Tamara! How are you? What was the best part of your week?</p><p class="s">Tamara: Good, thanks. (a short story)</p><p><b>T:</b> Nice! And did you do anything just for fun, not because you had to?</p><p class="s">Tamara: I…</p><p><b>T:</b> That’s exactly our topic today. You’ve read the article at home, so we’re not going to read. We’re going to talk. First you’ll tell me about tango and I’ll tell you about chess. Then we’ll decide what’s a myth and what’s a fact about the brain. And at the end you’ll try to sell me a hobby.</p><p><b>T:</b> By the end of the lesson you’ll be able to retell a text in your own words and convince somebody who doesn’t agree with you. Before we start: was anything in the homework not clear?</p><p class="s">Tamara: (her question from 8C)</p><p class="n"><b>A question about one word:</b> answer now with an example from her life. <b>A bigger question:</b> “Great question. Let’s come back to it when we do the questions with the new words.”</p><p class="n"><b>If she hasn’t done the homework:</b> give her three minutes to read the short tango text (step 3 of the homework) and start with it. Do exercise 6 together in the vocabulary part instead of all eight questions.</p></div></article></section><section id="t1"><div class="section-head"><span class="section-kind">4–12</span><h2 class="section-sub"><b>For the mind or for fun?</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#1" target="_blank" rel="noopener">▶ Open step 1</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">1</span><div class="ex-instr">Discuss the questions.</div></div><div class="ow"><div><b>Outcome</b>She compares hobbies and countries and gives reasons.</div><div><b>Why we do it</b>This is the book’s warm-up: it brings out what she already knows and shows you which words are missing.</div></div><div class="stu"><ul class="ls"><li>What do you do to switch your brain off? And what do you do to wake it up?</li><li>Which hobbies are popular in Sweden? Would they be popular in Ukraine too?</li><li>Are some hobbies “smarter” than others? Which ones, and who decides?</li></ul><p><span class="a">Open. e.g. To switch off, I tend to cook. To wake my brain up, I do crosswords. People in Sweden seem to spend more time outdoors.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Open step 1. Let’s start with you. After a long day, what do you do to switch your brain off?</p><p class="s">Tamara: I tend to cook / walk / watch something silly.</p><p><b>T:</b> And how does that help? What happens in your head?</p><p class="s">Tamara: I stop thinking about work…</p><p><b>T:</b> And the opposite: Monday morning, your brain’s asleep. How do you wake it up?</p><p class="s">Tamara: Coffee! / I do…</p><p><b>T:</b> Now, you’ve lived in Sweden for years. What do people there do for fun that surprised you at first?</p><p class="s">Tamara: They…</p><p><b>T:</b> Would that work in Ukraine? Why? Why not?</p><p class="s">Tamara: I think…, because…</p><p><b>T:</b> Here’s my last one. Is chess a “smarter” hobby than knitting?</p><p class="s">Tamara: Not really. / Maybe, because…</p><p><b>T:</b> Who decides what’s smart?</p><p class="s">Tamara: …</p><p class="n"><b>Your own answer matters.</b> Give one honest sentence about yourself after each question, then ask “And you?” It turns an interview into a conversation.</p><p class="n"><b>Listen for</b> tend to, used to and hardly ever from 1A. If she says “usually I am cooking”, say: “Ah, so you tend to cook!” and go on.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>Is there a hobby you hide from other people?</li><li>What did your parents do for fun when you were little?</li><li>If you had one free day a week, what would you really do with it?</li></ul></div></article></section><section id="t2"><div class="section-head"><span class="section-kind">12–24</span><h2 class="section-sub"><b>Tango and chess</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#2" target="_blank" rel="noopener">▶ Open step 2</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">4</span><div class="ex-instr">Look at your six words from home. Close your text and explain to me why you chose each one.</div></div><div class="ow"><div><b>Outcome</b>She remembers the key ideas and can explain why they matter.</div><div><b>Why we do it</b>Remembering before speaking makes the retelling easier and helps the words to stay.</div></div><div class="stu"><p><b>Her words, for example:</b> <span class="a">one group stood out · seven years younger · plan your next move · trust · stick with it · driven by science</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Have you got your six words? Don’t open the text. Just read me the words first.</p><p class="s">Tamara: Stood out, seven years, balance…</p><p><b>T:</b> Why did you choose “stood out”?</p><p class="s">Tamara: Because the dancers were the best group.</p><p><b>T:</b> Great, so “stood out” means they were noticeably better. Can you say it about a person?</p><p class="s">Tamara: She stands out because she’s very tall.</p><p class="n">Two or three words are enough. This is a warm-up for the retelling, not a check.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">5A–B</span><div class="ex-instr">Tell me about tango. Then I’ll tell you about chess. Discuss the questions.</div></div><div class="ow"><div><b>Outcome</b>She retells a text, says what’s certain and what isn’t, and compares two stories.</div><div><b>Why we do it</b>In the book, partners read different texts and exchange them. It’s a real reason to speak: each person knows something the other doesn’t.</div></div><div class="stu"><p><b>Her story (tango):</b> <span class="a">In a 2025 study, experienced tango dancers’ brains looked about seven years younger. Maybe it’s because you do many things at once: listen, plan, balance, react to a partner. But it isn’t proof: maybe healthy people are more likely to stick with it.</span></p><p><b>Your story (chess). Tell it, don’t read it:</b> “In 2013, a hundred primary schools in England took part in an experiment. Half of them gave nine- and ten-year-olds chess lessons for a year, thirty hours in total. About four thousand children were in the study. Everybody hoped that chess would make them better at maths. A year after the lessons ended, the researchers compared the results. And guess what? There was no difference. Earlier studies had promised big gains, but many of them tested the children right after the course. Does that mean chess is useless? I don’t think so. It just isn’t a magic pill for maths.”</p><ul class="ls"><li>Which story is better news, and for whom?</li><li>What do the two stories have in common?</li><li>Which study do you trust more? Can you find a flaw in either of them?</li><li>If you had to take up one of the two for a year, which would you choose?</li></ul><p><b>Possible ideas:</b> <span class="a">Both are about a hobby and the brain. Chess: a big experiment with a comparison group, so it’s easier to trust. Tango: a link, not a cause.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now imagine I’ve never heard of this study. Tell me about tango. You can start with “It turns out that…”</p><p class="s">Tamara: It turns out that tango dancers have younger brains…</p><p><b>T:</b> Seven years? Wow. Why tango?</p><p class="s">Tamara: One possible explanation is that…</p><p><b>T:</b> So if I take up tango on Monday, will my brain get younger?</p><p class="s">Tamara: Not necessarily. We can’t be sure, because…</p><p><b>T:</b> Exactly, that’s the flaw. Very clear, thank you! Now listen to my story and write down what surprises you.</p><p class="n">Tell the chess story in about one minute. Stop before the result and ask: “What do you think happened?”</p><p><b>T:</b> So, a year later they compared the maths results. What do you think they found?</p><p class="s">Tamara: The chess children were better?</p><p><b>T:</b> No difference at all! How do you feel about that?</p><p class="s">Tamara: I’m surprised, because…</p><p><b>T:</b> What do our two stories have in common?</p><p class="s">Tamara: They’re both about…</p><p><b>T:</b> And which study do you trust more?</p><p class="s">Tamara: Chess, because they compared two groups…</p><p><b>T:</b> If you had to do one of them for a year, which one?</p><p class="s">Tamara: I’d choose…, because…</p><p class="n"><b>If she only lists facts:</b> “And why is that important?”</p><p class="n"><b>If she reads from the page:</b> “Close it. I trust your memory more than the page.”</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>Would you send your son to chess lessons after this story?</li><li>Why do you think people want to believe that chess makes children smarter?</li><li>What else do parents buy to make their children cleverer?</li></ul></div></article></section><section id="t3"><div class="section-head"><span class="section-kind">24–34</span><h2 class="section-sub"><b>Game: Myth or fact?</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#3" target="_blank" rel="noopener">▶ Open step 3</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game A</span><div class="ex-instr">I read a sentence about the brain. You have 30 seconds: myth or fact? Then convince me.</div></div><div class="ow"><div><b>Outcome</b>She gives an opinion quickly and supports it with a reason.</div><div><b>Why we do it</b>B2 is the level of arguments. The game makes her answer “but why?” again and again, with ready-made phrases.</div></div><div class="stu"><ul class="ls"><li>1 We use only ten per cent of our brain. → <span class="a">Myth</span> Brain scans show activity all over the brain, even when we sleep.</li><li>2 Listening to Mozart makes you smarter. → <span class="a">Myth</span> At most, a small and very short effect after music that you enjoy.</li><li>3 Learning to juggle can change your brain. → <span class="a">Fact</span> Brain scans have shown small changes after about three months of practice.</li><li>4 Creative people think with the right side of the brain. → <span class="a">Myth</span> Both sides work together.</li><li>5 Sleep helps you to remember what you learnt during the day. → <span class="a">Fact</span> That’s one more reason to go to bed.</li><li>6 If you haven’t learnt a language by thirty, it’s too late. → <span class="a">Myth</span> Children have an advantage with accent, but adults can reach a high level.</li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now a game. I say something about the brain. You’ve got thirty seconds to decide: myth or fact? One point for the right answer, two points for a good reason. Look at the phrases on the left, they’ll help you to argue. Ready?</p><p><b>T:</b> Number one. We use only ten per cent of our brain.</p><p class="s">Tamara: I doubt it, because…</p><p><b>T:</b> But I’ve heard it so many times! Even in films.</p><p class="s">Tamara: It sounds convincing, but there’s a flaw: …</p><p><b>T:</b> You’re right, it’s a myth. Two points for the reason! Number two. Listening to Mozart makes you smarter.</p><p class="s">Tamara: …</p><p class="n">Go on like this. Disagree with her even when she’s right, so that she has to explain. Tell her the answer only after her reason.</p><p><b>T:</b> Which one surprised you most?</p><p class="s">Tamara: The one about…</p><p><b>T:</b> And which myth did you use to believe?</p><p class="s">Tamara: I used to believe that…</p><p class="n"><b>If she says only “I think it’s a myth”:</b> “Why? Imagine I’m your stubborn uncle. Convince me.”</p><p class="n"><b>If there’s no time:</b> do numbers 1, 3 and 6.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What’s the strangest “fact” you’ve ever heard from a friend?</li><li>How do you check if something on the internet is true?</li></ul></div></article></section><section id="t4"><div class="section-head"><span class="section-kind">34–43</span><h2 class="section-sub"><b>Questions with the new words</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#4" target="_blank" rel="noopener">▶ Open step 4</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">7</span><div class="ex-instr">Discuss the questions. Use the words in bold in your answers.</div></div><div class="ow"><div><b>Outcome</b>The new phrases move from the page into sentences about her own life.</div><div><b>Why we do it</b>A phrase stays in memory when it’s connected with a personal story, not with a list.</div></div><div class="stu"><ul class="ls"><li>What’s the most difficult problem you’ve <b>tackled</b> this year?<br><span class="a">e.g. I tackled the kitchen: I threw away half of my things.</span></li><li>Do you know anybody whose life <b>revolves around</b> one thing? Is that healthy?<br><span class="a">e.g. My brother’s life revolves around football. It’s fine until it’s Sunday lunch.</span></li><li>What are you more <b>driven by</b>: curiosity, money or praise?<br><span class="a">e.g. I’m driven by curiosity, but praise helps.</span></li><li>What are you too <b>reliant on</b>? Could you live without it for a week?<br><span class="a">e.g. I’m too reliant on my phone’s maps.</span></li><li>Can you find a <b>flaw</b> in this idea: “If you’re not good at something, stop doing it”?<br><span class="a">e.g. The flaw is that everybody is bad at the beginning.</span></li><li>What’s your <b>all-time</b> favourite thing to do on a winter evening?<br><span class="a">e.g. My all-time favourite is a bath and a book.</span></li><li>How do you find <b>common ground</b> with somebody who is nothing like you?<br><span class="a">e.g. I ask about food. Everybody eats.</span></li><li>Which hobby would you <b>take up</b> if you knew that you’d <b>stick with</b> it?<br><span class="a">e.g. I’d take up pottery.</span></li></ul></div><div class="script"><h3>Your script</h3><p><b>T:</b> At home you put these words into texts. Now let’s put them into your life. Choose any question to start with.</p><p class="s">Tamara: Number three. I’m driven by curiosity, because…</p><p><b>T:</b> Really? What were you last curious about?</p><p class="s">Tamara: …</p><p><b>T:</b> Okay, my turn. Number four. I’m far too reliant on coffee. What about you, what are you too reliant on?</p><p class="s">Tamara: I’m too reliant on my phone.</p><p><b>T:</b> Could you live without it for a week?</p><p class="s">Tamara: I could, but…</p><p><b>T:</b> Number five. “If you’re not good at something, stop doing it.” Sounds logical, doesn’t it?</p><p class="s">Tamara: No! There’s a flaw…</p><p class="n">Five questions done well are better than eight done quickly. Follow up at least once on each answer: “For example?”, “Since when?”, “And before that?”</p><p class="n"><b>Typical mistakes:</b> “driven <i>from</i>” → driven <b>by</b>; “reliant <i>from</i>” → reliant <b>on</b>; “revolves <i>about</i>” → <b>around</b>; “find <i>a</i> common ground” → find common ground, no article.</p><p class="n"><b>Pronunciation:</b> “flaw” rhymes with “law”. In “psychological” the p is silent.</p><p class="n"><b>A useful difference:</b> <i>reliable</i> = you can trust it; <i>reliant on</i> = you can’t do without it.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What’s a problem that you keep putting off instead of tackling?</li><li>Who’s the most driven person in your family?</li><li>What do you and your best friend disagree about?</li></ul></div></article></section><section id="t5"><div class="section-head"><span class="section-kind">reserve, 4 min</span><h2 class="section-sub"><b>Extra game: Find common ground</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#5" target="_blank" rel="noopener">▶ Open step 5</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game B</span><div class="ex-instr">Find three things that we both like, both used to do or both can’t stand.</div></div><div class="ow"><div><b>Outcome</b>She leads the conversation with questions.</div><div><b>Why we do it</b>In lessons teachers usually ask the questions. In real life she’ll need to ask them.</div></div><div class="stu"><p><span class="a">e.g. We both used to collect stickers. Neither of us can stand cold soup.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> You’ve got four minutes to find three things we have in common. Nothing obvious! Go.</p><p class="s">Tamara: Did you use to collect anything when you were a child?</p><p><b>T:</b> I did! Stamps. And you?</p><p class="s">Tamara: So did I! / Really? I didn’t.</p><p class="n">Answer honestly and briefly, so she has to ask more. Use this game only if you’re ahead of time.</p><p class="n"><b>Listen for</b> So do I / Neither do I, and for Did you <b>use</b> to…? without the -d.</p></div></article></section><section id="t6"><div class="section-head"><span class="section-kind">43–56</span><h2 class="section-sub"><b>Sell me your hobby</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#6" target="_blank" rel="noopener">▶ Open step 6</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">9A</span><div class="ex-instr">Tell me about two of your three topics from home. I’ll ask you questions.</div></div><div class="ow"><div><b>Outcome</b>She tells a connected story from a few key words.</div><div><b>Why we do it</b>This is the final speaking task in the book: free speaking after all the preparation.</div></div><div class="stu"><p><span class="a">Open. A strong answer has a beginning (how it started), a feeling and a reason.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> At home you chose three topics. Pick the two you like best and tell me about the first one.</p><p class="s">Tamara: I’d like to tell you about a hobby I took up and gave up…</p><p><b>T:</b> What made you give it up?</p><p class="s">Tamara: …</p><p><b>T:</b> Do you ever miss it?</p><p class="s">Tamara: Sometimes…</p><p><b>T:</b> And your second topic?</p><p class="s">Tamara: …</p><p class="n">Don’t correct during the story. Write down two good phrases and one thing to fix.</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What would you say to somebody who wants to start?</li><li>How much does it cost?</li><li>Who would hate this hobby?</li></ul></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">9B</span><div class="ex-instr">Choose one hobby and convince me to try it. I’ll say no at least three times.</div></div><div class="ow"><div><b>Outcome</b>She answers objections politely and keeps going.</div><div><b>Why we do it</b>Persuading is a real-life skill, and it brings the whole lesson together: hobbies, reasons and new phrases.</div></div><div class="stu"><p><b>Your three “no”s:</b> I haven’t got time. · It’s too expensive. · I’m not talented enough.</p><p><span class="a">e.g. I know what you mean, but you don’t need an hour. I started with ten minutes a day. You said you couldn’t switch off in the evening, so this is perfect for you.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Now sell me one hobby. I’m tired, I’m busy and I don’t like new things. Good luck! Take thirty seconds to plan your three arguments.</p><p class="n">Give her the full thirty seconds of silence.</p><p><b>T:</b> So, what have you got for me?</p><p class="s">Tamara: You said you couldn’t switch off after work, so…</p><p><b>T:</b> Hmm. It sounds nice, but I haven’t got time.</p><p class="s">Tamara: I know what you mean, but you only need…</p><p><b>T:</b> And it’s probably expensive.</p><p class="s">Tamara: Not at all! You just need…</p><p><b>T:</b> But I’m not talented. I’ll be terrible at it.</p><p class="s">Tamara: Everybody’s terrible at first. When I first tried it, …</p><p><b>T:</b> All right, all right. I’ll give it a go! You convinced me when you said that… (name her best argument)</p><p class="n"><b>If she gives up after the first “no”:</b> whisper: “Ask me what I do in the evening.”</p><p class="n"><b>If it’s too easy for her:</b> add a fourth “no”: “My friend tried it and hated it.”</p></div><div class="more"><b>Extra questions, if you have time or she’s quiet</b><ul class="ls"><li>What’s the best argument you’ve heard for a hobby you’d never try?</li></ul></div></article></section><section id="t7"><div class="section-head"><span class="section-kind">56–60</span><h2 class="section-sub"><b>One minute, no notes</b></h2><a class="btn btn-ghost" href="https://villevian.github.io/ge-tamara/lessons/class-1b.html#7" target="_blank" rel="noopener">▶ Open step 7</a></div><article class="exercise-card"><div class="ex-head"><span class="ex-num">10</span><div class="ex-instr">A. Can a hobby make you smarter? One minute. B. What can you do better than an hour ago? C. One phrase to use this week.</div></div><div class="ow"><div><b>Outcome</b>She answers the question of the lesson in her own words.</div><div><b>Why we do it</b>She started with this question at home. Now she can hear how much more she’s able to say.</div></div><div class="stu"><p><span class="a">Open. e.g. I don’t think it can raise your IQ, but IQ is only the tip of the iceberg. A hobby can make you happier and give you friends, and that’s good for your mind too.</span></p></div><div class="script"><h3>Your script</h3><p><b>T:</b> Last one. One minute, no notes: can a hobby make you smarter? Go.</p><p class="s">Tamara: In my opinion…</p><p class="n">Write down her two or three best sentences word for word, and one thing to fix.</p><p><b>T:</b> Listen to what you’ve just said: … (read her best sentences). That’s really good English. One small thing: … Can you say it again?</p><p class="s">Tamara: (says it correctly)</p><p><b>T:</b> What can you do now that was harder an hour ago?</p><p class="s">Tamara: I can…</p><p><b>T:</b> And which phrase are you taking home?</p><p class="s">Tamara: The tip of the iceberg!</p><p><b>T:</b> Love it. Next time we’ll talk about paintings, and you’ll be a guide in a gallery. The homework and your feedback will be on your page. Thank you, Tamara, it was a pleasure. Have a lovely week, bye!</p></div></article></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p></body></html>

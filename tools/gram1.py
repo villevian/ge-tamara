@@ -1,0 +1,49 @@
+from lib import *
+S=[]
+S.append(("Grammar 1A","Habits","15 min",'<div class="box"><b>Now</b><br>• present simple: I <b>listen</b> to music all the time.<br>• tend to + verb: I <b>tend to watch</b> films on demand.<br>• negative: I <b>don’t tend to</b> go out. = I <b>tend not to</b> go out.<br>• do / does for contrast: I’m mostly vegetarian, but I <b>do</b> eat fish now and then.</div><div class="box"><b>In the past</b><br>• past simple: I <b>listened</b> to music all the time.<br>• used to: I <b>used to play</b> computer games.<br>• question and negative without -d: Did you <b>use to</b> …? I <b>didn’t use to</b> … But: I <b>never used to</b> …<br>• would: I<b>’d watch</b> a lot of cartoons. Only for actions, not for states.<br>We often start a story with <b>used to</b> and give the details with <b>would</b>.</div><div class="box"><b>How often</b><br>all the time · as a rule · from time to time · now and again · hardly ever · once in a blue moon<br>I don’t go out <b>as much as</b> I’d like to / I used to.</div>',
+T("1","Complete the second sentence so that it means the same. Use three to five words, including the word in capitals.")+ex0('I usually read in bed. <span class="lbl">TEND</span> I <i>tend to read in</i> bed.')+
+rows("q1",[("1","I only go to the cinema once a year at most. <b>HARDLY</b><br>I ___ cinema.",["hardly ever go to the"],"Hardly ever goes before the verb. Don’t forget the preposition and the article.",None),
+("2","We used to fight constantly when we were kids. <b>TIME</b><br>We used ___ when we were kids.",["to fight all the time"],"“Constantly” = all the …",None),
+("3","As a rule, people don’t read on public transport here. <b>TEND</b><br>People here ___ public transport.",["tend not to read on","don't tend to read on"],"Where does “not” go? There are two possible places.",None),
+("4","We’d never get homework at my old school. <b>USED</b><br>We ___ at my old school.",["never used to get homework"],"After “never” we keep the -d.",None),
+("5","He was fitter before because he cycled 50 km every day. <b>WOULD</b><br>He used to be ___ cycle 50 km every day.",["fitter because he would"],"Which words from the first sentence are missing?",None),
+("6","I did it all the time when I was younger, but I don’t do it so often now. <b>AS</b><br>I don’t do it ___ to.",["as often as i used","as much as i used"],"Use as … as, and then “I used”.","as often as I used")],gw=300)+
+T("2","Complete the sentences so that they’re true for you. Use at least one frequency word or phrase in each.")+ex0('I go to the cinema <i>from time to time, maybe once a month.</i>')+
+"".join(f'<div class="row"><span class="w">{i}</span>{t}{ta(f"t2{i}")}</div>' for i,t in enumerate(["I eat vegetarian food …","At school, we used to get homework …","As a child, I’d get into trouble …","I go out during the week …"],1))+
+T("3","Find the mistake in each sentence and write the sentence correctly.")+ex0('<s>I was going swimming a lot when I was younger.</s> → <i>I used to go swimming a lot when I was younger.</i>')+
+rows("q3",[("1","I was reading lots of sci-fi books in my teens. I must’ve read hundreds of them.",["i read lots of sci-fi","i used to read lots of sci-fi","i would read lots of sci-fi","i'd read lots of sci-fi"],"We don’t use the past continuous for past habits.","I read / used to read lots of sci-fi books in my teens.","has"),
+("2","My parents never used to go out late at night because we would live in quite a rough area.",["we lived in quite a rough area","we used to live in quite a rough area"],"“Live” is a state.","… because we lived in quite a rough area.","has"),
+("3","We’re both so busy these days, so we don’t see each other as much how we used to.",["as much as we used to"],"as … as","… as much as we used to.","has"),
+("4","As a rule, I don’t use to watch TV much these days.",["i don't watch tv much","i do not watch tv much","i don't tend to watch tv much","i tend not to watch tv much"],"“Used to” is only about the past.","As a rule, I don’t watch TV much these days.","has")],640)))
+S.append(("Grammar 1C","Adjectives and adverbs","15 min",'<div class="box"><b>Adjectives</b><br>• before a noun: a really <b>uplifting</b> ending<br>• after be, become, get, feel, look, seem, smell, sound, taste, stay: The ending was <b>uplifting</b>. She looks <b>calm</b>.<br>• Some work only in one place: the <b>main</b> reason (not “the reason is main”); he was <b>asleep</b> (not “an asleep man”).</div><div class="box"><b>Adverbs</b><br>• Most end in -ly. The same as the adjective: <b>fast, hard, early, late, right, daily</b>.<br>• before or after verbs: She studied it <b>carefully</b>.<br>• before adjectives: a <b>strangely</b> moving film<br>• before other adverbs: <b>really</b> slowly<br>• at the start, to comment on the whole sentence: <b>Fortunately</b>, no one was injured.</div>',
+T("1","Choose the correct word to complete these sentences about the Metsu paintings.")+
+rows("q4",[("1","The two pieces were painted ___ (short / shortly) before the artist’s death.",["shortly"],"“Not long before”.",None),
+("2a","Gabriel Metsu was both ___ (wide / widely) admired",["widely"],"It modifies “admired”.",None),
+("2b","and ___ (reasonable / reasonably) successful during his lifetime.",["reasonably"],"It modifies an adjective.",None),
+("3","___ (Unfortunate / Unfortunately), he died at the height of his fame.",["unfortunately"],"It comments on the whole sentence.","Unfortunately"),
+("4a","___ (Initial / Initially), they may strike you",["initially"],"“At first”.","Initially"),
+("4b","as fairly ___ (traditional / traditionally) portraits.",["traditional"],"Before a noun.",None),
+("5a","The young man sitting in the chair looks ___ (calm / calmly)",["calm"],"After “look” we describe the person.",None),
+("5b","and is ___ (obvious / obviously) thinking",["obviously"],"How sure are we?",None),
+("5c","___ (hard / hardly) about what to write.",["hard"],"A lot, or almost not at all?",None),
+("6","Dogs in paintings were a ___ (frequent / frequently) symbol of loyalty and trust.",["frequent"],"Before a noun.",None)],gw=150)+
+T("2","Complete the sentences with these adjectives. Change them into adverbs if necessary: <b>beautiful, disturbing, famous, hard, interesting, regular, recent</b>.")+
+rows("q5",[("1","You can buy a season ticket for the museum if you’re going to be a ___ visitor. It works out a lot cheaper.",["regular"],"Somebody who comes often.",None),
+("2","I’ve been working really ___ to improve my English, and I feel I’m making progress at last.",["hard"],"No -ly here!",None),
+("3","The artist Vincent van Gogh ___ cut off part of his left ear.",["famously"],"Everybody knows this story.",None),
+("4a","A ___ report has found that",["recent"],"It came out not long ago.",None),
+("4b","children are being exposed to ___ high levels of violence in video games.",["disturbingly"],"It modifies “high” and shows that it worries us.",None),
+("5a","___, this is one of only two portraits he ever painted,",["interestingly"],"It comments on the whole sentence.","Interestingly"),
+("5b","but as you can see it’s ___ done: a real masterpiece.",["beautifully"],"How is it done?",None)],gw=160)+
+T("3","Write the sentences with the adverb in brackets in the correct place.")+ex0('She speaks quickly. (incredibly) → <i>She speaks incredibly quickly.</i>')+
+rows("q6",[("1","I’ve seen him all day. (hardly)",["i've hardly seen him all day","i have hardly seen him all day"],"Between “have” and the verb.","I’ve hardly seen him all day."),
+("2","He reacted badly to the news. (fairly)",["he reacted fairly badly to the news"],"Before another adverb.","He reacted fairly badly to the news."),
+("3","I think that new graffiti is awesome. (really)",["i think that new graffiti is really awesome","i really think that new graffiti is awesome"],"Before the adjective.","I think that new graffiti is really awesome."),
+("4","She really worked and got a grade A. (hard)",["she really worked hard and got a grade a","she worked really hard and got a grade a"],"After the verb.","She really worked hard and got a grade A."),
+("5","The car was completely destroyed, but he escaped without a scratch. (amazingly)",["the car was completely destroyed but amazingly he escaped without a scratch","the car was completely destroyed but he amazingly escaped without a scratch"],"It comments on the second part. Put it right after “but”.","The car was completely destroyed, but, amazingly, he escaped without a scratch."),
+("6","The special effects are amazing: realistic. (incredibly)",["the special effects are amazing incredibly realistic","the special effects are incredibly realistic"],"Before the second adjective.","The special effects are amazing: incredibly realistic."),
+("7","He escaped with no injuries. (unbelievably)",["unbelievably he escaped with no injuries","he unbelievably escaped with no injuries"],"At the start.","Unbelievably, he escaped with no injuries."),
+("8","They got married in 2005, but he died after. (sadly, shortly)",["they got married in 2005 but sadly he died shortly after","they got married in 2005 but he sadly died shortly after","sadly they got married in 2005 but he died shortly after"],"One word is an opinion, the other tells you how long after.","They got married in 2005, but, sadly, he died shortly after.")],640)))
+for k in ns['H']:
+    s=ns['H'][k]; s['s']=s['s'] or s['a'][0]
+build({**HW,"num":"Unit 1","crumb":"Grammar reference","tag":"Grammar reference","h1":"Habits · Adjectives and adverbs","lead":"All the grammar of Unit 1 in one place, with the practice from the Grammar reference. Do step 1 after lesson 1A and step 2 after lesson 1C.","out":["choose the right form for habits now and in the past","choose between used to and would","put adjectives and adverbs in the right place"],"lesson":"GE B2 Tamara Unit 1: Grammar reference"},S,None,"grammar-reference-unit-1.html")
