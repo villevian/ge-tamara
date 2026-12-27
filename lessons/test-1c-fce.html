@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tamara 1C · Test</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#8ECBF2; --yellow-dark:#1F78B8; --yellow-soft:#E3F2FC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#dfe8ef;
+  --card:#ffffff; --bg:#f1f8fd; --focus:#BFE1F8; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#f4f9fd;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #a8d3ef;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#eaf5fd}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#eaf5fd;
+  border:1px solid #a8d3ef;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #a8d3ef;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#f4f9fd;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #a8d3ef;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #a8d3ef}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#155a8c;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6bb5e8;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#c5e2f5;justify-self:end}.msg.m{background:#f4f9fd}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ex-num{width:auto!important;min-width:34px;padding:0 9px;white-space:nowrap}
+.pic{margin:14px 0}.pic img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line)}.pic figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.read{font-size:15.5px;line-height:1.75;margin-top:10px}.read p{margin:0 0 12px}.read h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ql{margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.6}.ql li{margin-bottom:9px;padding-left:4px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:12px;font-size:14.5px;line-height:1.6}.two>div>div{padding:9px 12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.opt{min-height:40px;padding:6px 13px;border:1px solid #9aa5ad;background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}.opt[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow-dark);font-weight:700}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.mc{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.mc .opt b{margin-right:7px}input.hid{display:none}
+.kw{margin:4px 0;font-weight:700}.lines{margin-top:12px;font-size:15px}.ln{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.ln .ip{display:flex;gap:5px}.ln input.g{width:100px;min-height:38px;padding:4px 8px}.tk{width:40px;min-height:38px;border:1px solid #9aa5ad;background:#fff;font-size:16px;cursor:pointer}
+.wf{display:grid;grid-template-columns:1fr 130px;gap:4px 14px;align-items:center;margin-top:12px;font-size:15.5px;line-height:1.6}.wf .cap{font-weight:700;font-size:14px}.wf input.g,.cloze input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);min-height:36px;padding:2px 8px;font-size:15px;font-weight:600;font-family:inherit}.cloze{font-size:15.5px;line-height:2.5;margin-top:10px}.cloze p{margin-bottom:10px;line-height:2.5}.cloze b{margin:0 3px}
+.res{flex:1 1 100%;background:#fff;border:2px solid var(--yellow-dark);padding:18px 20px}.res h3{font-size:20px}.res table{border-collapse:collapse;margin-top:10px;font-size:14.5px}.res td{padding:6px 18px 6px 0}
+.box{border:1px solid var(--line);background:#fff;padding:14px 18px;margin-top:12px;font-size:14.5px;line-height:1.7}.quote{border-left:4px solid var(--yellow);padding:8px 16px;margin:12px 0;font-size:16px;font-style:italic;background:#fff}.quote span{display:block;font-size:13px;font-style:normal;color:var(--muted)}
+.opt:focus-visible,.tk:focus-visible{outline:3px solid var(--yellow-dark)}
+@media(max-width:700px){.pics,.two{grid-template-columns:1fr}.mc{grid-template-columns:28px 1fr 1fr}.mc .opt:nth-of-type(3){grid-column:2}.ln{grid-template-columns:28px 1fr}.ln .tx{grid-column:1/-1}.wf{grid-template-columns:1fr}.wf .cap{margin-bottom:8px}}
+</style></head><body class="layout-horizontal">
+<nav class="crumb" aria-label="You are here"><div class="crumb-left"><span>Unit 1 · Entertainment</span><span class="crumb-sep">›</span><span>1C</span><span class="crumb-sep">›</span><span class="crumb-current">Test</span></div><div class="crumb-left"><span class="st" id="st" role="status">Loading…</span><a class="btn btn-primary home" href="https://villevian.github.io/ge-tamara/">🏠 My dashboard</a></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1C</span><span class="lesson-tag-section">Test · First (FCE) format</span></div><h1 class="lesson-title">Test 1C: Pictures, adjectives and adverbs</h1><p class="hwlead">65 questions in five parts, just like in the First exam. Take about an hour. Don’t use your notes: it’s more useful to see what you really remember. You’ll get your result at the end.</p></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">This test checks if you can:</div><ul><li class=active>describe a picture with precise words</li><li>say how sure you are: must, could well, looks as if</li><li>choose between adjectives and adverbs</li><li>build new words from one root</li></ul></aside></header>
+<div class="tcom" id="tcom" hidden><b>Teacher’s comment</b><div id="tcomt"></div></div><nav class="steps" aria-label="Steps"><button type="button" data-s="1" title="Lexical cloze: questions 1–15" aria-label="Step 1: Lexical cloze: questions 1–15">1</button><button type="button" data-s="2" title="Structural cloze: questions 16–30" aria-label="Step 2: Structural cloze: questions 16–30">2</button><button type="button" data-s="3" title="Key word transformations: questions 31–40" aria-label="Step 3: Key word transformations: questions 31–40">3</button><button type="button" data-s="4" title="Error correction: questions 41–55" aria-label="Step 4: Error correction: questions 41–55">4</button><button type="button" data-s="5" title="Word formation: questions 56–65" aria-label="Step 5: Word formation: questions 56–65">5</button></nav><main><section id="s1" class="sec"><div class="section-head"><span class="section-kind">Part 1</span><h2 class="section-sub" tabindex="-1"><b>Lexical cloze: questions 1–15</b> · about 12 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Part 1</span><span class="warmup-title">How this part works</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Read the whole text first. Don’t look at the options.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Look at the words before and after the gap: they often go together.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Not sure? Cross out the ones that can’t be right.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">1–15</span><div class="ex-instr">For questions 1–15, read the text below and decide which answer (A, B, C or D) best fits each space. There is an example at the beginning (0).</div></div><div class="row ex0"><span class="lab">0 · Example</span><b>0</b> A looks · B seems · <i>C depicts</i> · D appears</div><div class="read"><h3>The painting in the hall</h3><p>When we moved into our flat, there was already a painting in the hall. It <b>(0)</b> depicts a woman at a window. At first <b>(1)</b> …… it seems very <b>(2)</b> ……: a table, a cup, a grey sky. The colours are so <b>(3)</b> …… that you don’t notice them straight away. But the longer you look, the stranger it becomes.</p>
+<p>In the <b>(4)</b> ……, right in front of you, there’s an empty chair. Somebody has <b>(5)</b> …… just left, because the coffee is still hot. The woman has her <b>(6)</b> …… to the viewer, so we can’t see her face. My husband says that she <b>(7)</b> …… she’s crying. I get the <b>(8)</b> …… that she’s smiling. The picture is open to <b>(9)</b> ……, and that’s why we love it.</p>
+<p>Our guests always have theories. “It <b>(10)</b> …… well be the artist’s wife,” said one. “It <b>(11)</b> …… be somewhere in the north,” said another. “Look at that light!” My mother is more interested in <b>(12)</b> …… life than in art. She only said that the window needed cleaning.</p>
+<p>Last month an expert came. He studied the painting very <b>(13)</b> …… for an hour. Beneath the <b>(14)</b> …… he found another picture: a man on the same chair. So the chair wasn’t always empty. <b>(15)</b> ……, the artist painted over him. We still don’t know why.</p></div><input class="g hid" data-k="p1_1" aria-hidden="true" tabindex="-1"><div class="mc"><b>1</b><button type="button" class="opt" data-for="p1_1" data-v="A" aria-pressed="false" aria-label="1 A eye"><b>A</b>eye</button><button type="button" class="opt" data-for="p1_1" data-v="B" aria-pressed="false" aria-label="1 B face"><b>B</b>face</button><button type="button" class="opt" data-for="p1_1" data-v="C" aria-pressed="false" aria-label="1 C time"><b>C</b>time</button><button type="button" class="opt" data-for="p1_1" data-v="D" aria-pressed="false" aria-label="1 D sight"><b>D</b>sight</button></div><div class="fb" id="fb_p1_1"></div><input class="g hid" data-k="p1_2" aria-hidden="true" tabindex="-1"><div class="mc"><b>2</b><button type="button" class="opt" data-for="p1_2" data-v="A" aria-pressed="false" aria-label="2 A conventionally"><b>A</b>conventionally</button><button type="button" class="opt" data-for="p1_2" data-v="B" aria-pressed="false" aria-label="2 B conventional"><b>B</b>conventional</button><button type="button" class="opt" data-for="p1_2" data-v="C" aria-pressed="false" aria-label="2 C convention"><b>C</b>convention</button><button type="button" class="opt" data-for="p1_2" data-v="D" aria-pressed="false" aria-label="2 D conventions"><b>D</b>conventions</button></div><div class="fb" id="fb_p1_2"></div><input class="g hid" data-k="p1_3" aria-hidden="true" tabindex="-1"><div class="mc"><b>3</b><button type="button" class="opt" data-for="p1_3" data-v="A" aria-pressed="false" aria-label="3 A subtle"><b>A</b>subtle</button><button type="button" class="opt" data-for="p1_3" data-v="B" aria-pressed="false" aria-label="3 B bold"><b>B</b>bold</button><button type="button" class="opt" data-for="p1_3" data-v="C" aria-pressed="false" aria-label="3 C dramatic"><b>C</b>dramatic</button><button type="button" class="opt" data-for="p1_3" data-v="D" aria-pressed="false" aria-label="3 D loud"><b>D</b>loud</button></div><div class="fb" id="fb_p1_3"></div><input class="g hid" data-k="p1_4" aria-hidden="true" tabindex="-1"><div class="mc"><b>4</b><button type="button" class="opt" data-for="p1_4" data-v="A" aria-pressed="false" aria-label="4 A background"><b>A</b>background</button><button type="button" class="opt" data-for="p1_4" data-v="B" aria-pressed="false" aria-label="4 B underground"><b>B</b>underground</button><button type="button" class="opt" data-for="p1_4" data-v="C" aria-pressed="false" aria-label="4 C foreground"><b>C</b>foreground</button><button type="button" class="opt" data-for="p1_4" data-v="D" aria-pressed="false" aria-label="4 D playground"><b>D</b>playground</button></div><div class="fb" id="fb_p1_4"></div><input class="g hid" data-k="p1_5" aria-hidden="true" tabindex="-1"><div class="mc"><b>5</b><button type="button" class="opt" data-for="p1_5" data-v="A" aria-pressed="false" aria-label="5 A obvious"><b>A</b>obvious</button><button type="button" class="opt" data-for="p1_5" data-v="B" aria-pressed="false" aria-label="5 B obviously"><b>B</b>obviously</button><button type="button" class="opt" data-for="p1_5" data-v="C" aria-pressed="false" aria-label="5 C hardly"><b>C</b>hardly</button><button type="button" class="opt" data-for="p1_5" data-v="D" aria-pressed="false" aria-label="5 D lately"><b>D</b>lately</button></div><div class="fb" id="fb_p1_5"></div><input class="g hid" data-k="p1_6" aria-hidden="true" tabindex="-1"><div class="mc"><b>6</b><button type="button" class="opt" data-for="p1_6" data-v="A" aria-pressed="false" aria-label="6 A face"><b>A</b>face</button><button type="button" class="opt" data-for="p1_6" data-v="B" aria-pressed="false" aria-label="6 B side"><b>B</b>side</button><button type="button" class="opt" data-for="p1_6" data-v="C" aria-pressed="false" aria-label="6 C front"><b>C</b>front</button><button type="button" class="opt" data-for="p1_6" data-v="D" aria-pressed="false" aria-label="6 D back"><b>D</b>back</button></div><div class="fb" id="fb_p1_6"></div><input class="g hid" data-k="p1_7" aria-hidden="true" tabindex="-1"><div class="mc"><b>7</b><button type="button" class="opt" data-for="p1_7" data-v="A" aria-pressed="false" aria-label="7 A looks as if"><b>A</b>looks as if</button><button type="button" class="opt" data-for="p1_7" data-v="B" aria-pressed="false" aria-label="7 B looks"><b>B</b>looks</button><button type="button" class="opt" data-for="p1_7" data-v="C" aria-pressed="false" aria-label="7 C seems to"><b>C</b>seems to</button><button type="button" class="opt" data-for="p1_7" data-v="D" aria-pressed="false" aria-label="7 D appears"><b>D</b>appears</button></div><div class="fb" id="fb_p1_7"></div><input class="g hid" data-k="p1_8" aria-hidden="true" tabindex="-1"><div class="mc"><b>8</b><button type="button" class="opt" data-for="p1_8" data-v="A" aria-pressed="false" aria-label="8 A expression"><b>A</b>expression</button><button type="button" class="opt" data-for="p1_8" data-v="B" aria-pressed="false" aria-label="8 B pressure"><b>B</b>pressure</button><button type="button" class="opt" data-for="p1_8" data-v="C" aria-pressed="false" aria-label="8 C impression"><b>C</b>impression</button><button type="button" class="opt" data-for="p1_8" data-v="D" aria-pressed="false" aria-label="8 D impress"><b>D</b>impress</button></div><div class="fb" id="fb_p1_8"></div><input class="g hid" data-k="p1_9" aria-hidden="true" tabindex="-1"><div class="mc"><b>9</b><button type="button" class="opt" data-for="p1_9" data-v="A" aria-pressed="false" aria-label="9 A interpreter"><b>A</b>interpreter</button><button type="button" class="opt" data-for="p1_9" data-v="B" aria-pressed="false" aria-label="9 B interpret"><b>B</b>interpret</button><button type="button" class="opt" data-for="p1_9" data-v="C" aria-pressed="false" aria-label="9 C interpreted"><b>C</b>interpreted</button><button type="button" class="opt" data-for="p1_9" data-v="D" aria-pressed="false" aria-label="9 D interpretation"><b>D</b>interpretation</button></div><div class="fb" id="fb_p1_9"></div><input class="g hid" data-k="p1_10" aria-hidden="true" tabindex="-1"><div class="mc"><b>10</b><button type="button" class="opt" data-for="p1_10" data-v="A" aria-pressed="false" aria-label="10 A can"><b>A</b>can</button><button type="button" class="opt" data-for="p1_10" data-v="B" aria-pressed="false" aria-label="10 B could"><b>B</b>could</button><button type="button" class="opt" data-for="p1_10" data-v="C" aria-pressed="false" aria-label="10 C has"><b>C</b>has</button><button type="button" class="opt" data-for="p1_10" data-v="D" aria-pressed="false" aria-label="10 D does"><b>D</b>does</button></div><div class="fb" id="fb_p1_10"></div><input class="g hid" data-k="p1_11" aria-hidden="true" tabindex="-1"><div class="mc"><b>11</b><button type="button" class="opt" data-for="p1_11" data-v="A" aria-pressed="false" aria-label="11 A must"><b>A</b>must</button><button type="button" class="opt" data-for="p1_11" data-v="B" aria-pressed="false" aria-label="11 B mustn’t"><b>B</b>mustn’t</button><button type="button" class="opt" data-for="p1_11" data-v="C" aria-pressed="false" aria-label="11 C needs"><b>C</b>needs</button><button type="button" class="opt" data-for="p1_11" data-v="D" aria-pressed="false" aria-label="11 D ought"><b>D</b>ought</button></div><div class="fb" id="fb_p1_11"></div><input class="g hid" data-k="p1_12" aria-hidden="true" tabindex="-1"><div class="mc"><b>12</b><button type="button" class="opt" data-for="p1_12" data-v="A" aria-pressed="false" aria-label="12 A ambiguous"><b>A</b>ambiguous</button><button type="button" class="opt" data-for="p1_12" data-v="B" aria-pressed="false" aria-label="12 B abstract"><b>B</b>abstract</button><button type="button" class="opt" data-for="p1_12" data-v="C" aria-pressed="false" aria-label="12 C domestic"><b>C</b>domestic</button><button type="button" class="opt" data-for="p1_12" data-v="D" aria-pressed="false" aria-label="12 D atmospheric"><b>D</b>atmospheric</button></div><div class="fb" id="fb_p1_12"></div><input class="g hid" data-k="p1_13" aria-hidden="true" tabindex="-1"><div class="mc"><b>13</b><button type="button" class="opt" data-for="p1_13" data-v="A" aria-pressed="false" aria-label="13 A careful"><b>A</b>careful</button><button type="button" class="opt" data-for="p1_13" data-v="B" aria-pressed="false" aria-label="13 B carefully"><b>B</b>carefully</button><button type="button" class="opt" data-for="p1_13" data-v="C" aria-pressed="false" aria-label="13 C care"><b>C</b>care</button><button type="button" class="opt" data-for="p1_13" data-v="D" aria-pressed="false" aria-label="13 D careless"><b>D</b>careless</button></div><div class="fb" id="fb_p1_13"></div><input class="g hid" data-k="p1_14" aria-hidden="true" tabindex="-1"><div class="mc"><b>14</b><button type="button" class="opt" data-for="p1_14" data-v="A" aria-pressed="false" aria-label="14 A ceiling"><b>A</b>ceiling</button><button type="button" class="opt" data-for="p1_14" data-v="B" aria-pressed="false" aria-label="14 B roof"><b>B</b>roof</button><button type="button" class="opt" data-for="p1_14" data-v="C" aria-pressed="false" aria-label="14 C ground"><b>C</b>ground</button><button type="button" class="opt" data-for="p1_14" data-v="D" aria-pressed="false" aria-label="14 D surface"><b>D</b>surface</button></div><div class="fb" id="fb_p1_14"></div><input class="g hid" data-k="p1_15" aria-hidden="true" tabindex="-1"><div class="mc"><b>15</b><button type="button" class="opt" data-for="p1_15" data-v="A" aria-pressed="false" aria-label="15 A Presumably"><b>A</b>Presumably</button><button type="button" class="opt" data-for="p1_15" data-v="B" aria-pressed="false" aria-label="15 B Presume"><b>B</b>Presume</button><button type="button" class="opt" data-for="p1_15" data-v="C" aria-pressed="false" aria-label="15 C Probable"><b>C</b>Probable</button><button type="button" class="opt" data-for="p1_15" data-v="D" aria-pressed="false" aria-label="15 D Unlikely"><b>D</b>Unlikely</button></div><div class="fb" id="fb_p1_15"></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="2">Next step: Structural cloze: questions 16–30 →</button></div></div></div></section><section id="s2" class="sec"><div class="section-head"><span class="section-kind">Part 2</span><h2 class="section-sub" tabindex="-1"><b>Structural cloze: questions 16–30</b> · about 12 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Part 2</span><span class="warmup-title">How this part works</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">One word in each space. Never two.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">The missing words are usually small: prepositions, auxiliaries, articles, parts of phrases.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Read the finished text. Does every sentence make sense?</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">16–30</span><div class="ex-instr">For questions 16–30, read the text below and think of the word which best fits each space. Use only <b>one</b> word in each space. There is an example at the beginning (0).</div></div><div class="row ex0"><span class="lab">0 · Example</span><b>0</b> <i>for</i></div><div class="cloze"><h3 style="font-size:19px">A boy in a museum</h3><p>Last Sunday I took my son to an art museum <b>(0)</b> for the first time. He’s ten, and he can <b>(16)</b><input class="g" data-k="p2_16" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 16"> sit still for five minutes, so I was nervous. To <b>(17)</b><input class="g" data-k="p2_17" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 17"> surprise, he loved it.</p>
+<p>We started <b>(18)</b><input class="g" data-k="p2_18" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 18"> a huge painting of a storm. In the background you could just see a small boat. “It looks <b>(19)</b><input class="g" data-k="p2_19" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 19"> if it’s going to sink,” he said. “And that man looks <b>(20)</b><input class="g" data-k="p2_20" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 20"> Grandpa!” He was right.</p>
+<p>The next room was full <b>(21)</b><input class="g" data-k="p2_21" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 21"> abstract pictures. A lot of people say, “I could do that”, <b>(22)</b><input class="g" data-k="p2_22" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 22"> my son didn’t. He stood in front <b>(23)</b><input class="g" data-k="p2_23" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 23"> a red square and was lost <b>(24)</b><input class="g" data-k="p2_24" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 24"> thought. “I think it’s about <b>(25)</b><input class="g" data-k="p2_25" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 25"> angry,” he said at last.</p>
+<p>The guide told us that the artist had died <b>(26)</b><input class="g" data-k="p2_26" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 26"> the age of thirty-one. <b>(27)</b><input class="g" data-k="p2_27" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 27"> many people knew his name when he was alive. Almost all of his pictures <b>(28)</b><input class="g" data-k="p2_28" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 28"> sold after his death, and now they cost millions.</p>
+<p>On the way home my son was very quiet. He seemed to <b>(29)</b><input class="g" data-k="p2_29" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 29"> thinking about something important. “Can we go <b>(30)</b><input class="g" data-k="p2_30" style="width:96px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 30"> next week?” he asked.</p></div><div class="fb" id="fb_p2_16"></div><div class="fb" id="fb_p2_17"></div><div class="fb" id="fb_p2_18"></div><div class="fb" id="fb_p2_19"></div><div class="fb" id="fb_p2_20"></div><div class="fb" id="fb_p2_21"></div><div class="fb" id="fb_p2_22"></div><div class="fb" id="fb_p2_23"></div><div class="fb" id="fb_p2_24"></div><div class="fb" id="fb_p2_25"></div><div class="fb" id="fb_p2_26"></div><div class="fb" id="fb_p2_27"></div><div class="fb" id="fb_p2_28"></div><div class="fb" id="fb_p2_29"></div><div class="fb" id="fb_p2_30"></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="3">Next step: Key word transformations: questions 31–40 →</button></div></div></div></section><section id="s3" class="sec"><div class="section-head"><span class="section-kind">Part 3</span><h2 class="section-sub" tabindex="-1"><b>Key word transformations: questions 31–40</b> · about 15 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Part 3</span><span class="warmup-title">How this part works</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Don’t change the word in bold.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Use two to five words. I’ve is two words: I have.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Check that nothing is missing: the meaning must stay the same.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">31–40</span><div class="ex-instr">For questions 31–40, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. <b>Do not change the word given.</b> You must use between <b>two</b> and <b>five</b> words, including the word given. Here is an example (0).</div></div><div class="row ex0"><span class="lab">0 · Example</span>I usually watch films at home.<div class="kw">tend</div>I <i>tend to watch</i> films at home.</div><div class="row"><span class="w">31</span>I’m sure that this is a picture of Paris.<div class="kw">must</div>This <input class="g" data-k="p3_31" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 31"> a picture of Paris.<div class="fb" id="fb_p3_31"></div></div><div class="row"><span class="w">32</span>It’s quite possible that he’s the artist.<div class="kw">well</div>He <input class="g" data-k="p3_32" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 32"> the artist.<div class="fb" id="fb_p3_32"></div></div><div class="row"><span class="w">33</span>It seems to me that she’s bored.<div class="kw">impression</div>I <input class="g" data-k="p3_33" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 33"> she’s bored.<div class="fb" id="fb_p3_33"></div></div><div class="row"><span class="w">34</span>She seems to be waiting for somebody.<div class="kw">as</div>She <input class="g" data-k="p3_34" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 34"> she’s waiting for somebody.<div class="fb" id="fb_p3_34"></div></div><div class="row"><span class="w">35</span>He did a lot of work last year.<div class="kw">hard</div>He <input class="g" data-k="p3_35" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 35"> last year.<div class="fb" id="fb_p3_35"></div></div><div class="row"><span class="w">36</span>She almost never looks at her phone in a museum.<div class="kw">hardly</div>She <input class="g" data-k="p3_36" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 36"> at her phone in a museum.<div class="fb" id="fb_p3_36"></div></div><div class="row"><span class="w">37</span>You can understand this painting in different ways.<div class="kw">open</div>This painting <input class="g" data-k="p3_37" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 37"> .<div class="fb" id="fb_p3_37"></div></div><div class="row"><span class="w">38</span>I’m sorry to say that the museum is closed.<div class="kw">unfortunately</div><input class="g" data-k="p3_38" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 38"> closed.<div class="fb" id="fb_p3_38"></div></div><div class="row"><span class="w">39</span>He answered in a calm voice.<div class="kw">calmly</div>He <input class="g" data-k="p3_39" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 39"> .<div class="fb" id="fb_p3_39"></div></div><div class="row"><span class="w">40</span>His face is very similar to his father’s.<div class="kw">looks</div>He <input class="g" data-k="p3_40" style="width:270px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="question 40"> his father.<div class="fb" id="fb_p3_40"></div></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="4">Next step: Error correction: questions 41–55 →</button></div></div></div></section><section id="s4" class="sec"><div class="section-head"><span class="section-kind">Part 4</span><h2 class="section-sub" tabindex="-1"><b>Error correction: questions 41–55</b> · about 12 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Part 4</span><span class="warmup-title">How this part works</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Read whole sentences, not lines: a sentence often continues on the next line.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">There’s never more than one extra word in a line.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Usually three to five lines are correct.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">41–55</span><div class="ex-instr">For questions 41–55, read the text below and look carefully at each line. Some of the lines are correct, and some have a word which should not be there. If a line is correct, press the tick (✓). If a line has a word which should <b>not</b> be there, write the word. There are two examples at the beginning (0 and 00).</div></div><div class="lines"><h3 style="font-size:19px;margin-bottom:8px">The yellow dress</h3><div class="ln"><b>0</b><span><b style="color:#047857">✓</b></span><span class="tx">I work in a small gallery as a guide. People often think it’s</span></div><div class="ln"><b>00</b><span><b style="color:#047857">much</b></span><span class="tx">a much boring job, but it isn’t. Every day I meet visitors who</span></div><div class="ln"><b>41</b><span class="ip"><input class="g" data-k="p4_41" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 41"><button type="button" class="tk" data-for="p4_41" data-v="✓" aria-label="Line 41 is correct">✓</button></span><span class="tx">see so different things in the same painting. Yesterday a girl</span></div><div class="fb" id="fb_p4_41"></div><div class="ln"><b>42</b><span class="ip"><input class="g" data-k="p4_42" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 42"><button type="button" class="tk" data-for="p4_42" data-v="✓" aria-label="Line 42 is correct">✓</button></span><span class="tx">said that the man in the picture was looked like her teacher.</span></div><div class="fb" id="fb_p4_42"></div><div class="ln"><b>43</b><span class="ip"><input class="g" data-k="p4_43" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 43"><button type="button" class="tk" data-for="p4_43" data-v="✓" aria-label="Line 43 is correct">✓</button></span><span class="tx">Her brother didn’t agree. “He’s obviously a king,” he said.</span></div><div class="fb" id="fb_p4_43"></div><div class="ln"><b>44</b><span class="ip"><input class="g" data-k="p4_44" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 44"><button type="button" class="tk" data-for="p4_44" data-v="✓" aria-label="Line 44 is correct">✓</button></span><span class="tx">Then an old woman came and looked at very carefully at it.</span></div><div class="fb" id="fb_p4_44"></div><div class="ln"><b>45</b><span class="ip"><input class="g" data-k="p4_45" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 45"><button type="button" class="tk" data-for="p4_45" data-v="✓" aria-label="Line 45 is correct">✓</button></span><span class="tx">“The lady seems to me be unhappy,” she said, “and I know why.”</span></div><div class="fb" id="fb_p4_45"></div><div class="ln"><b>46</b><span class="ip"><input class="g" data-k="p4_46" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 46"><button type="button" class="tk" data-for="p4_46" data-v="✓" aria-label="Line 46 is correct">✓</button></span><span class="tx">She told us a long story about love. It was more interesting</span></div><div class="fb" id="fb_p4_46"></div><div class="ln"><b>47</b><span class="ip"><input class="g" data-k="p4_47" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 47"><button type="button" class="tk" data-for="p4_47" data-v="✓" aria-label="Line 47 is correct">✓</button></span><span class="tx">than my own tour! Unfortunately, for I had to stop her, because</span></div><div class="fb" id="fb_p4_47"></div><div class="ln"><b>48</b><span class="ip"><input class="g" data-k="p4_48" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 48"><button type="button" class="tk" data-for="p4_48" data-v="✓" aria-label="Line 48 is correct">✓</button></span><span class="tx">the gallery was closing. She smiled and went to away slowly.</span></div><div class="fb" id="fb_p4_48"></div><div class="ln"><b>49</b><span class="ip"><input class="g" data-k="p4_49" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 49"><button type="button" class="tk" data-for="p4_49" data-v="✓" aria-label="Line 49 is correct">✓</button></span><span class="tx">Later I found an old photo on the chair where she had sat.</span></div><div class="fb" id="fb_p4_49"></div><div class="ln"><b>50</b><span class="ip"><input class="g" data-k="p4_50" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 50"><button type="button" class="tk" data-for="p4_50" data-v="✓" aria-label="Line 50 is correct">✓</button></span><span class="tx">It showed a young woman in the same bold yellow of dress.</span></div><div class="fb" id="fb_p4_50"></div><div class="ln"><b>51</b><span class="ip"><input class="g" data-k="p4_51" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 51"><button type="button" class="tk" data-for="p4_51" data-v="✓" aria-label="Line 51 is correct">✓</button></span><span class="tx">I looked at the painting again and got the quite impression</span></div><div class="fb" id="fb_p4_51"></div><div class="ln"><b>52</b><span class="ip"><input class="g" data-k="p4_52" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 52"><button type="button" class="tk" data-for="p4_52" data-v="✓" aria-label="Line 52 is correct">✓</button></span><span class="tx">that the two women were the same person. I ran out into the</span></div><div class="fb" id="fb_p4_52"></div><div class="ln"><b>53</b><span class="ip"><input class="g" data-k="p4_53" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 53"><button type="button" class="tk" data-for="p4_53" data-v="✓" aria-label="Line 53 is correct">✓</button></span><span class="tx">street, but she had been disappeared. I’ve kept the photo.</span></div><div class="fb" id="fb_p4_53"></div><div class="ln"><b>54</b><span class="ip"><input class="g" data-k="p4_54" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 54"><button type="button" class="tk" data-for="p4_54" data-v="✓" aria-label="Line 54 is correct">✓</button></span><span class="tx">I hope so she’ll come back one day, because I’d really like</span></div><div class="fb" id="fb_p4_54"></div><div class="ln"><b>55</b><span class="ip"><input class="g" data-k="p4_55" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="line 55"><button type="button" class="tk" data-for="p4_55" data-v="✓" aria-label="Line 55 is correct">✓</button></span><span class="tx">to hear the end of her story.</span></div><div class="fb" id="fb_p4_55"></div></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="5">Next step: Word formation: questions 56–65 →</button></div></div></div></section><section id="s5" class="sec"><div class="section-head"><span class="section-kind">Part 5</span><h2 class="section-sub" tabindex="-1"><b>Word formation: questions 56–65</b> · about 9 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Part 5</span><span class="warmup-title">How this part works</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Decide what you need: a noun, adjective or adverb.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Think about the meaning. Is it about a thing (-ing) or a person (-ed)?</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Check the spelling. Every letter counts.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">56–65</span><div class="ex-instr">For questions 56–65, read the text below. Use the word given in capitals at the end of each line to form a word that fits in the space in the same line. There is an example at the beginning (0).</div></div><div class="wf"><span>My cousin Leo is an <b>(0) artist</b>. He’s only twelve,</span><span class="cap">ART</span><span>but his <b>(56)</b> <input class="g" data-k="p5_56" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 56"> are already on sale in a local café.</span><span class="cap">PAINT</span><span>He started painting <b>(57)</b> <input class="g" data-k="p5_57" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 57"> two years ago, when he broke his leg.</span><span class="cap">SERIOUS</span><span>His first pictures were <b>(58)</b> <input class="g" data-k="p5_58" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 58">: cats, cups and shoes.</span><span class="cap">REAL</span><span>Then he became more <b>(59)</b> <input class="g" data-k="p5_59" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 59"> and used coffee instead of paint.</span><span class="cap">EXPERIMENT</span><span>Some of his works are quite <b>(60)</b> <input class="g" data-k="p5_60" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 60">, like an old film.</span><span class="cap">ATMOSPHERE</span><span>He never explains them, because he enjoys the <b>(61)</b> <input class="g" data-k="p5_61" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 61">.</span><span class="cap">AMBIGUOUS</span><span>My favourite is a <b>(62)</b> <input class="g" data-k="p5_62" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 62"> picture of a storm in a teacup.</span><span class="cap">DRAMA</span><span><b>(63)</b> <input class="g" data-k="p5_63" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 63">, a tourist bought it for two hundred euros.</span><span class="cap">SURPRISE</span><span>“Other people’s <b>(64)</b> <input class="g" data-k="p5_64" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 64"> are more interesting than mine,”</span><span class="cap">INTERPRET</span><span>said Leo <b>(65)</b> <input class="g" data-k="p5_65" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 65">, and he went to buy some more coffee.</span><span class="cap">HONEST</span></div><div class="fb" id="fb_p5_56"></div><div class="fb" id="fb_p5_57"></div><div class="fb" id="fb_p5_58"></div><div class="fb" id="fb_p5_59"></div><div class="fb" id="fb_p5_60"></div><div class="fb" id="fb_p5_61"></div><div class="fb" id="fb_p5_62"></div><div class="fb" id="fb_p5_63"></div><div class="fb" id="fb_p5_64"></div><div class="fb" id="fb_p5_65"></div></article><div class="foot"><div id="warn" class="warn" hidden></div><div id="res" class="res" hidden></div><button class="btn btn-primary" type="button" id="submit">Finish the test and see my result</button><div class="done" id="done" hidden>Finished ✓ Your teacher can see your result.</div></div></div></div></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p><script>const SB="https://zuegojpfhgigsvyrnymt.supabase.co",SK="sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng",LESSON="GE B2 Tamara 1C: Test (FCE)",CODE="0e362b460e994e35368da01ac36d4adb",KEY={"p1_1": {"a": ["D"], "m": "eq", "s": "D sight"}, "p1_2": {"a": ["B"], "m": "eq", "s": "B conventional"}, "p1_3": {"a": ["A"], "m": "eq", "s": "A subtle"}, "p1_4": {"a": ["C"], "m": "eq", "s": "C foreground"}, "p1_5": {"a": ["B"], "m": "eq", "s": "B obviously"}, "p1_6": {"a": ["D"], "m": "eq", "s": "D back"}, "p1_7": {"a": ["A"], "m": "eq", "s": "A looks as if"}, "p1_8": {"a": ["C"], "m": "eq", "s": "C impression"}, "p1_9": {"a": ["D"], "m": "eq", "s": "D interpretation"}, "p1_10": {"a": ["B"], "m": "eq", "s": "B could"}, "p1_11": {"a": ["A"], "m": "eq", "s": "A must"}, "p1_12": {"a": ["C"], "m": "eq", "s": "C domestic"}, "p1_13": {"a": ["B"], "m": "eq", "s": "B carefully"}, "p1_14": {"a": ["D"], "m": "eq", "s": "D surface"}, "p1_15": {"a": ["A"], "m": "eq", "s": "A Presumably"}, "p2_16": {"a": ["hardly", "barely", "scarcely"], "m": "eq", "s": "hardly"}, "p2_17": {"a": ["my", "our", "everyone's", "everybody's"], "m": "eq", "s": "my"}, "p2_18": {"a": ["with", "at"], "m": "eq", "s": "with"}, "p2_19": {"a": ["as"], "m": "eq", "s": "as"}, "p2_20": {"a": ["like"], "m": "eq", "s": "like"}, "p2_21": {"a": ["of"], "m": "eq", "s": "of"}, "p2_22": {"a": ["but", "yet", "though", "although"], "m": "eq", "s": "but"}, "p2_23": {"a": ["of"], "m": "eq", "s": "of"}, "p2_24": {"a": ["in"], "m": "eq", "s": "in"}, "p2_25": {"a": ["being", "feeling", "getting"], "m": "eq", "s": "being"}, "p2_26": {"a": ["at"], "m": "eq", "s": "at"}, "p2_27": {"a": ["not"], "m": "eq", "s": "not"}, "p2_28": {"a": ["were", "got"], "m": "eq", "s": "were"}, "p2_29": {"a": ["be"], "m": "eq", "s": "be"}, "p2_30": {"a": ["back", "again", "there"], "m": "eq", "s": "back"}, "p3_31": {"a": ["must be"], "m": "eq", "s": "must be"}, "p3_32": {"a": ["could well be", "may well be", "might well be"], "m": "eq", "s": "could well be"}, "p3_33": {"a": ["get the impression that", "get the impression", "have the impression that", "have the impression"], "m": "eq", "s": "get the impression that"}, "p3_34": {"a": ["looks as if", "looks as though", "seems as if", "seems as though"], "m": "eq", "s": "looks as if"}, "p3_35": {"a": ["worked hard", "worked very hard", "worked really hard"], "m": "eq", "s": "worked hard"}, "p3_36": {"a": ["hardly ever looks"], "m": "eq", "s": "hardly ever looks"}, "p3_37": {"a": ["is open to interpretation", "is open to different interpretations"], "m": "eq", "s": "is open to interpretation"}, "p3_38": {"a": ["unfortunately the museum is"], "m": "eq", "s": "unfortunately the museum is"}, "p3_39": {"a": ["answered calmly"], "m": "eq", "s": "answered calmly"}, "p3_40": {"a": ["looks like", "looks just like", "looks a lot like", "looks very much like"], "m": "eq", "s": "looks like"}, "p4_41": {"a": ["so"], "m": "eq", "s": "so"}, "p4_42": {"a": ["was"], "m": "eq", "s": "was"}, "p4_43": {"a": ["✓", "v", "ok", "correct", "+"], "m": "eq", "s": "✓ (the line is correct)"}, "p4_44": {"a": ["at"], "m": "eq", "s": "at"}, "p4_45": {"a": ["me"], "m": "eq", "s": "me"}, "p4_46": {"a": ["✓", "v", "ok", "correct", "+"], "m": "eq", "s": "✓ (the line is correct)"}, "p4_47": {"a": ["for"], "m": "eq", "s": "for"}, "p4_48": {"a": ["to"], "m": "eq", "s": "to"}, "p4_49": {"a": ["✓", "v", "ok", "correct", "+"], "m": "eq", "s": "✓ (the line is correct)"}, "p4_50": {"a": ["of"], "m": "eq", "s": "of"}, "p4_51": {"a": ["quite"], "m": "eq", "s": "quite"}, "p4_52": {"a": ["✓", "v", "ok", "correct", "+"], "m": "eq", "s": "✓ (the line is correct)"}, "p4_53": {"a": ["been"], "m": "eq", "s": "been"}, "p4_54": {"a": ["so"], "m": "eq", "s": "so"}, "p4_55": {"a": ["✓", "v", "ok", "correct", "+"], "m": "eq", "s": "✓ (the line is correct)"}, "p5_56": {"a": ["paintings"], "m": "eq", "s": "paintings"}, "p5_57": {"a": ["seriously"], "m": "eq", "s": "seriously"}, "p5_58": {"a": ["realistic"], "m": "eq", "s": "realistic"}, "p5_59": {"a": ["experimental"], "m": "eq", "s": "experimental"}, "p5_60": {"a": ["atmospheric"], "m": "eq", "s": "atmospheric"}, "p5_61": {"a": ["ambiguity"], "m": "eq", "s": "ambiguity"}, "p5_62": {"a": ["dramatic"], "m": "eq", "s": "dramatic"}, "p5_63": {"a": ["surprisingly"], "m": "eq", "s": "surprisingly"}, "p5_64": {"a": ["interpretations"], "m": "eq", "s": "interpretations"}, "p5_65": {"a": ["honestly"], "m": "eq", "s": "honestly"}},HINT={"p1_1": "", "p1_2": "", "p1_3": "", "p1_4": "", "p1_5": "", "p1_6": "", "p1_7": "", "p1_8": "", "p1_9": "", "p1_10": "", "p1_11": "", "p1_12": "", "p1_13": "", "p1_14": "", "p1_15": "", "p2_16": "", "p2_17": "", "p2_18": "", "p2_19": "", "p2_20": "", "p2_21": "", "p2_22": "", "p2_23": "", "p2_24": "", "p2_25": "", "p2_26": "", "p2_27": "", "p2_28": "", "p2_29": "", "p2_30": "", "p3_31": "", "p3_32": "", "p3_33": "", "p3_34": "", "p3_35": "", "p3_36": "", "p3_37": "", "p3_38": "", "p3_39": "", "p3_40": "", "p4_41": "", "p4_42": "", "p4_43": "", "p4_44": "", "p4_45": "", "p4_46": "", "p4_47": "", "p4_48": "", "p4_49": "", "p4_50": "", "p4_51": "", "p4_52": "", "p4_53": "", "p4_54": "", "p4_55": "", "p5_56": "", "p5_57": "", "p5_58": "", "p5_59": "", "p5_60": "", "p5_61": "", "p5_62": "", "p5_63": "", "p5_64": "", "p5_65": ""};
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],LS="hw:"+LESSON+":"+(CODE||"preview");let timer,submitted=false,ready=false,state={checked:{},shown:{}};
+const rpc=(f,b)=>fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SK,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw Error(t);return t?JSON.parse(t):null});
+const norm=s=>(s||"").toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/[.,!?;:"\u201c\u201d]/g," ").replace(/\s+/g," ").trim();
+const ok=(k,v)=>{const x=norm(v);return !!x&&KEY[k].a.some(a=>KEY[k].m==="all"?KEY[k].a.every(b=>x.includes(norm(b))):KEY[k].m==="has"?x.includes(norm(a)):x===norm(a))};
+const el=k=>document.querySelector('.g[data-k="'+k+'"]'),group=p=>Object.keys(KEY).filter(k=>k.startsWith(p+"_")),words=v=>(v||"").trim().split(/\s+/).filter(Boolean).length;
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(80,t.scrollHeight+3)+"px"};
+function collect(){const a={};A(".g[data-k]").forEach(x=>a[x.dataset.k]=x.value);A("input[type=checkbox][data-k]").forEach(x=>a[x.dataset.k]=x.checked?"1":"");a._state=JSON.stringify(state);return a}
+function scores(){const r={};for(const k in KEY){const p=k.split("_")[0];r[p]=r[p]||[0,0];r[p][1]++;if(!state.shown[p]?ok(k,el(k).value):(state.shown[p][k]===1))r[p][0]++}const o={};for(const p in r)o[p]=r[p].join("/");return o}
+function status(t,c=""){$("st").textContent=t;$("st").className="st "+c}
+async function save(){if(!ready)return;try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}if(!CODE){status("Draft: answers are not sent anywhere");return}
+ status("Saving…");try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:collect(),p_score:scores(),p_submitted:submitted});status("Saved ✓","ok");return true}catch(e){status("Not saved online. Your answers are kept on this device.","err");return false}}
+const later=()=>{clearTimeout(timer);timer=setTimeout(save,1200)};
+function check(p){let n=0;const g=group(p);g.forEach(k=>{const e=el(k),f=$("fb_"+k),y=ok(k,e.value);if(y)n++;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" no");const l=k.split("_")[1].replace(/2$/,"");f.textContent=y?"":l+") "+(e.value.trim()?"Not yet. ":"Empty. ")+HINT[k]});
+ $("r_"+p).textContent=n+" / "+g.length+(n===g.length?" · All correct!":" · Read the hints and try again");document.querySelector('[data-show="'+p+'"]').hidden=n===g.length||!g.some(k=>el(k).value.trim());state.checked[p]=1}
+function show(p){const first=!state.shown[p];if(first)state.shown[p]={};group(p).forEach(k=>{const e=el(k),f=$("fb_"+k);if(first)state.shown[p][k]=ok(k,e.value)?1:0;const y=state.shown[p][k]===1;e.disabled=true;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" sh");f.textContent=y?"":k.split("_")[1].replace(/2$/,"")+") Answer: "+KEY[k].s});
+ const sb=document.querySelector('[data-show="'+p+'"]');if(sb){sb.hidden=true;document.querySelector('[data-check="'+p+'"]').hidden=true;$("r_"+p).textContent="Answers shown"}opts()}
+function missing(s){return A(".g[data-k],input[type=checkbox][data-k]",s).filter(x=>x.type==="checkbox"?!x.checked:!x.value.trim()).length}
+function marks(){A("nav button").forEach(b=>b.classList.toggle("ok",missing($("s"+b.dataset.s))===0));A("[data-model]").forEach(b=>b.setAttribute("aria-disabled",words(el(b.dataset.model).value)<8))}
+function go(n,scroll=true){A(".sec").forEach(s=>s.classList.toggle("on",s.id==="s"+n));A("nav button").forEach(b=>{const on=b.dataset.s==n;b.classList.toggle("on",on);on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});A("audio").forEach(a=>a.pause());A("textarea",$("s"+n)).forEach(grow);if(scroll){const h=$("s"+n).querySelector("h2");h.closest(".section-head").scrollIntoView();h.focus({preventScroll:true})}}
+A("nav button").forEach(b=>b.onclick=()=>go(b.dataset.s));A("[data-next]").forEach(b=>b.onclick=()=>go(b.dataset.next));
+const opts=()=>A(".opt").forEach(b=>{const e=el(b.dataset.for);b.setAttribute("aria-pressed",e.value===b.dataset.v);b.disabled=e.disabled});
+A(".opt,.tk").forEach(b=>b.onclick=()=>{const e=el(b.dataset.for);if(e.disabled)return;e.value=b.dataset.v;e.dispatchEvent(new Event("input",{bubbles:true}));opts()});
+A("[data-check]").forEach(b=>b.onclick=()=>{check(b.dataset.check);save()});A("[data-show]").forEach(b=>b.onclick=()=>{show(b.dataset.show);save()});
+A("[data-model]").forEach(b=>b.onclick=()=>{const k=b.dataset.model,m=$("m_"+k);if(words(el(k).value)<8){b.textContent="Write at least 8 words first";return}b.textContent="Compare with a sample answer";m.classList.toggle("show")});
+const fm=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00",SPD=[1,0.9,0.75,1.25];
+A("[data-pl]").forEach(p=>{const a=p.querySelector("audio"),b=p.querySelector(".play-btn"),trk=p.querySelector(".player-progress"),up=()=>{if(a.duration){p.querySelector(".player-progress-bar").style.width=a.currentTime/a.duration*100+"%";p.querySelector(".player-time").textContent=fm(a.currentTime)+" / "+fm(a.duration)}};let i=0;
+ b.onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();a.addEventListener("play",()=>b.classList.add("playing"));["pause","ended"].forEach(e=>a.addEventListener(e,()=>b.classList.remove("playing")));["timeupdate","loadedmetadata","seeked"].forEach(e=>a.addEventListener(e,up));up();
+ trk.onclick=e=>{const r=trk.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};A("[data-sk]",p).forEach(x=>x.onclick=()=>{a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +x.dataset.sk))});const sp=p.querySelector("[data-sp]");sp.onclick=()=>{i=(i+1)%SPD.length;a.playbackRate=SPD[i];sp.querySelector("span").textContent=SPD[i]+"×"}});
+A("audio").forEach(a=>a.addEventListener("play",()=>A("audio").forEach(x=>{if(x!==a)x.pause()})));
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.k)return;if(t.tagName==="TEXTAREA")grow(t);t.classList.remove("right","wrong");const f=$("fb_"+t.dataset.k);if(f)f.className="fb";marks();later()});
+const groups=[...new Set(Object.keys(KEY).map(k=>k.split("_")[0]))];
+function results(){const s=scores();let n=0,t=0;const rows=groups.map((p,i)=>{const [a,b]=s[p].split("/").map(Number);n+=a;t+=b;return "<tr><td>Part "+(i+1)+"</td><td><b>"+a+" / "+b+"</b></td></tr>"}).join("");$("res").hidden=false;$("res").innerHTML="<h3>Your result: "+n+" / "+t+" ("+Math.round(n/t*100)+"%)</h3><table>"+rows+"</table><p style='margin-top:10px'>Go back to each part to see the correct answers. We’ll look at the difficult ones together in class.</p>"}
+async function send(){groups.forEach(p=>{if(!state.shown[p])show(p)});results();const b=$("submit");submitted=true;b.disabled=true;const r=await save();b.disabled=false;$("warn").hidden=true;if(CODE&&!r){submitted=false;$("warn").hidden=false;$("warn").textContent="It wasn’t sent. Check your internet and press the button again.";return}b.textContent=CODE?"Finished ✓":"Draft: nothing was sent";if(CODE)$("done").hidden=false}
+let warned=false;$("submit").onclick=()=>{const m=A(".sec").map((s,i)=>[i+1,missing(s)]).filter(x=>x[1]);if(m.length&&!warned){warned=true;$("warn").hidden=false;$("warn").textContent="Some tasks are still empty: step "+m.map(x=>x[0]).join(", ")+". You can go back, or send it anyway.";$("submit").textContent="Send anyway";return}warned=false;send()};
+(async()=>{let a=null;if(CODE)try{const d=(await rpc("get_my_hw",{p_code:CODE,p_lesson:LESSON})||[])[0];if(d){a=d.answers;submitted=!!d.submitted;if(d.teacher_comment){$("tcom").hidden=false;$("tcomt").textContent=d.teacher_comment}}}catch(e){}
+ if(!a)try{a=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+ if(a){A(".g[data-k]").forEach(x=>{if(a[x.dataset.k]!=null)x.value=a[x.dataset.k]});A("input[type=checkbox][data-k]").forEach(x=>x.checked=a[x.dataset.k]==="1");try{state=Object.assign(state,JSON.parse(a._state||"{}"))}catch(e){}for(const p in state.checked)check(p);for(const p in state.shown)show(p);if(Object.keys(state.shown).length)results()}
+ if(submitted){$("submit").textContent="Finished ✓";$("done").hidden=false}opts();ready=true;marks();go(/^#[1-9]$/.test(location.hash)&&$("s"+location.hash[1])?location.hash[1]:1,false);status(CODE?"Your answers save automatically":"Draft: answers are not sent anywhere")})();</script></body></html>
