@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tamara 1C · In class</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#F2B900; --yellow-dark:#D9A700; --yellow-soft:#FFF4CC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e8e8e8;
+  --card:#ffffff; --bg:#faf9f6; --focus:#FFE68C; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#fafaf7;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#fffbe8}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#fffbe8;
+  border:1px solid #f0d47a;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f0d47a;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#fafaf7;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #f0d47a;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #f0d47a}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#6b5200;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9a700;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#f0d47a;justify-self:end}.msg.m{background:#fafaf7}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ex-num{width:auto!important;min-width:34px;padding:0 9px;white-space:nowrap}
+.pic{margin:14px 0}.pic img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line)}.pic figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.read{font-size:15.5px;line-height:1.75;margin-top:10px}.read p{margin:0 0 12px}.read h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ql{margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.6}.ql li{margin-bottom:9px;padding-left:4px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:12px;font-size:14.5px;line-height:1.6}.two>div>div{padding:9px 12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.opt{min-height:40px;padding:6px 13px;border:1px solid #9aa5ad;background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}.opt[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow-dark);font-weight:700}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.mc{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.mc .opt b{margin-right:7px}input.hid{display:none}
+.kw{margin:4px 0;font-weight:700}.lines{margin-top:12px;font-size:15px}.ln{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.ln .ip{display:flex;gap:5px}.ln input.g{width:100px;min-height:38px;padding:4px 8px}.tk{width:40px;min-height:38px;border:1px solid #9aa5ad;background:#fff;font-size:16px;cursor:pointer}
+.wf{display:grid;grid-template-columns:1fr 130px;gap:4px 14px;align-items:center;margin-top:12px;font-size:15.5px;line-height:1.6}.wf .cap{font-weight:700;font-size:14px}.wf input.g,.cloze input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);min-height:36px;padding:2px 8px;font-size:15px;font-weight:600;font-family:inherit}.cloze{font-size:15.5px;line-height:2.5;margin-top:10px}.cloze p{margin-bottom:10px;line-height:2.5}.cloze b{margin:0 3px}
+.res{flex:1 1 100%;background:#fff;border:2px solid var(--yellow-dark);padding:18px 20px}.res h3{font-size:20px}.res table{border-collapse:collapse;margin-top:10px;font-size:14.5px}.res td{padding:6px 18px 6px 0}
+.box{border:1px solid var(--line);background:#fff;padding:14px 18px;margin-top:12px;font-size:14.5px;line-height:1.7}.quote{border-left:4px solid var(--yellow);padding:8px 16px;margin:12px 0;font-size:16px;font-style:italic;background:#fff}.quote span{display:block;font-size:13px;font-style:normal;color:var(--muted)}
+.opt:focus-visible,.tk:focus-visible{outline:3px solid var(--yellow-dark)}
+@media(max-width:700px){.pics,.two{grid-template-columns:1fr}.mc{grid-template-columns:28px 1fr 1fr}.mc .opt:nth-of-type(3){grid-column:2}.ln{grid-template-columns:28px 1fr}.ln .tx{grid-column:1/-1}.wf{grid-template-columns:1fr}.wf .cap{margin-bottom:8px}}
+</style></head><body class="layout-horizontal">
+<nav class="crumb" aria-label="You are here"><div class="crumb-left"><span>Unit 1 · Entertainment</span><span class="crumb-sep">›</span><span>1C</span><span class="crumb-sep">›</span><span class="crumb-current">In class</span></div><div class="crumb-left"><span class="st" id="st" role="status">Loading…</span><a class="btn btn-primary home" href="https://villevian.github.io/ge-tamara/">🏠 My dashboard</a></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1C</span><span class="lesson-tag-section">In class</span></div><h1 class="lesson-title">In the picture</h1><p class="hwlead">The listening and the grammar are done. Today you’re a guide, a detective and an artist. The exercises have the same numbers as in the book.</p></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">In this lesson, you:</div><ul><li class=active>talk about pictures and art</li><li>guess and say how sure you are</li><li>choose between hard and hardly, calm and calmly</li><li>present a painting to a listener</li></ul></aside></header>
+<div class="tcom" id="tcom" hidden><b>Teacher’s comment</b><div id="tcomt"></div></div><section class="vocab-toggle-wrap"><button class="vocab-toggle-btn" id="vb" type="button" aria-expanded="false" aria-controls="vp"><span class="vt-icon">📖</span><span class="vt-label">Key vocabulary for this lesson</span><span class="vt-count">describing a picture + where things are + how sure you are</span><span class="vt-arrow">▾</span></button><div class="vocab-toggle-panel" id="vp" hidden><div class="vt-group"><div class="vt-group-head">Describing a picture</div><div class="vt-list"><div class="vt-item"><span class="vt-word">bold</span> <span class="vt-ipa">/bəʊld/</span> <span class="vt-gloss">very bright, strong and clear</span></div><div class="vt-item"><span class="vt-word">subtle</span> <span class="vt-ipa">/ˈsʌtl/</span> <span class="vt-gloss">soft and delicate, not strong</span></div><div class="vt-item"><span class="vt-word">conventional</span> <span class="vt-ipa">/kənˈvenʃənl/</span> <span class="vt-gloss">traditional, not new or different</span></div><div class="vt-item"><span class="vt-word">dramatic</span> <span class="vt-ipa">/drəˈmætɪk/</span> <span class="vt-gloss">full of exciting action</span></div><div class="vt-item"><span class="vt-word">atmospheric</span> <span class="vt-ipa">/ˌætməsˈferɪk/</span> <span class="vt-gloss">creating a special mood</span></div><div class="vt-item"><span class="vt-word">abstract</span> <span class="vt-ipa">/ˈæbstrækt/</span> <span class="vt-gloss">showing ideas or feelings, not real things</span></div><div class="vt-item"><span class="vt-word">realistic</span> <span class="vt-ipa">/ˌrɪəˈlɪstɪk/</span> <span class="vt-gloss">like in a photo</span></div><div class="vt-item"><span class="vt-word">ambiguous</span> <span class="vt-ipa">/æmˈbɪɡjuəs/</span> <span class="vt-gloss">with more than one possible meaning</span></div><div class="vt-item"><span class="vt-word">open to interpretation</span> <span class="vt-ipa">/ɪnˌtɜːprɪˈteɪʃn/</span> <span class="vt-gloss">people can understand it differently</span></div><div class="vt-item"><span class="vt-word">domestic</span> <span class="vt-ipa">/dəˈmestɪk/</span> <span class="vt-gloss">about home and family</span></div></div></div><div class="vt-group"><div class="vt-group-head">Where things are</div><div class="vt-list"><div class="vt-item"><span class="vt-word">in the foreground</span> <span class="vt-ipa">/ˈfɔːɡraʊnd/</span> <span class="vt-gloss">at the front</span></div><div class="vt-item"><span class="vt-word">in the background</span> <span class="vt-ipa">/ˈbækɡraʊnd/</span> <span class="vt-gloss">at the back</span></div><div class="vt-item"><span class="vt-word">beneath the surface</span> <span class="vt-ipa">/bɪˈniːθ/</span> <span class="vt-gloss">hidden, not obvious at first</span></div><div class="vt-item"><span class="vt-word">underlying</span> <span class="vt-ipa">/ˌʌndəˈlaɪɪŋ/</span> <span class="vt-gloss">real, but not easy to notice</span></div><div class="vt-item"><span class="vt-word">depict</span> <span class="vt-ipa">/dɪˈpɪkt/</span> <span class="vt-gloss">show in a picture or story</span></div></div></div><div class="vt-group"><div class="vt-group-head">How sure you are</div><div class="vt-list"><div class="vt-item"><span class="vt-word">must / obviously</span> <span class="vt-gloss">I’m sure</span></div><div class="vt-item"><span class="vt-word">could well</span> <span class="vt-gloss">it’s quite likely</span></div><div class="vt-item"><span class="vt-word">presumably</span> <span class="vt-ipa">/prɪˈzjuːməbli/</span> <span class="vt-gloss">I think so, but I haven’t checked</span></div><div class="vt-item"><span class="vt-word">seem to / appear to</span> <span class="vt-gloss">that’s how it looks to me</span></div><div class="vt-item"><span class="vt-word">look + adjective</span> <span class="vt-gloss">He looks proud.</span></div><div class="vt-item"><span class="vt-word">look like + noun</span> <span class="vt-gloss">He looks like a wealthy man.</span></div><div class="vt-item"><span class="vt-word">look as if + sentence</span> <span class="vt-gloss">He looks as if he’s lost in thought.</span></div></div></div></div></section><nav class="steps" aria-label="Steps"><button type="button" data-s="1" title="What is art?" aria-label="Step 1: What is art?">1</button><button type="button" data-s="2" title="Who is he?" aria-label="Step 2: Who is he?">2</button><button type="button" data-s="3" title="You’re the guide" aria-label="Step 3: You’re the guide">3</button><button type="button" data-s="4" title="Small words, big difference" aria-label="Step 4: Small words, big difference">4</button><button type="button" data-s="5" title="Fortunately, unfortunately" aria-label="Step 5: Fortunately, unfortunately">5</button><button type="button" data-s="6" title="Present a painting" aria-label="Step 6: Present a painting">6</button><button type="button" data-s="7" title="Look back at Unit 1" aria-label="Step 7: Look back at Unit 1">7</button></nav><main><section id="s1" class="sec"><div class="section-head"><span class="section-kind">Speaking</span><h2 class="section-sub" tabindex="-1"><b>What is art?</b> · about 8 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Say more</span><span class="warmup-title">Three ways to react</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">I think what he means is …</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">That’s true up to a point, but …</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">I couldn’t disagree more, to be honest.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">1</span><div class="ex-instr">Read the quotations about art. Discuss what you think each quotation means. How far do you agree with each one? Explain why.</div></div><div class="quote">Modern art = I could do that + Yeah, but you didn’t.<span>Craig Damrauer</span></div><div class="quote">Advertising is the greatest art form of the 20th century.<span>Marshall McLuhan</span></div><div class="quote">Art is eternal, but life is short.<span>Evelyn de Morgan</span></div><div class="quote">The more minimal the art, the more maximum the explanation.<span>Hilton Kramer</span></div><textarea class="g notes" data-k="n1" placeholder="Notes" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="2">Next step: Who is he? →</button></div></div></div></section><section id="s2" class="sec"><div class="section-head"><span class="section-kind">Speaking</span><h2 class="section-sub" tabindex="-1"><b>Who is he?</b> · about 9 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">How sure are you?</span><span class="warmup-title">From certain to possible</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">He <b>must be</b> … / He’s <b>obviously</b> …</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">It <b>could well be</b> …</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">He <b>seems to be</b> … / <b>appears to be</b> …</div></div><div class="strat-card"><div class="strat-num">4</div><div class="strat-text">He <b>looks</b> proud. / <b>looks like</b> a poet. / <b>looks as if</b> he’s waiting.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">2</span><div class="ex-instr">Look at this painting. Discuss who the character might be and what you think is happening.</div></div><figure class="pic"><img src="img/friedrich-wanderer.jpg" alt="A man with a stick stands on a rock with his back to us and looks at mountains and fog"><figcaption>Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818</figcaption></figure></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">3–4</span><div class="ex-instr">At home you chose adjectives for this painting and decided which sentences you agreed with. Which one do you disagree with most? Convince me.</div></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game A</span><div class="ex-instr">Now he turns round. What does his face look like, and what does he say to you? Use at least three phrases from the list.</div></div><textarea class="g notes" data-k="n2" placeholder="He looks as if …" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="3">Next step: You’re the guide →</button></div></div></div></section><section id="s3" class="sec"><div class="section-head"><span class="section-kind">Role-play</span><h2 class="section-sub" tabindex="-1"><b>You’re the guide</b> · about 10 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Build your tour</span><span class="warmup-title">Surface, then secrets</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text"><b>On the surface</b>, this looks like …</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text"><b>But look carefully</b> and you’ll notice …</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text"><b>This could well be a symbol of</b> …</div></div><div class="strat-card"><div class="strat-num">4</div><div class="strat-text"><b>The underlying message</b> seems to be …</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">6A</span><div class="ex-instr">At home you listened to a guide. Now you are the guide, and I’m a tourist who knows nothing about art. Show me the two paintings.</div></div><div class="pics"><figure class="pic"><img src="img/metsu-man-writing.jpg" alt="A young man writes a letter"><figcaption>Gabriel Metsu, Man Writing a Letter</figcaption></figure><figure class="pic"><img src="img/metsu-woman-reading.jpg" alt="A woman reads a letter, her maid looks at a painting"><figcaption>Gabriel Metsu, Woman Reading a Letter</figcaption></figure></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">6B</span><div class="ex-instr">Discuss the questions.</div></div><ol class="ql"><li>What was different from your first impression?</li><li>What do you think was in the letter? What did she write back?</li><li>Which details would a modern painter use to tell the same story? A phone? A cup of coffee?</li></ol><textarea class="g notes" data-k="n6" placeholder="Notes" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="4">Next step: Small words, big difference →</button></div></div></div></section><section id="s4" class="sec"><div class="section-head"><span class="section-kind">Grammar</span><h2 class="section-sub" tabindex="-1"><b>Small words, big difference</b> · about 7 min</h2></div><div class="work-area"><div class="work-area-left"><div class="grammar-box"><div class="grammar-label">Look closer</div><div class="grammar-title">hard or hardly?</div><p class="grammar-intro">Some adverbs have two forms with different meanings.</p><ol class="grammar-examples"><li>She worked <strong>hard</strong>. (= a lot) / She <strong>hardly</strong> worked. (= almost not)</li><li>He arrived <strong>late</strong>. (= not on time) / I haven’t seen him <strong>lately</strong>. (= recently)</li><li>He looks <strong>calm</strong>. (he is calm) / He looked <strong>calmly</strong> at the sea. (how he did it)</li></ol></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">9–10</span><div class="ex-instr">You did the rules and the practice at home. Now choose the right word in brackets and explain the difference.</div></div><div class="row ex0"><span class="lab">0 · Example</span>I’ve <i>hardly</i> (hard / hardly) slept. I’m exhausted.</div><div class="row"><span class="w">a)</span>She studied <input class="g" data-k="c9_a" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap a"> (hard / hardly) all year and passed.<div class="fb" id="fb_c9_a"></div></div><div class="row"><span class="w">b)</span>You’ve <input class="g" data-k="c9_b" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap b"> (hard / hardly) touched your soup. Don’t you like it?<div class="fb" id="fb_c9_b"></div></div><div class="row"><span class="w">c)</span>Have you been to any good exhibitions <input class="g" data-k="c9_c" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap c"> (late / lately)?<div class="fb" id="fb_c9_c"></div></div><div class="row"><span class="w">d)</span>The guide looked <input class="g" data-k="c9_d" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap d"> (nervous / nervously). His hands were shaking.<div class="fb" id="fb_c9_d"></div></div><div class="row"><span class="w">e)</span>The guide looked <input class="g" data-k="c9_e" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap e"> (nervous / nervously) at his watch.<div class="fb" id="fb_c9_e"></div></div><div class="row"><span class="w">f)</span>The soup smells <input class="g" data-k="c9_f" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap f"> (strange / strangely).<div class="fb" id="fb_c9_f"></div></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="c9">Check answers</button><span class="score" id="r_c9" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="c9" hidden>Show answers</button></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="5">Next step: Fortunately, unfortunately →</button></div></div></div></section><section id="s5" class="sec"><div class="section-head"><span class="section-kind">Game</span><h2 class="section-sub" tabindex="-1"><b>Fortunately, unfortunately</b> · about 6 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Rules</span><span class="warmup-title">One sentence each</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">I start the story with one sentence.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">You go on with <b>Unfortunately</b>, …</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">I answer with <b>Fortunately</b>, …</div></div><div class="strat-card"><div class="strat-num">4</div><div class="strat-text">Every third turn, choose a different adverb: Sadly, Amazingly, Interestingly, Obviously, Hopefully.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">Game B</span><div class="ex-instr">Let’s tell a story together. It starts like this: “One day a museum guard fell asleep in front of a very expensive painting.”</div></div><div class="row ex0"><span class="lab">0 · Example</span>“Unfortunately, he was still holding his coffee.”</div><textarea class="g notes" data-k="n5" placeholder="The best sentence from our story" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="6">Next step: Present a painting →</button></div></div></div></section><section id="s6" class="sec"><div class="section-head"><span class="section-kind">Speaking task</span><h2 class="section-sub" tabindex="-1"><b>Present a painting</b> · about 13 min</h2></div><div class="work-area"><div class="work-area-left"><div class="box"><b>Useful language</b><br>The painting shows …<br>In the background / At the back of the picture, you can (just) see …<br>In the foreground / At the front of the picture, there is …<br>To the right / left of the (man) …<br>In the (bottom / top right-hand) corner, you can (just) see …</div><div class="warmup"><div class="warmup-head"><span class="warmup-badge">When you listen</span><span class="warmup-title">Ask at least two questions</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">What gives you that impression?</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Why do you think the painter …?</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">What’s happening outside the picture?</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">11–12A</span><div class="ex-instr">Show your painting to me and present your comments and ideas. Use your notes from home, but don’t read them.</div></div><figure class="pic"><img src="img/velazquez-las-meninas.jpg" alt="A small princess with her maids, a painter and a big dog"><figcaption>Student A: Diego Velázquez, Las Meninas, 1656 (part of the painting)</figcaption></figure></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">12B</span><div class="ex-instr">Now it’s my turn. Listen to me and ask two questions about my painting. Then tell me: which of the two would you put on your wall, and why?</div></div><figure class="pic"><img src="img/seurat-grande-jatte.jpg" alt="People relax on a river bank on a sunny afternoon"><figcaption>Student B: Georges Seurat, A Sunday on La Grande Jatte, 1884–86</figcaption></figure><textarea class="g notes" data-k="n12" placeholder="Notes" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="7">Next step: Look back at Unit 1 →</button></div></div></div></section><section id="s7" class="sec"><div class="section-head"><span class="section-kind">My outcomes</span><h2 class="section-sub" tabindex="-1"><b>Look back at Unit 1</b> · about 5 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Next</span><span class="warmup-title">Your Unit 1 finish line</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Do <a href='grammar-reference-unit-1.html'>Grammar reference Unit 1</a>.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Do your test in the First (FCE) format.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">We’ll go through the difficult questions together.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">★</span><div class="ex-instr">Discuss the questions.</div></div><ol class="ql"><li>What conversations, listening texts or reading texts did you enjoy the most and why?</li><li>Can you talk about music, books and films more confidently? If so, why? How has this unit helped?</li><li>Which of the four skills (reading, writing, speaking, listening) do you find the most challenging? How has this unit helped with this skill?</li><li>What can you do outside the classroom to revise language or skills from this unit?</li></ol><textarea class="g notes" data-k="n13" placeholder="One thing I’ll do this week" aria-label="Your answer"></textarea></article><div class="foot"><div id="warn" class="warn" hidden></div><div id="res" class="res" hidden></div><button class="btn btn-primary" type="button" id="submit">Finish the lesson</button><div class="done" id="done" hidden>Done ✓ Everything is saved. Great work today!</div></div></div></div></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p><script>const SB="https://zuegojpfhgigsvyrnymt.supabase.co",SK="sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng",LESSON="GE B2 Tamara 1C: In class",CODE="0e362b460e994e35368da01ac36d4adb",KEY={"c9_a": {"a": ["hard"], "m": "eq", "s": "hard"}, "c9_b": {"a": ["hardly"], "m": "eq", "s": "hardly"}, "c9_c": {"a": ["lately"], "m": "eq", "s": "lately"}, "c9_d": {"a": ["nervous"], "m": "eq", "s": "nervous"}, "c9_e": {"a": ["nervously"], "m": "eq", "s": "nervously"}, "c9_f": {"a": ["strange"], "m": "eq", "s": "strange"}},HINT={"c9_a": "Did she study a lot or almost not at all?", "c9_b": "The bowl is still full.", "c9_c": "Recently, or not on time?", "c9_d": "Is “look” an action here, or does it mean “seem”?", "c9_e": "Here he really does something with his eyes.", "c9_f": "Smell, taste, look, feel: we describe the soup, not the action."};
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],LS="hw:"+LESSON+":"+(CODE||"preview");let timer,submitted=false,ready=false,state={checked:{},shown:{}};
+const rpc=(f,b)=>fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SK,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw Error(t);return t?JSON.parse(t):null});
+const norm=s=>(s||"").toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/[.,!?;:"\u201c\u201d]/g," ").replace(/\s+/g," ").trim();
+const ok=(k,v)=>{const x=norm(v);return !!x&&KEY[k].a.some(a=>KEY[k].m==="all"?KEY[k].a.every(b=>x.includes(norm(b))):KEY[k].m==="has"?x.includes(norm(a)):x===norm(a))};
+const el=k=>document.querySelector('.g[data-k="'+k+'"]'),group=p=>Object.keys(KEY).filter(k=>k.startsWith(p+"_")),words=v=>(v||"").trim().split(/\s+/).filter(Boolean).length;
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(80,t.scrollHeight+3)+"px"};
+function collect(){const a={};A(".g[data-k]").forEach(x=>a[x.dataset.k]=x.value);A("input[type=checkbox][data-k]").forEach(x=>a[x.dataset.k]=x.checked?"1":"");a._state=JSON.stringify(state);return a}
+function scores(){const r={};for(const k in KEY){const p=k.split("_")[0];r[p]=r[p]||[0,0];r[p][1]++;if(!state.shown[p]?ok(k,el(k).value):(state.shown[p][k]===1))r[p][0]++}const o={};for(const p in r)o[p]=r[p].join("/");return o}
+function status(t,c=""){$("st").textContent=t;$("st").className="st "+c}
+async function save(){if(!ready)return;try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}if(!CODE){status("Draft: answers are not sent anywhere");return}
+ status("Saving…");try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:collect(),p_score:scores(),p_submitted:submitted});status("Saved ✓","ok");return true}catch(e){status("Not saved online. Your answers are kept on this device.","err");return false}}
+const later=()=>{clearTimeout(timer);timer=setTimeout(save,1200)};
+function check(p){let n=0;const g=group(p);g.forEach(k=>{const e=el(k),f=$("fb_"+k),y=ok(k,e.value);if(y)n++;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" no");const l=k.split("_")[1].replace(/2$/,"");f.textContent=y?"":l+") "+(e.value.trim()?"Not yet. ":"Empty. ")+HINT[k]});
+ $("r_"+p).textContent=n+" / "+g.length+(n===g.length?" · All correct!":" · Read the hints and try again");document.querySelector('[data-show="'+p+'"]').hidden=n===g.length||!g.some(k=>el(k).value.trim());state.checked[p]=1}
+function show(p){const first=!state.shown[p];if(first)state.shown[p]={};group(p).forEach(k=>{const e=el(k),f=$("fb_"+k);if(first)state.shown[p][k]=ok(k,e.value)?1:0;const y=state.shown[p][k]===1;e.disabled=true;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" sh");f.textContent=y?"":k.split("_")[1].replace(/2$/,"")+") Answer: "+KEY[k].s});
+ const sb=document.querySelector('[data-show="'+p+'"]');if(sb){sb.hidden=true;document.querySelector('[data-check="'+p+'"]').hidden=true;$("r_"+p).textContent="Answers shown"}opts()}
+function missing(s){return A(".g[data-k],input[type=checkbox][data-k]",s).filter(x=>x.type==="checkbox"?!x.checked:!x.value.trim()).length}
+function marks(){A("nav button").forEach(b=>b.classList.toggle("ok",missing($("s"+b.dataset.s))===0));A("[data-model]").forEach(b=>b.setAttribute("aria-disabled",words(el(b.dataset.model).value)<8))}
+function go(n,scroll=true){A(".sec").forEach(s=>s.classList.toggle("on",s.id==="s"+n));A("nav button").forEach(b=>{const on=b.dataset.s==n;b.classList.toggle("on",on);on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});A("audio").forEach(a=>a.pause());A("textarea",$("s"+n)).forEach(grow);if(scroll){const h=$("s"+n).querySelector("h2");h.closest(".section-head").scrollIntoView();h.focus({preventScroll:true})}}
+A("nav button").forEach(b=>b.onclick=()=>go(b.dataset.s));A("[data-next]").forEach(b=>b.onclick=()=>go(b.dataset.next));
+const opts=()=>A(".opt").forEach(b=>{const e=el(b.dataset.for);b.setAttribute("aria-pressed",e.value===b.dataset.v);b.disabled=e.disabled});
+A(".opt,.tk").forEach(b=>b.onclick=()=>{const e=el(b.dataset.for);if(e.disabled)return;e.value=b.dataset.v;e.dispatchEvent(new Event("input",{bubbles:true}));opts()});
+A("[data-check]").forEach(b=>b.onclick=()=>{check(b.dataset.check);save()});A("[data-show]").forEach(b=>b.onclick=()=>{show(b.dataset.show);save()});
+A("[data-model]").forEach(b=>b.onclick=()=>{const k=b.dataset.model,m=$("m_"+k);if(words(el(k).value)<8){b.textContent="Write at least 8 words first";return}b.textContent="Compare with a sample answer";m.classList.toggle("show")});
+const vb=$("vb");vb.onclick=()=>{const o=vb.getAttribute("aria-expanded")==="true";vb.setAttribute("aria-expanded",!o);$("vp").hidden=o};
+const fm=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00",SPD=[1,0.9,0.75,1.25];
+A("[data-pl]").forEach(p=>{const a=p.querySelector("audio"),b=p.querySelector(".play-btn"),trk=p.querySelector(".player-progress"),up=()=>{if(a.duration){p.querySelector(".player-progress-bar").style.width=a.currentTime/a.duration*100+"%";p.querySelector(".player-time").textContent=fm(a.currentTime)+" / "+fm(a.duration)}};let i=0;
+ b.onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();a.addEventListener("play",()=>b.classList.add("playing"));["pause","ended"].forEach(e=>a.addEventListener(e,()=>b.classList.remove("playing")));["timeupdate","loadedmetadata","seeked"].forEach(e=>a.addEventListener(e,up));up();
+ trk.onclick=e=>{const r=trk.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};A("[data-sk]",p).forEach(x=>x.onclick=()=>{a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +x.dataset.sk))});const sp=p.querySelector("[data-sp]");sp.onclick=()=>{i=(i+1)%SPD.length;a.playbackRate=SPD[i];sp.querySelector("span").textContent=SPD[i]+"×"}});
+A("audio").forEach(a=>a.addEventListener("play",()=>A("audio").forEach(x=>{if(x!==a)x.pause()})));
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.k)return;if(t.tagName==="TEXTAREA")grow(t);t.classList.remove("right","wrong");const f=$("fb_"+t.dataset.k);if(f)f.className="fb";marks();later()});
+async function send(){const b=$("submit");submitted=true;b.disabled=true;const r=await save();b.disabled=false;$("warn").hidden=true;if(CODE&&!r){submitted=false;$("warn").hidden=false;$("warn").textContent="It wasn’t sent. Check your internet and press the button again.";return}b.textContent=CODE?"Saved ✓":"Draft: nothing was sent";if(CODE)$("done").hidden=false}
+let warned=false;$("submit").onclick=()=>{const m=A(".sec").map((s,i)=>[i+1,missing(s)]).filter(x=>x[1]);if(m.length&&!warned){warned=true;$("warn").hidden=false;$("warn").textContent="Some tasks are still empty: step "+m.map(x=>x[0]).join(", ")+". You can go back, or send it anyway.";$("submit").textContent="Send anyway";return}warned=false;send()};
+(async()=>{let a=null;if(CODE)try{const d=(await rpc("get_my_hw",{p_code:CODE,p_lesson:LESSON})||[])[0];if(d){a=d.answers;submitted=!!d.submitted;if(d.teacher_comment){$("tcom").hidden=false;$("tcomt").textContent=d.teacher_comment}}}catch(e){}
+ if(!a)try{a=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+ if(a){A(".g[data-k]").forEach(x=>{if(a[x.dataset.k]!=null)x.value=a[x.dataset.k]});A("input[type=checkbox][data-k]").forEach(x=>x.checked=a[x.dataset.k]==="1");try{state=Object.assign(state,JSON.parse(a._state||"{}"))}catch(e){}for(const p in state.checked)check(p);for(const p in state.shown)show(p)}
+ if(submitted){$("submit").textContent="Saved ✓";$("done").hidden=false}opts();ready=true;marks();go(/^#[1-9]$/.test(location.hash)&&$("s"+location.hash[1])?location.hash[1]:1,false);status(CODE?"Your answers save automatically":"Draft: answers are not sent anywhere")})();</script></body></html>

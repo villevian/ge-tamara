@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tamara 1B · Before class</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --yellow:#8ECBF2; --yellow-dark:#1F78B8; --yellow-soft:#E3F2FC;
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#dfe8ef;
+  --card:#ffffff; --bg:#f1f8fd; --focus:#BFE1F8; --success:#059669;
+  --accent-blue:#2b4a7a; --listen-tint:#f3f6fb;
+  --warmup-tint:#f0f7f4; --warmup-accent:#5a8a71;
+  --leadin-tint:#fdf3ee; --leadin-accent:#c9704b; --leadin-border:#ead3c3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.crumb{max-width:1400px;margin:0 auto;padding:18px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--muted);letter-spacing:0.02em;flex-wrap:wrap}
+.crumb-left{display:flex;align-items:center;gap:10px}
+.crumb a{color:var(--muted);text-decoration:none;transition:color .15s}
+.crumb a:hover{color:var(--ink)}
+.crumb-sep{opacity:0.5}
+.crumb-current{color:var(--ink);font-weight:600}
+
+/* LAYOUT SWITCH */
+.layout-switch{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid var(--line);padding:3px;border-radius:999px}
+.ls-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 0 10px}
+.ls-btn{background:transparent;border:none;cursor:pointer;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.ls-btn:hover{color:var(--ink)}
+.ls-btn.active{background:var(--ink);color:white}
+.ls-btn svg{opacity:0.9}
+@media (max-width:1100px){
+  .layout-switch .ls-btn[data-layout="horizontal"]{opacity:0.4;cursor:not-allowed;pointer-events:none}
+  .layout-switch::after{content:'desktop only';font-size:9px;color:var(--muted);margin-left:6px;letter-spacing:0.05em;text-transform:uppercase}
+}
+
+.lesson-head{max-width:1100px;margin:0 auto;padding:24px 40px 28px;display:grid;grid-template-columns:1fr minmax(260px,340px);gap:36px;align-items:end}
+.lesson-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-tag-num{background:var(--yellow);color:var(--ink);font-weight:800;padding:4px 10px;font-size:14px;letter-spacing:0.02em}
+.lesson-tag-section{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.lesson-title{font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.lesson-outcomes{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:16px 18px}
+.lesson-outcomes-label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.lesson-outcomes ul{list-style:none;font-size:13.5px;line-height:1.55}
+.lesson-outcomes li{padding:3px 0 3px 14px;position:relative}
+.lesson-outcomes li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--yellow-dark);border-radius:50%}
+.lesson-outcomes li.active{color:var(--ink);font-weight:600}
+.lesson-outcomes li.active::before{background:var(--ink)}
+.lesson-outcomes li:not(.active){color:var(--muted)}
+
+.photo-band{max-width:1100px;margin:0 auto;padding:0 40px}
+.photo-band-inner{position:relative;height:420px;overflow:hidden;background:#111}
+.photo-band-inner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.photo-caption{position:absolute;bottom:16px;left:20px;background:rgba(255,255,255,0.94);padding:10px 16px;font-size:12.5px;font-style:italic;color:var(--ink);max-width:340px;line-height:1.4;border-left:3px solid var(--yellow)}
+body.layout-horizontal .photo-band-inner{height:480px}
+
+main{max-width:1100px;margin:0 auto;padding:48px 40px 20px;transition:max-width .3s ease}
+
+/* HORIZONTAL LAYOUT (desktop only) */
+body.layout-horizontal main{max-width:1400px}
+body.layout-horizontal .lesson-head,
+body.layout-horizontal .photo-band,
+body.layout-horizontal .crumb,
+body.layout-horizontal .nav-foot{max-width:1400px}
+body.layout-horizontal .work-area{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:28px;align-items:start}
+body.layout-horizontal .work-area-left{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding-right:8px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar{width:6px}
+body.layout-horizontal .work-area-left::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+body.layout-horizontal .warmup{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .warmup-grid{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+body.layout-horizontal .strategy{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .player{margin-bottom:16px;padding:16px 18px}
+body.layout-horizontal .player-sub{font-size:11.5px}
+body.layout-horizontal .exercise-card{margin-bottom:0}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN (speaking before you listen) */
+.leadin{
+  background:var(--leadin-tint);
+  border:1px solid var(--leadin-border);
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:17px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14.5px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.leadin-intro strong{color:var(--leadin-accent)}
+.leadin-qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.leadin-qs{grid-template-columns:1fr}}
+.leadin-q{
+  background:white;
+  border:1px solid var(--leadin-border);
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.leadin-q:focus-within{border-color:var(--leadin-accent);box-shadow:0 0 0 3px rgba(201,112,75,0.15)}
+.leadin-q-text{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500}
+.leadin-q-text .q-mark{color:var(--leadin-accent);font-weight:700;margin-right:6px}
+.leadin-q-input{
+  border:none;
+  background:#fbf7f3;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:var(--ink);
+  resize:vertical;
+  min-height:50px;
+  line-height:1.5;
+  width:100%;
+  border-radius:3px;
+}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+body.layout-horizontal .leadin{padding:18px 20px;margin-bottom:20px}
+body.layout-horizontal .leadin-qs{grid-template-columns:1fr;gap:8px}
+body.layout-horizontal .leadin-q{padding:12px 14px}
+body.layout-horizontal .leadin-q-input{min-height:40px}
+
+/* WARM-UP */
+.warmup{background:var(--warmup-tint);border:1px solid #cde0d4;padding:24px 28px;margin-bottom:32px}
+.warmup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.warmup-badge{background:var(--warmup-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.warmup-title{font-size:17px;font-weight:700;color:var(--ink)}
+.warmup-intro{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:18px}
+.warmup-intro code{background:white;padding:2px 8px;border:1px solid #cde0d4;font-family:'Inter',monospace;font-size:13.5px;font-weight:600;color:var(--warmup-accent)}
+.warmup-intro em{font-style:italic;color:var(--muted)}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.warmup-col{background:white;padding:16px 18px;border:1px solid #cde0d4}
+.warmup-col h4{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--warmup-accent);margin-bottom:10px}
+.warmup-col ul{list-style:none;font-size:13.5px;line-height:1.7}
+.warmup-col li{padding:2px 0;color:var(--ink)}
+.warmup-col li strong{color:var(--warmup-accent);font-weight:600}
+.verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verb-chip{background:#eaf2ed;color:var(--warmup-accent);padding:5px 11px;font-size:13px;font-weight:600;border:1px solid #cde0d4;cursor:default;transition:all .15s}
+.verb-chip.used{background:var(--warmup-accent);color:white;opacity:0.4}
+.strategy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strat-card{background:white;padding:14px 16px;border:1px solid #cde0d4;display:flex;gap:12px;align-items:flex-start}
+.strat-num{background:var(--warmup-accent);color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.strat-text{font-size:12.5px;line-height:1.5;color:var(--ink)}
+
+/* AUDIO PLAYER */
+.player{background:var(--listen-tint);border:1px solid #d9e2ef;padding:22px 26px;margin-bottom:28px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.play-btn{width:56px;height:56px;background:var(--accent-blue);color:white;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.play-btn:hover{background:#1e3860;transform:scale(1.05)}
+.play-btn svg{width:22px;height:22px}
+.play-btn.playing .icon-play{display:none}
+.play-btn:not(.playing) .icon-pause{display:none}
+.player-info{min-width:0}
+.player-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.player-track-no{font-size:11.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px}
+.player-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.player-time{font-family:'Inter',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:var(--ink);padding:6px 12px;background:white;border:1px solid #d9e2ef;min-width:72px;text-align:center}
+.player-progress{grid-column:1 / -1;height:4px;background:#d9e2ef;cursor:pointer;margin-top:4px;overflow:hidden}
+.player-progress-bar{height:100%;width:0%;background:var(--accent-blue);transition:width .1s linear}
+.player-controls{grid-column:1 / -1;display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.player-btn-sm{background:white;border:1px solid #d9e2ef;color:var(--accent-blue);padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.player-btn-sm:hover{background:var(--accent-blue);color:white}
+.player-btn-sm svg{width:12px;height:12px}
+.player-note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.drive-fallback{grid-column:1 / -1;margin-top:8px;width:100%}
+.drive-fallback iframe{width:100%;height:170px;border:none;background:white;display:block}
+
+/* EXERCISE */
+.exercise-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;margin-bottom:24px}
+.ex-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ex-num{font-size:28px;font-weight:800;color:var(--yellow-dark);line-height:1;min-width:30px}
+.ex-instr{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1}
+.ex-tip{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;display:block}
+.q-grid{display:grid;gap:10px}
+.q-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;background:#f4f9fd;border:1px solid transparent;transition:all .15s}
+.q-row:hover{background:white;border-color:var(--line)}
+.q-row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.q-row-num{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
+.q-row-input{border:none;background:transparent;font-family:inherit;font-size:14.5px;color:var(--ink);padding:6px 0;width:100%}
+.q-row-input:focus{outline:none}
+.q-row-input::placeholder{color:#b8b8b8;font-style:italic}
+.hint-btn{background:transparent;border:1px solid transparent;color:#c8c8c8;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;border-radius:4px}
+.hint-btn:hover{color:var(--yellow-dark);background:var(--yellow-soft)}
+.hint-btn.used{color:var(--yellow-dark)}
+.q-row-check{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#c8c8c8;transition:color .2s}
+.q-row.filled .q-row-check{color:var(--success)}
+.hint-text{grid-column:2 / -1;font-size:12.5px;color:var(--warmup-accent);padding:4px 0 0 2px;font-style:italic;display:none}
+.q-row.hinted .hint-text{display:block}
+
+.reveal-wrap{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reveal-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.reveal-btn:hover{color:var(--ink);border-color:var(--ink)}
+.save-note{font-size:12px;color:var(--muted)}
+.save-note .ok{color:var(--success);font-weight:600;opacity:0;transition:opacity .3s}
+.save-note.saved .ok{opacity:1}
+
+.answers{margin-top:20px;background:var(--yellow-soft);border:1px solid #a8d3ef;border-left:4px solid var(--yellow-dark);padding:18px 20px;display:none}
+.answers.visible{display:block;animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.answers-head{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:10px}
+.answers-list{list-style:none;counter-reset:ans}
+.answers-list li{counter-increment:ans;padding:5px 0 5px 28px;font-size:14px;line-height:1.5;color:var(--ink);position:relative}
+.answers-list li::before{content:counter(ans);position:absolute;left:0;top:5px;font-weight:700;color:var(--yellow-dark);min-width:22px}
+.answers-list li em{color:var(--muted);font-style:normal;font-size:13px;margin-left:4px;display:block;margin-top:2px}
+
+/* NAV FOOT */
+.nav-foot{max-width:1100px;margin:32px auto 0;padding:32px 40px 60px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.section-progress{display:flex;gap:6px;align-items:center}
+.step{width:28px;height:4px;background:var(--line);border-radius:2px}
+.step.done{background:var(--yellow-dark)}
+.step.current{background:var(--ink)}
+.step-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--ink);color:white}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:860px){
+  .crumb{padding:16px 20px 0;flex-wrap:wrap}
+  .lesson-head{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px}
+  .lesson-title{font-size:26px}
+  .photo-band{padding:0 20px}
+  .photo-band-inner{height:260px}
+  main{padding:32px 20px 20px}
+  .exercise-card,.warmup{padding:20px 18px}
+  .warmup-grid{grid-template-columns:1fr}
+  .strategy{grid-template-columns:1fr}
+  .player{grid-template-columns:auto 1fr;gap:14px;padding:16px 18px}
+  .player-time{grid-column:2;justify-self:end}
+  .nav-foot{padding:24px 20px 40px;flex-direction:column}
+  .nav-foot .btn{width:100%;justify-content:center}
+  .section-progress{order:-1;justify-content:center;width:100%}
+}
+
+/* VOCABULARY TOGGLE — shared across sections */
+.vocab-toggle-wrap{max-width:1400px;margin:0 auto;padding:20px 40px 0}
+.vocab-toggle-btn{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--yellow);
+  padding:14px 18px;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+}
+.vocab-toggle-btn:hover{border-color:var(--yellow-dark);background:#eaf5fd}
+.vt-icon{font-size:18px;flex-shrink:0}
+.vt-label{font-size:14.5px;font-weight:700;color:var(--ink);flex-shrink:0}
+.vt-count{font-size:12px;color:var(--muted);font-weight:500;margin-right:auto;padding-left:6px}
+.vt-arrow{font-size:14px;color:var(--yellow-dark);transition:transform .2s}
+.vocab-toggle-btn[aria-expanded="true"] .vt-arrow{transform:rotate(180deg)}
+.vocab-toggle-panel{
+  background:#eaf5fd;
+  border:1px solid #a8d3ef;
+  border-top:none;
+  padding:20px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  animation:fadeIn .25s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.vt-group-head{
+  font-size:10.5px;font-weight:800;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--yellow-dark);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #a8d3ef;
+}
+.vt-list{display:grid;gap:6px}
+.vt-item{font-size:13px;line-height:1.5;color:var(--ink)}
+.vt-word{font-weight:700;color:var(--ink)}
+.vt-ipa{color:var(--muted);font-size:11.5px;margin-left:4px}
+.vt-gloss{color:#6b6b6b;font-style:italic}
+.vt-item .vt-gloss::before{content:' — '}
+@media (max-width:1000px){.vocab-toggle-panel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vocab-toggle-wrap{padding:16px 20px 0}.vocab-toggle-panel{grid-template-columns:1fr;padding:16px 18px}}
+
+
+[hidden]{display:none!important}
+.row{padding:10px 12px;background:#f4f9fd;border:1px solid transparent;margin-bottom:8px;font-size:14.5px;line-height:1.7;transition:all .15s}
+.row:focus-within{background:white;border-color:var(--yellow);box-shadow:0 0 0 3px var(--focus)}
+.row .n{font-weight:700;color:var(--muted);margin-right:6px}
+.row input,.row select{font-family:inherit;font-size:14.5px;color:var(--ink);padding:5px 9px;border:1px solid var(--line);background:white;margin:2px 4px;max-width:100%}
+.row input{width:150px}.row select{display:block;width:100%;max-width:600px;margin:8px 0 0}
+.row select.sm{display:inline-block;width:auto;max-width:240px;margin:2px 4px}
+.row input:focus,.row select:focus{outline:none;border-color:var(--yellow-dark)}
+.ok{border-color:var(--success)!important;background:#ecfdf5!important}.no{border-color:#c2453a!important;background:#fff4f3!important}
+.fb{font-weight:700;font-size:13px;color:var(--muted)}.fb.g{color:var(--success)}
+.chk{background:var(--ink);color:white;border:none;padding:10px 20px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chk:hover{background:#333}.score{font-size:13px;font-weight:700;margin-left:10px}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-blue);margin:22px 0 10px}
+details.tr,details.rule{margin-top:20px;background:var(--yellow-soft);border:1px solid #a8d3ef;border-left:4px solid var(--yellow-dark);padding:0 20px}
+details.rule{background:var(--listen-tint);border-color:#d9e2ef;border-left-color:var(--accent-blue);margin:0 0 16px}
+details.tr summary,details.rule summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);padding:14px 0}
+details.rule summary{color:var(--accent-blue)}
+details[open]{padding-bottom:16px}.tr p,.rule div{font-size:14px;line-height:1.7}
+.talk{list-style:none;counter-reset:t;display:grid;gap:10px}
+.talk li{counter-increment:t;background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:12px 16px 12px 44px;position:relative;font-size:14.5px}
+.talk li::before{content:counter(t);position:absolute;left:16px;top:12px;font-weight:800;color:var(--leadin-accent)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px solid var(--line);background:#fbf7f3;padding:10px 12px;font-family:inherit;font-size:14px}
+.native{width:100%;display:block;margin-top:10px}
+.foot-credit{max-width:1400px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+
+/* grammar box from the class grammar page */
+.grammar-box{margin-bottom:20px;padding:18px 20px}
+body.layout-horizontal .exercise-card{margin-bottom:16px}
+@media (max-width:1100px){
+  body.layout-horizontal .work-area{display:block}
+  body.layout-horizontal .work-area-left{position:static;max-height:none;overflow:visible;padding-right:0}
+}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:28px;display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.section-kind{font-size:13px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 12px}
+.section-sub{font-size:14px;color:var(--muted);font-weight:500}
+
+/* LEAD-IN */
+.leadin{background:var(--leadin-tint);border:1px solid var(--leadin-border);padding:22px 26px;margin-bottom:28px}
+.leadin-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.leadin-badge{background:var(--leadin-accent);color:white;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:4px 10px}
+.leadin-title{font-size:16px;font-weight:700;color:var(--ink)}
+.leadin-meta{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.leadin-intro{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:14px}
+.leadin-q{background:white;border:1px solid var(--leadin-border);padding:12px 14px;margin-bottom:8px}
+.leadin-q-text{font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:8px}
+.leadin-q-text strong{color:var(--leadin-accent)}
+.leadin-q-input{border:none;background:#fbf7f3;padding:9px 11px;font-family:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:45px;line-height:1.5;width:100%;border-radius:3px}
+.leadin-q-input:focus{outline:none;background:white;box-shadow:inset 0 0 0 1px var(--leadin-accent)}
+.leadin-q-input::placeholder{color:#c4b2a4;font-style:italic;font-size:12.5px}
+
+/* GRAMMAR BOX — the signature Outcomes mint/sage block */
+.grammar-box{
+  background:linear-gradient(180deg, #e6f0ea 0%, #daeae0 100%);
+  border:1px solid #c1d8c8;
+  padding:22px 26px;
+  margin-bottom:28px;
+  position:relative;
+}
+.grammar-box::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:#5a8a71;
+}
+.grammar-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#2e5a40;
+  margin-bottom:6px;
+}
+.grammar-title{
+  font-size:22px;
+  font-weight:800;
+  color:#2e5a40;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+.grammar-intro{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.grammar-intro em{font-style:italic;color:#2e5a40;font-weight:600}
+.grammar-examples{list-style:none;counter-reset:ge}
+.grammar-examples li{
+  counter-increment:ge;
+  padding:8px 0 8px 32px;
+  position:relative;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+  border-bottom:1px dashed rgba(90,138,113,0.3);
+}
+.grammar-examples li:last-child{border-bottom:none}
+.grammar-examples li::before{
+  content:counter(ge, lower-alpha);
+  position:absolute;
+  left:4px;top:8px;
+  font-weight:700;
+  color:#5a8a71;
+  font-size:13px;
+}
+.grammar-examples li strong{font-weight:700;color:#2e5a40;background:rgba(255,255,255,0.6);padding:1px 4px;border-radius:2px}
+.grammar-examples li em{font-style:italic;color:#4a4a4a}
+
+/* homework additions */
+html{color-scheme:light;scroll-padding-top:84px}.home{min-height:44px;font-size:14px;white-space:nowrap}.crumb a.home{color:#fff}.st.ok{color:#047857}.st.err{color:#b03a2e}
+.hwlead{font-size:14.5px;color:var(--muted);max-width:62ch;margin-top:12px}
+nav.steps{position:sticky;top:0;z-index:6;background:var(--bg);max-width:1400px;margin:0 auto;padding:14px 40px;display:flex;gap:8px;overflow-x:auto}
+nav.steps button{flex:none;width:44px;height:44px;background:#fff;border:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}nav.steps button.ok{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)}nav.steps button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+main{padding-top:20px}.sec{display:none}.sec.on{display:block}h2.section-sub{outline:0}h2.section-sub b{color:var(--ink);font-size:18px;font-weight:700}
+body.layout-horizontal .work-area-left{top:84px;max-height:calc(100vh - 100px)}body.layout-horizontal .exercise-card{margin-bottom:20px}.work-area-left .warmup .strategy{margin:0}.strat-text{font-size:13.5px}.warmup-intro a{color:var(--warmup-accent);font-weight:600}
+.row input.g{min-height:38px;padding:5px 10px}.row .w,.w{font-weight:700;color:var(--muted);margin-right:6px}.it{font-weight:600}.nb{display:inline-block}.row s{color:var(--muted)}.why{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 4px}
+.ex0{background:#fff;border:1px dashed #a8d3ef}.ex0 i{font-style:normal;font-weight:700;color:#047857}.lab{font-size:12px;font-weight:700;color:var(--yellow-dark);margin-right:10px}.lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--yellow-soft);color:#155a8c;padding:1px 9px;margin-right:8px}.hint{font-size:13px;color:var(--muted)}
+.g.right{border-color:var(--success)!important;background:#ecfdf5!important}.g.wrong{border-color:#d08a1d!important;background:#fff9ec!important}.g:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}.g:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6bb5e8;outline-offset:1px}
+.fb{display:none;font-weight:500;line-height:1.5;margin-top:4px}.fb.no,.fb.sh{display:block;background:none!important;border:0}.fb.no{color:#855508}.fb.sh{color:#047857}
+textarea.notes{display:block;background:#fff;resize:vertical;overflow:hidden;font-size:14.5px;line-height:1.5}textarea.notes::placeholder{color:#767676}.chk,.reveal-btn{min-height:44px}.reveal-btn[aria-disabled=true]{opacity:.75}.answers{font-size:14px;line-height:1.6}.answers.show{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14.5px}.quad div{background:#ecfdf5;padding:11px 14px}.quad .bad{background:#fff1f0}
+.story{font-size:15.5px;line-height:2.7;margin-top:8px}.gp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.2;margin:0 3px 8px}.gp small{font-size:12px;color:var(--muted);margin-top:3px}.gp input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:center;height:38px;padding:0 8px;max-width:100%}
+.gp.in{flex-direction:row;gap:4px;vertical-align:middle;margin:0 2px}.gp.in small{order:-1;margin:0}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 15px;font-size:14.5px;line-height:1.8;border:1px solid var(--line);background:#fff}.msg>b{display:block;font-size:12.5px;line-height:1.5;color:var(--yellow-dark)}.msg.s{background:var(--yellow-soft);border-color:#c5e2f5;justify-self:end}.msg.m{background:#f4f9fd}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.three label{font-size:14px;font-weight:600}.three .notes{margin-top:6px}.ticks{margin-top:10px}.ticks label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--yellow-dark)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:4px 0 30px}.btn{min-height:46px}.warn,.done{flex:1 1 100%;background:#fff;border-left:4px solid var(--yellow-dark);padding:12px 16px;font-size:14px}.done{border-color:var(--success);color:#047857}.tcom{max-width:1320px;margin:16px auto 0;background:#fff;border-left:4px solid var(--yellow);padding:12px 16px;font-size:14.5px;white-space:pre-wrap}
+@media(max-width:860px){nav.steps{padding:12px 20px;gap:6px}nav.steps button{width:42px}.foot .btn{width:100%;justify-content:center}.section-head{flex-wrap:wrap;gap:8px 14px}.g,.row input.g,.gp input.g,textarea.notes{font-size:16px!important}.player-btn-sm{min-height:44px}.msg{max-width:96%}.foot-credit{padding:0 20px 30px}}
+@media(max-width:600px){.vt-count{display:none}.vt-arrow{margin-left:auto}.quad{grid-template-columns:1fr}.nb{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ex-num{width:auto!important;min-width:34px;padding:0 9px;white-space:nowrap}
+.pic{margin:14px 0}.pic img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line)}.pic figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.read{font-size:15.5px;line-height:1.75;margin-top:10px}.read p{margin:0 0 12px}.read h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ql{margin:12px 0 4px;padding-left:22px;font-size:15px;line-height:1.6}.ql li{margin-bottom:9px;padding-left:4px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:12px;font-size:14.5px;line-height:1.6}.two>div>div{padding:9px 12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.opt{min-height:40px;padding:6px 13px;border:1px solid #9aa5ad;background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left}.opt[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow-dark);font-weight:700}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.mc{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.mc .opt b{margin-right:7px}input.hid{display:none}
+.kw{margin:4px 0;font-weight:700}.lines{margin-top:12px;font-size:15px}.ln{display:grid;grid-template-columns:34px 150px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.ln .ip{display:flex;gap:5px}.ln input.g{width:100px;min-height:38px;padding:4px 8px}.tk{width:40px;min-height:38px;border:1px solid #9aa5ad;background:#fff;font-size:16px;cursor:pointer}
+.wf{display:grid;grid-template-columns:1fr 130px;gap:4px 14px;align-items:center;margin-top:12px;font-size:15.5px;line-height:1.6}.wf .cap{font-weight:700;font-size:14px}.wf input.g,.cloze input.g{border:0;border-bottom:2px solid var(--yellow-dark);background:var(--yellow-soft);min-height:36px;padding:2px 8px;font-size:15px;font-weight:600;font-family:inherit}.cloze{font-size:15.5px;line-height:2.5;margin-top:10px}.cloze p{margin-bottom:10px;line-height:2.5}.cloze b{margin:0 3px}
+.res{flex:1 1 100%;background:#fff;border:2px solid var(--yellow-dark);padding:18px 20px}.res h3{font-size:20px}.res table{border-collapse:collapse;margin-top:10px;font-size:14.5px}.res td{padding:6px 18px 6px 0}
+.box{border:1px solid var(--line);background:#fff;padding:14px 18px;margin-top:12px;font-size:14.5px;line-height:1.7}.quote{border-left:4px solid var(--yellow);padding:8px 16px;margin:12px 0;font-size:16px;font-style:italic;background:#fff}.quote span{display:block;font-size:13px;font-style:normal;color:var(--muted)}
+.opt:focus-visible,.tk:focus-visible{outline:3px solid var(--yellow-dark)}
+@media(max-width:700px){.pics,.two{grid-template-columns:1fr}.mc{grid-template-columns:28px 1fr 1fr}.mc .opt:nth-of-type(3){grid-column:2}.ln{grid-template-columns:28px 1fr}.ln .tx{grid-column:1/-1}.wf{grid-template-columns:1fr}.wf .cap{margin-bottom:8px}}
+</style></head><body class="layout-horizontal">
+<nav class="crumb" aria-label="You are here"><div class="crumb-left"><span>Unit 1 · Entertainment</span><span class="crumb-sep">›</span><span>1B</span><span class="crumb-sep">›</span><span class="crumb-current">Before class</span></div><div class="crumb-left"><span class="st" id="st" role="status">Loading…</span><a class="btn btn-primary home" href="https://villevian.github.io/ge-tamara/">🏠 My dashboard</a></div></nav>
+<header class="lesson-head"><div><div class="lesson-tag"><span class="lesson-tag-num">1B</span><span class="lesson-tag-section">Homework · Before class</span></div><h1 class="lesson-title">Can a hobby make you smarter?</h1><p class="hwlead">Read, collect useful phrases and get ready to talk. In class we use the time to speak. It takes about an hour, and you can do it in two parts: steps 1–3, then 4–6.</p></div>
+<aside class="lesson-outcomes"><div class="lesson-outcomes-label">After this homework, you can:</div><ul><li class=active>understand an article about hobbies and the mind</li><li>use phrases like tackle, driven by and common ground</li><li>make new words from one root</li><li>talk about a hobby from a few key words</li></ul></aside></header>
+<div class="tcom" id="tcom" hidden><b>Teacher’s comment</b><div id="tcomt"></div></div><section class="vocab-toggle-wrap"><button class="vocab-toggle-btn" id="vb" type="button" aria-expanded="false" aria-controls="vp"><span class="vt-icon">📖</span><span class="vt-label">Key vocabulary for this lesson</span><span class="vt-count">the mind + hobbies + people</span><span class="vt-arrow">▾</span></button><div class="vocab-toggle-panel" id="vp" hidden><div class="vt-group"><div class="vt-group-head">The mind</div><div class="vt-list"><div class="vt-item"><span class="vt-word">sharpen your mind</span> <span class="vt-ipa">/ˈʃɑːpən/</span> <span class="vt-gloss">make your thinking quicker and clearer</span></div><div class="vt-item"><span class="vt-word">psychological</span> <span class="vt-ipa">/ˌsaɪkəˈlɒdʒɪkl/</span> <span class="vt-gloss">about the mind and feelings</span></div><div class="vt-item"><span class="vt-word">the tip of the iceberg</span> <span class="vt-ipa">/tɪp əv ði ˈaɪsbɜːɡ/</span> <span class="vt-gloss">a small visible part of something much bigger</span></div><div class="vt-item"><span class="vt-word">a flaw</span> <span class="vt-ipa">/flɔː/</span> <span class="vt-gloss">a mistake or weak point; flawed (adj.)</span></div><div class="vt-item"><span class="vt-word">touch on something</span> <span class="vt-ipa">/tʌtʃ/</span> <span class="vt-gloss">mention it quickly</span></div></div></div><div class="vt-group"><div class="vt-group-head">Hobbies</div><div class="vt-list"><div class="vt-item"><span class="vt-word">take up a hobby</span> <span class="vt-ipa">/ˌteɪk ˈʌp/</span> <span class="vt-gloss">start doing it</span></div><div class="vt-item"><span class="vt-word">stick with it</span> <span class="vt-ipa">/stɪk/</span> <span class="vt-gloss">continue, even when it’s hard</span></div><div class="vt-item"><span class="vt-word">tackle a problem</span> <span class="vt-ipa">/ˈtækl/</span> <span class="vt-gloss">make an effort to solve it</span></div><div class="vt-item"><span class="vt-word">revolve around something</span> <span class="vt-ipa">/rɪˈvɒlv/</span> <span class="vt-gloss">have it as the main thing</span></div><div class="vt-item"><span class="vt-word">challenging</span> <span class="vt-ipa">/ˈtʃælɪndʒɪŋ/</span> <span class="vt-gloss">difficult in an interesting way</span></div><div class="vt-item"><span class="vt-word">rewarding</span> <span class="vt-ipa">/rɪˈwɔːdɪŋ/</span> <span class="vt-gloss">giving you a good feeling after the effort</span></div><div class="vt-item"><span class="vt-word">all-time favourite</span> <span class="vt-ipa">/ˈɔːltaɪm/</span> <span class="vt-gloss">the best ever for you</span></div></div></div><div class="vt-group"><div class="vt-group-head">People</div><div class="vt-list"><div class="vt-item"><span class="vt-word">driven by something</span> <span class="vt-ipa">/ˈdrɪvn/</span> <span class="vt-gloss">pushed forward by it</span></div><div class="vt-item"><span class="vt-word">a desire to do</span> <span class="vt-ipa">/dɪˈzaɪə/</span> <span class="vt-gloss">a strong wish</span></div><div class="vt-item"><span class="vt-word">reliant on something</span> <span class="vt-ipa">/rɪˈlaɪənt/</span> <span class="vt-gloss">needing it, unable to do without it; rely on (v.)</span></div><div class="vt-item"><span class="vt-word">common ground</span> <span class="vt-ipa">/ˌkɒmən ˈɡraʊnd/</span> <span class="vt-gloss">things that people agree on or share</span></div></div></div></div></section><nav class="steps" aria-label="Steps"><button type="button" data-s="1" title="Can a hobby make you smarter?" aria-label="Step 1: Can a hobby make you smarter?">1</button><button type="button" data-s="2" title="Phrases worth stealing" aria-label="Step 2: Phrases worth stealing">2</button><button type="button" data-s="3" title="Your secret text" aria-label="Step 3: Your secret text">3</button><button type="button" data-s="4" title="Four short stories" aria-label="Step 4: Four short stories">4</button><button type="button" data-s="5" title="Three oranges" aria-label="Step 5: Three oranges">5</button><button type="button" data-s="6" title="Get ready to talk" aria-label="Step 6: Get ready to talk">6</button></nav><main><section id="s1" class="sec"><div class="section-head"><span class="section-kind">Reading</span><h2 class="section-sub" tabindex="-1"><b>Can a hobby make you smarter?</b> · about 15 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">How to read</span><span class="warmup-title">First the idea, then the details</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Read the text once without a dictionary. Do you agree with the writer?</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Then read the questions and find the place in the text.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Answer in a few words. You don’t need full sentences.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">2A</span><div class="ex-instr">Before you read: which hobby do you think is best for the brain, and why? Write one sentence. Then read the article and see if you were right.</div></div><div class="row ex0"><span class="lab">0 · Example</span><i>“I think it’s playing the piano, because both hands do different things.”</i></div><textarea class="g notes" data-k="t2a" placeholder="I think it’s …, because …" aria-label="Your answer"></textarea><div class="read"><h3>Can a hobby make you smarter?</h3>
+<p>When my neighbour turned sixty, she took up chess. She had never been into games, but she’d read that chess was the best way to sharpen her mind. Two years later she’s still terrible at it, and I’ve never seen her happier. Her story made me wonder: can a hobby really make you smarter, or do we just like the idea?</p>
+<p>At first, the answer looks simple. On average, people who play chess or a musical instrument do better in intelligence tests than people who don’t. However, there’s a flaw in this argument. Perhaps chess doesn’t make people clever. Perhaps clever people are simply more likely to choose chess. In more careful studies, where the players were compared with a similar group who did something else, most of the difference disappeared.</p>
+<p>One thing does seem to raise IQ, and it isn’t a game. In 2018, two psychologists put together the results of studies with more than 600,000 people. Every extra year of education was linked to a rise of about one to five IQ points. If you have a strong desire to raise your score, that’s good news, although we’re talking about years at school here, not a weekend course.</p>
+<p>But IQ is only the tip of the iceberg. A study published in 2025 looked at people whose lives revolve around something creative: tango dancers, musicians, artists and even gamers. Their brains looked younger than their real age. Beginners saw a small benefit too, after thirty hours of training in a strategy video game.</p>
+<p>So which hobby should you take up? The studies don’t give us one winner. My own view is simple: choose something challenging enough to make you think, and rewarding enough to bring you back next week. As far as we know, my neighbour hasn’t become any cleverer. But every Thursday she tackles chess problems with three people she would never have met otherwise. They’re all different ages, and they’ve found a lot of common ground.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">2B</span><div class="ex-instr">Read again and answer the six questions in a few words.</div></div><div class="row ex0"><span class="lab">0 · Example</span>How old was the neighbour when she started? → <i>sixty</i></div><div class="row"><span class="w">a)</span>Why did the writer’s neighbour choose chess?<br><input class="g" data-k="q2b_a" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer a"><div class="fb" id="fb_q2b_a"></div></div><div class="row"><span class="w">b)</span>What is the flaw in the argument about chess players?<br><input class="g" data-k="q2b_b" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer b"><div class="fb" id="fb_q2b_b"></div></div><div class="row"><span class="w">c)</span>What was different about the more careful studies?<br><input class="g" data-k="q2b_c" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer c"><div class="fb" id="fb_q2b_c"></div></div><div class="row"><span class="w">d)</span>What was linked to a higher IQ?<br><input class="g" data-k="q2b_d" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer d"><div class="fb" id="fb_q2b_d"></div></div><div class="row"><span class="w">e)</span>What did the 2025 study find about creative people?<br><input class="g" data-k="q2b_e" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer e"><div class="fb" id="fb_q2b_e"></div></div><div class="row"><span class="w">f)</span>Which two adjectives describe the kind of hobby the writer recommends?<br><input class="g" data-k="q2b_f" style="width:560px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer f"><div class="fb" id="fb_q2b_f"></div></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="q2b">Check answers</button><span class="score" id="r_q2b" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="q2b" hidden>Show answers</button></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="2">Next step: Phrases worth stealing →</button></div></div></div></section><section id="s2" class="sec"><div class="section-head"><span class="section-kind">Noticing</span><h2 class="section-sub" tabindex="-1"><b>Phrases worth stealing</b> · about 7 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Why we do this</span><span class="warmup-title">Words live in groups</span></div><p class="warmup-intro">It’s easier to remember a whole phrase than one word.</p><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Find the phrase in the article and look at the words around it.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Write the whole phrase, not only one word.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Say it aloud once. Does it sound like something you could say?</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">2C</span><div class="ex-instr">Find a phrase in the article that means the same.</div></div><div class="row ex0"><span class="lab">0 · Example</span>liked games very much → <i>been into games</i> (paragraph 1)</div><div class="row"><span class="w">a)</span>started playing chess as a hobby (1)<br><input class="g" data-k="q2c_a" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer a"><div class="fb" id="fb_q2c_a"></div></div><div class="row"><span class="w">b)</span>make her thinking quicker (1)<br><input class="g" data-k="q2c_b" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer b"><div class="fb" id="fb_q2c_b"></div></div><div class="row"><span class="w">c)</span>a weak point in the logic (2)<br><input class="g" data-k="q2c_c" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer c"><div class="fb" id="fb_q2c_c"></div></div><div class="row"><span class="w">d)</span>a big wish (3)<br><input class="g" data-k="q2c_d" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer d"><div class="fb" id="fb_q2c_d"></div></div><div class="row"><span class="w">e)</span>a small part of something much bigger (4)<br><input class="g" data-k="q2c_e" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer e"><div class="fb" id="fb_q2c_e"></div></div><div class="row"><span class="w">f)</span>have something as the most important part (4)<br><input class="g" data-k="q2c_f" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer f"><div class="fb" id="fb_q2c_f"></div></div><div class="row"><span class="w">g)</span>tries to solve difficult positions (5)<br><input class="g" data-k="q2c_g" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer g"><div class="fb" id="fb_q2c_g"></div></div><div class="row"><span class="w">h)</span>interests and opinions that people share (5)<br><input class="g" data-k="q2c_h" style="width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer h"><div class="fb" id="fb_q2c_h"></div></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="q2c">Check answers</button><span class="score" id="r_q2c" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="q2c" hidden>Show answers</button></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="3">Next step: Your secret text →</button></div></div></div></section><section id="s3" class="sec"><div class="section-head"><span class="section-kind">Reading</span><h2 class="section-sub" tabindex="-1"><b>Your secret text</b> · about 8 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">In class</span><span class="warmup-title">You know something I don’t</span></div><p class="warmup-intro">I’m reading a different text at home. In class we’ll exchange what we’ve learnt.</p><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Read your text twice.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Write six words that will help you to retell it.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Close the text and try to tell the story from your six words.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">3A</span><div class="ex-instr">Read your text. Is it good news or bad news for people who like dancing?</div></div><div class="read"><h3>Tango: seven years younger?</h3><p>In the 2025 study, one group stood out. The brains of experienced tango dancers from Argentina looked about seven years younger than their real age. Musicians, artists and gamers did well too, but nobody did better than the dancers.</p>
+<p>Why tango? Nobody knows for sure, but think about what the dance asks you to do. You can’t learn the steps once and repeat them for ever. You listen to the music, plan your next move, keep your balance and read your partner’s body, all at the same time. There’s a psychological side to it as well: for three minutes you have to trust another person completely.</p>
+<p>There’s one important “but”. The study doesn’t prove that tango keeps the brain young. Maybe people with healthy brains are just more likely to stick with it for years. And most dancers aren’t driven by science anyway. They come for the music and stay for the people.</p></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">3B</span><div class="ex-instr">Write six words or short phrases that will help you to retell the text without looking.</div></div><div class="row ex0"><span class="lab">0 · Example</span><i>one group stood out</i></div><div class="three"><label>1<textarea class="g notes" data-k="t3b1" placeholder="" aria-label="Your answer"></textarea></label><label>2<textarea class="g notes" data-k="t3b2" placeholder="" aria-label="Your answer"></textarea></label><label>3<textarea class="g notes" data-k="t3b3" placeholder="" aria-label="Your answer"></textarea></label><label>4<textarea class="g notes" data-k="t3b4" placeholder="" aria-label="Your answer"></textarea></label><label>5<textarea class="g notes" data-k="t3b5" placeholder="" aria-label="Your answer"></textarea></label><label>6<textarea class="g notes" data-k="t3b6" placeholder="" aria-label="Your answer"></textarea></label></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">3C</span><div class="ex-instr">What surprised you most, and what are you still not sure about?</div></div><textarea class="g notes" data-k="t3c" placeholder="I was surprised that … I’m still not sure …" aria-label="Your answer"></textarea></article><div class="foot"><button class="btn btn-primary" type="button" data-next="4">Next step: Four short stories →</button></div></div></div></section><section id="s4" class="sec"><div class="section-head"><span class="section-kind">Vocabulary</span><h2 class="section-sub" tabindex="-1"><b>Four short stories</b> · about 10 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">How to do it</span><span class="warmup-title">From the group to the gap</span></div><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">Read all four texts first. Don’t write anything.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Match each group of words with a text.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">Then complete the text. Check the word after the gap: around, by, on, of, to.</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">6A</span><div class="ex-instr">Match each group of three words with a text, a to d. Write the letter.</div></div><div class="two"><div><div><b>1</b> driven · revolves · tackles → <input class="g" data-k="q6a_1" style="width:56px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="group 1"><div class="fb" id="fb_q6a_1"></div></div><div><b>2</b> all-time · common · rewarding → <input class="g" data-k="q6a_2" style="width:56px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="group 2"><div class="fb" id="fb_q6a_2"></div></div><div><b>3</b> desire · reliant · sharpen → <input class="g" data-k="q6a_3" style="width:56px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="group 3"><div class="fb" id="fb_q6a_3"></div></div><div><b>4</b> flaw · tip · touches → <input class="g" data-k="q6a_4" style="width:56px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="group 4"><div class="fb" id="fb_q6a_4"></div></div></div><div><div><b>a</b> A brother who loves puzzles</div><div><b>b</b> A podcast about memory</div><div><b>c</b> A brain-training app</div><div><b>d</b> A new member of a choir</div></div></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="q6a">Check answers</button><span class="score" id="r_q6a" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="q6a" hidden>Show answers</button></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">6B</span><div class="ex-instr">Now complete the texts with the words from 6A.</div></div><div class="story" style="line-height:2.3"><p><b>a</b> My brother’s life <span class="gp in"><input class="g" data-k="q6b_a1" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap a1"><small>1)</small></span> around puzzles. He gets up at five to solve the first one before work, and at the weekend he <span class="gp in"><input class="g" data-k="q6b_a2" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap a2"><small>2)</small></span> the really hard ones. He isn’t <span class="gp in"><input class="g" data-k="q6b_a3" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap a3"><small>3)</small></span> by prizes. He just can’t leave a question without an answer.</p>
+<p><b>b</b> This podcast is about people who remember everything. It also <span class="gp in"><input class="g" data-k="q6b_b1" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap b1"><small>1)</small></span> on sleep and food, but only for a minute. There’s just one <span class="gp in"><input class="g" data-k="q6b_b2" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap b2"><small>2)</small></span>: they never ask an ordinary person to try the methods. Still, what you hear is only the <span class="gp in"><input class="g" data-k="q6b_b3" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap b3"><small>3)</small></span> of the iceberg, so I’ve already ordered the book.</p>
+<p><b>c</b> I downloaded a brain-training app because it promised to <span class="gp in"><input class="g" data-k="q6b_c1" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap c1"><small>1)</small></span> my mind. A month later I was completely <span class="gp in"><input class="g" data-k="q6b_c2" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap c2"><small>2)</small></span> on its little reminders, and I still couldn’t find my keys. My <span class="gp in"><input class="g" data-k="q6b_c3" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap c3"><small>3)</small></span> to be a genius lasted exactly five weeks.</p>
+<p><b>d</b> I joined a choir at forty-three. At first I couldn’t find any <span class="gp in"><input class="g" data-k="q6b_d1" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap d1"><small>1)</small></span> ground with people twice my age. Now they’re my friends, and Tuesday is my <span class="gp in"><input class="g" data-k="q6b_d2" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap d2"><small>2)</small></span> favourite day of the week. Singing in four voices is hard work, but it’s so <span class="gp in"><input class="g" data-k="q6b_d3" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap d3"><small>3)</small></span>.</p></div><div class="fb" id="fb_q6b_a1"></div><div class="fb" id="fb_q6b_a2"></div><div class="fb" id="fb_q6b_a3"></div><div class="fb" id="fb_q6b_b1"></div><div class="fb" id="fb_q6b_b2"></div><div class="fb" id="fb_q6b_b3"></div><div class="fb" id="fb_q6b_c1"></div><div class="fb" id="fb_q6b_c2"></div><div class="fb" id="fb_q6b_c3"></div><div class="fb" id="fb_q6b_d1"></div><div class="fb" id="fb_q6b_d2"></div><div class="fb" id="fb_q6b_d3"></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="q6b">Check answers</button><span class="score" id="r_q6b" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="q6b" hidden>Show answers</button></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="5">Next step: Three oranges →</button></div></div></div></section><section id="s5" class="sec"><div class="section-head"><span class="section-kind">Word families</span><h2 class="section-sub" tabindex="-1"><b>Three oranges</b> · about 8 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">Exam skill</span><span class="warmup-title">One root, many words</span></div><p class="warmup-intro">This is how First (FCE) tests vocabulary.</p><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">What part of speech do you need: noun, verb, adjective or adverb?</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">Is the meaning positive or negative?</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">For adjectives: is it about the thing (-ing) or the person (-ed)?</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">6D</span><div class="ex-instr">Read the story to the end. Then make a new word from the word in capitals.</div></div><div class="row ex0"><span class="lab">0 · Example</span>It’s <i>astonishing</i> (ASTONISH) how much you can learn at fifty.</div><div class="story" style="line-height:2.3">Last year my aunt found an <span class="gp in"><input class="g" data-k="q6c_1" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 1"><small>1) INSPIRE</small></span> video about juggling and decided to try it. The first month was <span class="gp in"><input class="g" data-k="q6c_2" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 2"><small>2) CHALLENGE</small></span>: the balls flew everywhere except into her hands. Her teacher wasn’t very <span class="gp in"><input class="g" data-k="q6c_3" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 3"><small>3) RELY</small></span> and often forgot about the lesson, so she practised alone. Soon it turned into a real <span class="gp in"><input class="g" data-k="q6c_4" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 4"><small>4) ADDICT</small></span>. She juggled oranges in the kitchen and socks in the bedroom. She says the <span class="gp in"><input class="g" data-k="q6c_5" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 5"><small>5) PSYCHOLOGY</small></span> effect is the best part, because you can’t worry about work while three balls are in the air. Her technique is still <span class="gp in"><input class="g" data-k="q6c_6" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 6"><small>6) FLAW</small></span>, but she doesn’t care. “It’s the most <span class="gp in"><input class="g" data-k="q6c_7" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 7"><small>7) REWARD</small></span> thing I’ve ever done,” she says, “and you don’t have to be <span class="gp in"><input class="g" data-k="q6c_8" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap 8"><small>8) WEALTH</small></span> to start. You just need three oranges.”</div><div class="fb" id="fb_q6c_1"></div><div class="fb" id="fb_q6c_2"></div><div class="fb" id="fb_q6c_3"></div><div class="fb" id="fb_q6c_4"></div><div class="fb" id="fb_q6c_5"></div><div class="fb" id="fb_q6c_6"></div><div class="fb" id="fb_q6c_7"></div><div class="fb" id="fb_q6c_8"></div><div class="reveal-wrap"><div><button class="chk" type="button" data-check="q6c">Check answers</button><span class="score" id="r_q6c" aria-live="polite"></span></div><button class="reveal-btn" type="button" data-show="q6c" hidden>Show answers</button></div></article><div class="foot"><button class="btn btn-primary" type="button" data-next="6">Next step: Get ready to talk →</button></div></div></div></section><section id="s6" class="sec"><div class="section-head"><span class="section-kind">Speaking</span><h2 class="section-sub" tabindex="-1"><b>Get ready to talk</b> · about 10 min</h2></div><div class="work-area"><div class="work-area-left"><div class="warmup"><div class="warmup-head"><span class="warmup-badge">In class</span><span class="warmup-title">What we’ll do with this</span></div><p class="warmup-intro">We won’t repeat your homework. We’ll use it.</p><div class="strategy"><div class="strat-card"><div class="strat-num">1</div><div class="strat-text">You tell me about tango, and I tell you about chess.</div></div><div class="strat-card"><div class="strat-num">2</div><div class="strat-text">We decide what’s a myth and what’s a fact about the brain.</div></div><div class="strat-card"><div class="strat-num">3</div><div class="strat-text">You try to sell me a hobby. I’ll be difficult!</div></div></div></div></div><div class="work-area-right"><article class="exercise-card"><div class="ex-head"><span class="ex-num">8A</span><div class="ex-instr">Choose three of these topics for class. Write key words only.</div></div><ol class="ql"><li>a hobby you took up and then gave up</li><li>somebody whose life revolves around their hobby</li><li>something challenging that you stuck with</li><li>an activity that helps you to switch off</li><li>something your family does for fun that other people find strange</li><li>a skill you’d love to learn but are afraid to try</li><li>a hobby that you think is overrated</li><li>your all-time favourite way to spend a free Sunday</li></ol><div class="row ex0"><span class="lab">0 · Example</span>Topic 1 → <i>guitar, 2019, driven by a boy I liked, gave up after 3 weeks, fingers hurt</i></div><div class="three"><label>Topic 1<textarea class="g notes" data-k="t8a1" placeholder="" aria-label="Your answer"></textarea></label><label>Topic 2<textarea class="g notes" data-k="t8a2" placeholder="" aria-label="Your answer"></textarea></label><label>Topic 3<textarea class="g notes" data-k="t8a3" placeholder="" aria-label="Your answer"></textarea></label></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">8B</span><div class="ex-instr">Choose your best topic and speak for about a minute and a half. Look only at your key words.</div></div><p class="hint">If you’d like to, record it as a voice message and send it to me in Telegram. It’s up to you. If you don’t feel like recording, just say it aloud at home. The important thing is that you speak: that’s how new words become yours.</p><div class="ticks"><label><input type="checkbox" data-k="c8b_1"> I used at least four new words or phrases</label><label><input type="checkbox" data-k="c8b_2"> I said why, not only what</label><label><input type="checkbox" data-k="c8b_3"> I said it aloud (or sent a voice message)</label></div></article><article class="exercise-card"><div class="ex-head"><span class="ex-num">8C</span><div class="ex-instr">What is still not clear? Write one or two questions for our lesson.</div></div><textarea class="g notes" data-k="t8c" placeholder="" aria-label="Your answer"></textarea></article><div class="foot"><div id="warn" class="warn" hidden></div><div id="res" class="res" hidden></div><button class="btn btn-primary" type="button" id="submit">Send to my teacher</button><div class="done" id="done" hidden>Sent ✓ Your teacher can see your answers.</div></div></div></div></section></main><p class="foot-credit">Valentyna Hordiienko · Middle Learning Architect</p><script>const SB="https://zuegojpfhgigsvyrnymt.supabase.co",SK="sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng",LESSON="GE B2 Tamara 1B: Before class",CODE="0e362b460e994e35368da01ac36d4adb",KEY={"q2b_a": {"a": ["sharpen", "mind", "brain"], "m": "has", "s": "to sharpen her mind"}, "q2b_b": {"a": ["choose", "more likely", "already clever", "already smart", "clever people"], "m": "has", "s": "Maybe clever people are more likely to choose chess."}, "q2b_c": {"a": ["compar", "similar group", "control group", "another group"], "m": "has", "s": "They compared the players with a similar group."}, "q2b_d": {"a": ["education", "school"], "m": "has", "s": "extra years of education"}, "q2b_e": {"a": ["younger"], "m": "has", "s": "Their brains looked younger than their real age."}, "q2b_f": {"a": ["challenging", "rewarding"], "m": "all", "s": "challenging and rewarding"}, "q2c_a": {"a": ["took up"], "m": "has", "s": "took up (chess)"}, "q2c_b": {"a": ["sharpen her mind"], "m": "has", "s": "sharpen her mind"}, "q2c_c": {"a": ["flaw"], "m": "has", "s": "a flaw in this argument"}, "q2c_d": {"a": ["strong desire", "desire"], "m": "has", "s": "a strong desire"}, "q2c_e": {"a": ["tip of the iceberg"], "m": "has", "s": "the tip of the iceberg"}, "q2c_f": {"a": ["revolve around", "revolves around"], "m": "has", "s": "revolve around"}, "q2c_g": {"a": ["tackles chess problems", "tackles"], "m": "has", "s": "tackles chess problems"}, "q2c_h": {"a": ["common ground"], "m": "has", "s": "common ground"}, "q6a_1": {"a": ["a"], "m": "eq", "s": "a"}, "q6a_2": {"a": ["d"], "m": "eq", "s": "d"}, "q6a_3": {"a": ["c"], "m": "eq", "s": "c"}, "q6a_4": {"a": ["b"], "m": "eq", "s": "b"}, "q6b_a1": {"a": ["revolves"], "m": "eq", "s": "revolves"}, "q6b_a2": {"a": ["tackles"], "m": "eq", "s": "tackles"}, "q6b_a3": {"a": ["driven"], "m": "eq", "s": "driven"}, "q6b_b1": {"a": ["touches"], "m": "eq", "s": "touches"}, "q6b_b2": {"a": ["flaw"], "m": "eq", "s": "flaw"}, "q6b_b3": {"a": ["tip"], "m": "eq", "s": "tip"}, "q6b_c1": {"a": ["sharpen"], "m": "eq", "s": "sharpen"}, "q6b_c2": {"a": ["reliant"], "m": "eq", "s": "reliant"}, "q6b_c3": {"a": ["desire"], "m": "eq", "s": "desire"}, "q6b_d1": {"a": ["common"], "m": "eq", "s": "common"}, "q6b_d2": {"a": ["all-time", "all time"], "m": "eq", "s": "all-time"}, "q6b_d3": {"a": ["rewarding"], "m": "eq", "s": "rewarding"}, "q6c_1": {"a": ["inspiring"], "m": "eq", "s": "inspiring"}, "q6c_2": {"a": ["challenging"], "m": "eq", "s": "challenging"}, "q6c_3": {"a": ["reliable"], "m": "eq", "s": "reliable"}, "q6c_4": {"a": ["addiction"], "m": "eq", "s": "addiction"}, "q6c_5": {"a": ["psychological"], "m": "eq", "s": "psychological"}, "q6c_6": {"a": ["flawed"], "m": "eq", "s": "flawed"}, "q6c_7": {"a": ["rewarding"], "m": "eq", "s": "rewarding"}, "q6c_8": {"a": ["wealthy"], "m": "eq", "s": "wealthy"}},HINT={"q2b_a": "Look at the second sentence of the article.", "q2b_b": "Paragraph 2. What came first: chess or being clever?", "q2b_c": "Paragraph 2, last sentence. Who else did they look at?", "q2b_d": "Paragraph 3. It isn’t a game.", "q2b_e": "Paragraph 4. Compare the brain with the real age.", "q2b_f": "Last paragraph. One is about effort, the other about how you feel after it. Write both.", "q2c_a": "Two words. The verb is in the past.", "q2c_b": "What do you do with a knife that doesn’t cut well?", "q2c_c": "A short word that starts with fl-.", "q2c_d": "An adjective and a noun. The noun starts with d-.", "q2c_e": "Most of it is under water.", "q2c_f": "The Earth does this around the Sun.", "q2c_g": "You can also do this to a player in football.", "q2c_h": "Two words. The second one is something you stand on.", "q6a_1": "Read the first sentence of each text again. What is it about?", "q6a_2": "Read the first sentence of each text again. What is it about?", "q6a_3": "Read the first sentence of each text again. What is it about?", "q6a_4": "Read the first sentence of each text again. What is it about?", "q6b_a1": "It’s followed by “around”.", "q6b_a2": "What does he do with the hardest puzzles?", "q6b_a3": "It’s followed by “by” and tells you what pushes him.", "q6b_b1": "It’s followed by “on” and means “mentions quickly”.", "q6b_b2": "A weak point.", "q6b_b3": "… of the iceberg.", "q6b_c1": "A verb. Its object is “my mind”.", "q6b_c2": "An adjective before “on”: I couldn’t do without them.", "q6b_c3": "A noun before “to be”.", "q6b_d1": "… ground: things you share.", "q6b_d2": "The best ever, before “favourite”.", "q6b_d3": "It takes effort, but it feels good.", "q6c_1": "It describes the video, so choose -ing or -ed carefully.", "q6c_2": "It describes the month: difficult but interesting.", "q6c_3": "You can trust this person. Don’t mix it up with “reliant”.", "q6c_4": "After “a real” you need a noun, but not a person.", "q6c_5": "You need an adjective before “effect”.", "q6c_6": "An adjective: with mistakes in it.", "q6c_7": "It describes the thing, not the person.", "q6c_8": "An adjective: rich."};
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],LS="hw:"+LESSON+":"+(CODE||"preview");let timer,submitted=false,ready=false,state={checked:{},shown:{}};
+const rpc=(f,b)=>fetch(SB+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SK,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw Error(t);return t?JSON.parse(t):null});
+const norm=s=>(s||"").toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/[.,!?;:"\u201c\u201d]/g," ").replace(/\s+/g," ").trim();
+const ok=(k,v)=>{const x=norm(v);return !!x&&KEY[k].a.some(a=>KEY[k].m==="all"?KEY[k].a.every(b=>x.includes(norm(b))):KEY[k].m==="has"?x.includes(norm(a)):x===norm(a))};
+const el=k=>document.querySelector('.g[data-k="'+k+'"]'),group=p=>Object.keys(KEY).filter(k=>k.startsWith(p+"_")),words=v=>(v||"").trim().split(/\s+/).filter(Boolean).length;
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(80,t.scrollHeight+3)+"px"};
+function collect(){const a={};A(".g[data-k]").forEach(x=>a[x.dataset.k]=x.value);A("input[type=checkbox][data-k]").forEach(x=>a[x.dataset.k]=x.checked?"1":"");a._state=JSON.stringify(state);return a}
+function scores(){const r={};for(const k in KEY){const p=k.split("_")[0];r[p]=r[p]||[0,0];r[p][1]++;if(!state.shown[p]?ok(k,el(k).value):(state.shown[p][k]===1))r[p][0]++}const o={};for(const p in r)o[p]=r[p].join("/");return o}
+function status(t,c=""){$("st").textContent=t;$("st").className="st "+c}
+async function save(){if(!ready)return;try{localStorage.setItem(LS,JSON.stringify(collect()))}catch(e){}if(!CODE){status("Draft: answers are not sent anywhere");return}
+ status("Saving…");try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:collect(),p_score:scores(),p_submitted:submitted});status("Saved ✓","ok");return true}catch(e){status("Not saved online. Your answers are kept on this device.","err");return false}}
+const later=()=>{clearTimeout(timer);timer=setTimeout(save,1200)};
+function check(p){let n=0;const g=group(p);g.forEach(k=>{const e=el(k),f=$("fb_"+k),y=ok(k,e.value);if(y)n++;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" no");const l=k.split("_")[1].replace(/2$/,"");f.textContent=y?"":l+") "+(e.value.trim()?"Not yet. ":"Empty. ")+HINT[k]});
+ $("r_"+p).textContent=n+" / "+g.length+(n===g.length?" · All correct!":" · Read the hints and try again");document.querySelector('[data-show="'+p+'"]').hidden=n===g.length||!g.some(k=>el(k).value.trim());state.checked[p]=1}
+function show(p){const first=!state.shown[p];if(first)state.shown[p]={};group(p).forEach(k=>{const e=el(k),f=$("fb_"+k);if(first)state.shown[p][k]=ok(k,e.value)?1:0;const y=state.shown[p][k]===1;e.disabled=true;e.classList.toggle("right",y);e.classList.toggle("wrong",!y);f.className="fb"+(y?"":" sh");f.textContent=y?"":k.split("_")[1].replace(/2$/,"")+") Answer: "+KEY[k].s});
+ const sb=document.querySelector('[data-show="'+p+'"]');if(sb){sb.hidden=true;document.querySelector('[data-check="'+p+'"]').hidden=true;$("r_"+p).textContent="Answers shown"}opts()}
+function missing(s){return A(".g[data-k],input[type=checkbox][data-k]",s).filter(x=>x.type==="checkbox"?!x.checked:!x.value.trim()).length}
+function marks(){A("nav button").forEach(b=>b.classList.toggle("ok",missing($("s"+b.dataset.s))===0));A("[data-model]").forEach(b=>b.setAttribute("aria-disabled",words(el(b.dataset.model).value)<8))}
+function go(n,scroll=true){A(".sec").forEach(s=>s.classList.toggle("on",s.id==="s"+n));A("nav button").forEach(b=>{const on=b.dataset.s==n;b.classList.toggle("on",on);on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});A("audio").forEach(a=>a.pause());A("textarea",$("s"+n)).forEach(grow);if(scroll){const h=$("s"+n).querySelector("h2");h.closest(".section-head").scrollIntoView();h.focus({preventScroll:true})}}
+A("nav button").forEach(b=>b.onclick=()=>go(b.dataset.s));A("[data-next]").forEach(b=>b.onclick=()=>go(b.dataset.next));
+const opts=()=>A(".opt").forEach(b=>{const e=el(b.dataset.for);b.setAttribute("aria-pressed",e.value===b.dataset.v);b.disabled=e.disabled});
+A(".opt,.tk").forEach(b=>b.onclick=()=>{const e=el(b.dataset.for);if(e.disabled)return;e.value=b.dataset.v;e.dispatchEvent(new Event("input",{bubbles:true}));opts()});
+A("[data-check]").forEach(b=>b.onclick=()=>{check(b.dataset.check);save()});A("[data-show]").forEach(b=>b.onclick=()=>{show(b.dataset.show);save()});
+A("[data-model]").forEach(b=>b.onclick=()=>{const k=b.dataset.model,m=$("m_"+k);if(words(el(k).value)<8){b.textContent="Write at least 8 words first";return}b.textContent="Compare with a sample answer";m.classList.toggle("show")});
+const vb=$("vb");vb.onclick=()=>{const o=vb.getAttribute("aria-expanded")==="true";vb.setAttribute("aria-expanded",!o);$("vp").hidden=o};
+const fm=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00",SPD=[1,0.9,0.75,1.25];
+A("[data-pl]").forEach(p=>{const a=p.querySelector("audio"),b=p.querySelector(".play-btn"),trk=p.querySelector(".player-progress"),up=()=>{if(a.duration){p.querySelector(".player-progress-bar").style.width=a.currentTime/a.duration*100+"%";p.querySelector(".player-time").textContent=fm(a.currentTime)+" / "+fm(a.duration)}};let i=0;
+ b.onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();a.addEventListener("play",()=>b.classList.add("playing"));["pause","ended"].forEach(e=>a.addEventListener(e,()=>b.classList.remove("playing")));["timeupdate","loadedmetadata","seeked"].forEach(e=>a.addEventListener(e,up));up();
+ trk.onclick=e=>{const r=trk.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration};A("[data-sk]",p).forEach(x=>x.onclick=()=>{a.currentTime=Math.max(0,Math.min(a.duration||0,a.currentTime+ +x.dataset.sk))});const sp=p.querySelector("[data-sp]");sp.onclick=()=>{i=(i+1)%SPD.length;a.playbackRate=SPD[i];sp.querySelector("span").textContent=SPD[i]+"×"}});
+A("audio").forEach(a=>a.addEventListener("play",()=>A("audio").forEach(x=>{if(x!==a)x.pause()})));
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.k)return;if(t.tagName==="TEXTAREA")grow(t);t.classList.remove("right","wrong");const f=$("fb_"+t.dataset.k);if(f)f.className="fb";marks();later()});
+async function send(){const b=$("submit");submitted=true;b.disabled=true;const r=await save();b.disabled=false;$("warn").hidden=true;if(CODE&&!r){submitted=false;$("warn").hidden=false;$("warn").textContent="It wasn’t sent. Check your internet and press the button again.";return}b.textContent=CODE?"Sent ✓ · Send again":"Draft: nothing was sent";if(CODE)$("done").hidden=false}
+let warned=false;$("submit").onclick=()=>{const m=A(".sec").map((s,i)=>[i+1,missing(s)]).filter(x=>x[1]);if(m.length&&!warned){warned=true;$("warn").hidden=false;$("warn").textContent="Some tasks are still empty: step "+m.map(x=>x[0]).join(", ")+". You can go back, or send it anyway.";$("submit").textContent="Send anyway";return}warned=false;send()};
+(async()=>{let a=null;if(CODE)try{const d=(await rpc("get_my_hw",{p_code:CODE,p_lesson:LESSON})||[])[0];if(d){a=d.answers;submitted=!!d.submitted;if(d.teacher_comment){$("tcom").hidden=false;$("tcomt").textContent=d.teacher_comment}}}catch(e){}
+ if(!a)try{a=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+ if(a){A(".g[data-k]").forEach(x=>{if(a[x.dataset.k]!=null)x.value=a[x.dataset.k]});A("input[type=checkbox][data-k]").forEach(x=>x.checked=a[x.dataset.k]==="1");try{state=Object.assign(state,JSON.parse(a._state||"{}"))}catch(e){}for(const p in state.checked)check(p);for(const p in state.shown)show(p)}
+ if(submitted){$("submit").textContent="Sent ✓ · Send again";$("done").hidden=false}opts();ready=true;marks();go(/^#[1-9]$/.test(location.hash)&&$("s"+location.hash[1])?location.hash[1]:1,false);status(CODE?"Your answers save automatically":"Draft: answers are not sent anywhere")})();</script></body></html>
