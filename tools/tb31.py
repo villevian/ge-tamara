@@ -111,14 +111,14 @@ T:Ha, yes! Now you: is there something you’re watching or reading at the momen
 S:At the moment I’m watching…
 N:🎯 Listen for at the moment, mediocre, I can’t wrap my head around it.''',"She answers about her own life with the target phrases.","The dialogue ends in real speaking.",[])]))
 P.append(("27–33","Verbs with two meanings",3,"Tuesday: I’m having a cat",[
-ex("3A","Choose the right form.",L("a) "+A("I think")+" it’s a good idea. (opinion)","b) "+A("I’m thinking")+" about learning Swedish properly. (considering)","c) "+A("I’m seeing")+" my dentist on Monday. (meeting)","d) Oh, "+A("I see")+". That makes sense now. (understand)","e) We "+A("’re having")+" a great time here! (experience)","f) Why "+A("are you looking")+" at me like that? (action)")+on(3,"3A"),'''
-T:Open step 3. Some verbs can do two jobs. Read the cards on the left. Which pair surprises you?
-S:See. I’m seeing my dentist.
-T:Yes, that’s a plan, a meeting. And “I see” means “I understand”. Do 3A.
-S:a) I think, it’s an opinion. b) I’m thinking, because it’s about…
-T:Good. Now give me one sentence with “I’m thinking about” for 2027.
-S:I’m thinking about…
-N:If she mixes them up, ask: “Opinion or action?”''',"She uses think, have, see and look in two ways.","These verbs explain why “I’m having a cat” is wrong but “I’m having lunch” is right.",[]),
+ex("3A","Same verb, two meanings: explain the difference, then make your own pair.",L("a) I think it’s mediocre / I’m thinking about a trip → "+A("opinion (a state) / considering, a process now"),"b) I see what you mean / I’m seeing my dentist → "+A("understand / a meeting, a plan"),"c) You look tired / Why are you looking at me? → "+A("seem / an action right now"),"d) I have a cat / We’re having a party → "+A("own, a state / an event, an action"))+on(3,"3A"),'''
+T:Open step 3. Some verbs have two meanings, and the tense shows which one. Look at a). What’s the difference?
+S:The first is my opinion. The second is… I’m considering it now.
+T:Exactly. An opinion is a state; thinking about something is a process. b)?
+S:I see = I understand. I’m seeing my dentist = a meeting.
+T:Perfect. Now make your own pair with have or think.
+S:I have a car. / I’m having a shower.
+N:If she can’t explain, ask: “Can you start and finish it?” If yes, it’s an action.''',"She explains how the tense changes the meaning of one verb.","It finishes the idea from point six: state or action.",[]),
 ex("3B","Answer with the verbs from the box.",L("What do you think about New Year’s resolutions?","What are you thinking about doing in 2027?","Who are you seeing during the holidays?","Are you having a good holiday so far?")+"<p>"+A("Open. e.g. I think they’re a bit silly. I’m thinking about taking up yoga.")+"</p>"+on(3,"3B"),'''
 T:Now real questions. What do you think about New Year’s resolutions?
 S:I think…

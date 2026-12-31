@@ -62,13 +62,8 @@ S.append(("Grammar","Verbs with two meanings","6 min",left("Look closer","Same v
  "<b>have</b>: <i>I have a cat</i> (own, simple) · <i>We’re having lunch / a party / a great time</i> (action).",
  "<b>see</b>: <i>I see what you mean</i> (understand, simple) · <i>I’m seeing my dentist on Monday</i> (meeting, plan).",
  "<b>look</b>: <i>You look tired</i> (seem, simple) · <i>Why are you looking at me?</i> (action)."]),
- T("3A","Choose the right form.")+OPT("c3a",[
- ("a","___ it’s a good idea.",[("think","I think"),("thinking","I’m thinking")],"think","Opinion: simple."),
- ("b","___ about learning Swedish properly.",[("think","I think"),("thinking","I’m thinking")],"thinking","think about = consider: continuous."),
- ("c","___ my dentist on Monday.",[("see","I see"),("seeing","I’m seeing")],"seeing","A meeting, a plan: continuous."),
- ("d","Oh, ___. That makes sense now.",[("see","I see"),("seeing","I’m seeing")],"see","see = understand: simple."),
- ("e","We ___ a great time here!",[("have","have"),("having","’re having")],"having","have a good time = an experience now."),
- ("f","Why ___ at me like that?",[("doyou","do you look"),("areyou","are you looking")],"areyou","look at = an action right now.")],"Opinion or action?")+
+ T("3A","Same verb, two meanings. What’s the difference in each pair? Explain, then make your own pair.")+
+ "".join(f'<div class="row"><span class="w">{l})</span><b>{t}</b><br>{ta("n3a_"+l,"The first means … The second means …")}</div>' for l,t in [("a","I think it’s mediocre. / I’m thinking about a trip."),("b","I see what you mean. / I’m seeing my dentist on Monday."),("c","You look tired. / Why are you looking at me?"),("d","I have a cat. / We’re having a party.")])+
  T("3B","Answer with the verbs from the box.")+ql(["What do you <b>think</b> about New Year’s resolutions?","What <b>are</b> you <b>thinking</b> about doing in 2027?","Who <b>are</b> you <b>seeing</b> during the holidays?","<b>Are</b> you <b>having</b> a good holiday so far? Why, or why not?"])+ta("n3b","Notes")))
 S.append(("Accuracy","Fix my sentences","9 min",left("From our lesson on Tuesday","Before you correct","",[
  "Is it always true, or just for now?","Is the verb a state (<i>have, know, want, like</i>)?","Is there a small word missing: <i>to, do, am / is / are</i>?"]),
