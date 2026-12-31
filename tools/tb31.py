@@ -14,62 +14,67 @@ T:Here’s the plan. First the most important question: why does English need tw
 N:🎯 <b>Use today.</b> Point at the yellow box at the top of her page.
 T:Look at the yellow box: ten phrases. Every time you really use one, tick it. I’ll count too. Our goal is six or more. Deal?
 S:Deal!''',"She knows the plan and the goal: six phrases from the box.","The New Year’s Eve questions show the contrast naturally before any rule.",[])]))
-P.append(("5–18","Why two tenses?",1,"29.12: “мені щось сенсу це не дає”",[
-ex("Look closer","The meaning first, on the left","<p>Four cards in your own words from 29.12: grammar is the plan of the house, words are the bricks; simple = my routine, how it is in general; continuous = a period of my life (this minute → today → this week → these days); the continuous already says “temporary”, so people ask “Oh, why?”.</p><p><b>Why:</b> on 29.12 she said the rule “doesn’t give her any sense”, and she thought “I’m not wearing jeans” meant “never”. So today the meaning comes before any form.</p>"+on(1,"meaning cards"),'''
-T:Open step 1. Before we do any exercises, let’s answer one question: why does English need two present tenses at all? In Ukrainian we have one.
-S:I don’t know… / That’s my question!
-T:Here’s the idea. Grammar is the plan of the house, and words are the bricks. The tense you choose already tells the other person something. Read the second card, please.
-S:Present simple: my routine, how it is in general…
-T:Yes. “I have a dog.” I know that tomorrow I’ll wake up, and I’ll still have a dog. Next month too. “I work a lot” means I’m a person who works a lot. That’s who I am. Now the third card.
-S:Present continuous: a period of my life…
-T:Exactly. Our life is made of periods. Right now, this minute, I’m having a lesson. Today I’m working a lot, because I have six lessons. This week I’m working a lot. These days I’m working a lot, because it’s the end of the year. I make the period wider and wider, but it’s always a period. It will change.
-T:And the last card is the most important. When I say “I’m not wearing jeans”, I don’t need to say why or for how long. The tense already tells you: it’s temporary. So what do you ask me?
-S:Oh, why? What happened?
-T:Exactly! And if I say “I don’t wear jeans”?
-S:Then you never wear them. It’s who you are.
-N:You can say the cards in Ukrainian too, as on Tuesday: “Simple — це твоя рутина, як є взагалі. Continuous — це період, тимчасовість. Сам час уже каже людині, що це тимчасово.”
-N:<b>Check her understanding:</b> “So which one makes me ask ‘why?’” If she says “I don’t wear jeans”, don’t correct yet. Go to 1A: the two stories will show it.''',"She can say in her own words what each tense tells the listener.","On Tuesday the rule made no sense to her. Meaning before forms.",[]),
-ex("1A","Two stories, two sentences. Which sentence goes with which story?","<p><b>Story A:</b> Hannah grew up in a family where women never wore trousers. → "+A("She doesn’t wear jeans.")+"</p><p><b>Story B:</b> Hannah put on some weight over the holidays; none of her ten pairs fit at the moment, but it will change. → "+A("She isn’t wearing jeans.")+"</p><p>c) Which one makes the listener ask “Oh, why?” → "+A("She isn’t wearing jeans.")+"</p>"+on(1,"1A"),'''
-T:Now 1A. Two stories about Hannah. Read story A. Is this who she is, or a period?
-S:Who she is. Her family, always.
-T:So which sentence?
-S:She doesn’t wear jeans.
-T:And story B?
-S:It’s a period. She put on weight, but it will change. She isn’t wearing jeans.
-T:Perfect. This is my own story, by the way! I have ten pairs at home, and none of them fit me right now. So I’m not wearing jeans. But I’ll be back!
-S:(laughs)
-T:And c): which sentence makes you ask “Oh, why?”
-S:She isn’t wearing jeans.
-N:If she chooses the other way round (as she thought on Tuesday), ask: “Will it change in a month? Then it’s a period.”''',"She connects each form to a story and a feeling.","A story makes the meaning visible before any rule.",[]),
-ex("1B","From this minute to these days: my routine, or a period?",L("a) Sorry, I can’t talk now. I’m having a lesson. → "+A("a period: this minute"),"b) Today I’m working a lot. I have six lessons. → "+A("a period: today"),"c) This week I’m working a lot. → "+A("a period: this week"),"d) These days I’m working a lot. It’s the end of the year. → "+A("a period: these days"),"e) I work a lot. I’m that kind of person. → "+A("my routine: who I am"),"f) I have a dog. → "+A("my routine: tomorrow I’ll still have a dog"))+on(1,"1B"),'''
-T:1B. Look how the period gets wider: this minute, today, this week, these days. Choose for each one.
-S:a) A period, this minute. b) A period, today…
-T:Good. Now e): “I work a lot.” And d): “These days I’m working a lot.” What’s the difference for me, the listener?
-S:In e) you always work a lot. In d) it’s just now, the end of the year.
-T:Exactly. In d) I can ask “Oh, why?”. In e) I think: okay, she’s a workaholic.
-N:🎯 “these days” is in the Use today box.''',"She sees that a period can be a minute, a day or a few weeks.","On 29.12 this was the idea she hadn’t seen yet: the period gets wider.",[]),
-ex("1C","Your friend says this. Which reply fits better? Then say your own reply.",L("a) “I don’t wear jeans.” → "+A("Really? Is it always like that?"),"b) “I’m not wearing jeans.” → "+A("Oh, why? What’s happened?"),"c) “I work from home.” → "+A("Really? Is it always like that?"),"d) “I’m working from home this month.” → "+A("Oh, why? What’s happened?"),"e) “We’re staying with my mum.” → "+A("Oh, why? What’s happened?"),"f) “We stay with my mum every summer.” → "+A("Really? Is it always like that?"),"g) “My son’s reading Harry Potter in English.” → "+A("Oh, why? What’s happened?"),"h) “My son reads before bed.” → "+A("Really? Is it always like that?"))+on(1,"1C"),'''
-T:1C. Now you’re the listener. Your friend says these sentences. Which reply fits: “Is it always like that?” or “Oh, why? What’s happened?”
-S:a) Is it always like that? b) Oh, why?…
-T:Good. Now give me your own reply to d), not the one on the page.
-S:Oh, really? Why are you working from home? Is your office closed?
-T:Great! And g): “My son’s reading Harry Potter in English.” What do you say?
-S:Wow, why? Is he learning English?
-T:Perfect. You hear the continuous, and you want to ask why. That’s the meaning.
-N:If she chooses the wrong reply, ask: “Will it be the same next month?” Don’t explain more.''',"She reacts to the meaning, as in real life.","Reacting shows that she hears what the tense tells her.",[]),
-ex("1D","Make it true for you: your routine, and this period.","<p>"+A("Open. e.g. I usually get up at six, but this week I’m sleeping till nine.")+"</p>"+on(1,"1D"),'''
-T:Now about you. One thing in your life: what’s your routine, and what’s different in this period?
-S:I usually get up at six, but this week I’m sleeping till nine.
-T:Oh, why?
-S:Because it’s the holidays!
-T:You see? You used continuous, and I asked “why”. It works!
-N:If she says “I am usually get up”, say: “Usually is your routine, so…?” and wait.''',"Two true sentences about her life.","Her own example is where the meaning becomes hers.",[]),
-ex("1E","Some verbs are never a period, they’re a state. Choose the right form.",L("a) I "+A("have")+" a cat.","b) We "+A("’re having")+" lunch. Can I call you back?","c) I "+A("understand")+" what you mean.","d) I "+A("don’t know")+" the answer, sorry.","e) She "+A("needs")+" a new phone. Hers broke yesterday.","f) This soup "+A("tastes")+" amazing!")+on(1,"1E"),'''
-T:On Tuesday you asked: “But isn’t it the same, I’m having a cat right now?” Here’s the answer. Can you start having a cat and finish in five minutes?
-S:No!
-T:Right. Having a cat, a phone or a habit is a state, not something you start and finish. But “I’m having a lesson” or “I’m having breakfast” is an action: have is part of the expression. Do 1E.
-S:a) have, it’s a state. b) we’re having, it’s an action…
-T:Perfect.''',"She keeps state verbs simple and knows why.","This was her own question on Tuesday.",[])]))
+P.append(("5–18","Why two tenses?",1,"29.12: your explanation",[
+ex("1","Read the explanation from Tuesday aloud, point by point. After each point, one example from her life.","<p>On her page: your explanation from 29.12 in seven points, in your order: two tenses, two meanings → jeans → the tense already says it (Oh, why?) → a period can be wider → I work a lot / this week I’m working a lot → why not “I’m having a dog” → grammar is the plan, words are the bricks.</p>"+on(1,"1 (explanation)"),'''
+T:Open step 1. On Tuesday you told me: “This rule doesn’t give me any sense.” So today we start with the sense. Here is what I explained on Tuesday. Read point one aloud, please.
+S:Present simple is what happens in general…
+T:Yes. Your routine. “I have a dog”: tomorrow I’ll wake up, and I’ll still have a dog. Give me one sentence about your routine.
+S:I live in Sweden. / I have a cat.
+T:Perfect. Point two, the jeans.
+S:(reads)
+T:This is my real story! None of my jeans fit right now. So I’m not wearing jeans. It’s temporary. Point three.
+S:The tense already says it…
+T:So if I say “I’m not wearing jeans”, what do you ask me?
+S:Oh, why?
+T:Exactly. You don’t need “because”. The tense tells you. Point four.
+S:A period can be wider…
+T:This minute, today, this week, these days. Give me one thing you’re doing these days that you don’t usually do.
+S:These days I’m…
+T:Points five and six. Read them, and tell me: why can’t we say “I’m having a dog”?
+S:Because having a dog isn’t something you start and finish. It’s a state.
+T:And the last one?
+S:Grammar is the plan of the house…
+N:Let her read; stop after each point for one example from her life. If she’s unsure, you can say the point in Ukrainian, as on Tuesday.''',"She can retell the meaning of both tenses in her own words.","On 29.12 the rule made no sense to her and she thought it was the other way round.",[]),
+ex("1A","What does each sentence tell the listener? What would they ask?",L("a) “I’m not wearing jeans.” → "+A("It’s temporary, something changed. They’d ask: Oh, why? What happened?"),"b) “I don’t wear jeans.” → "+A("She never wears them, it’s who she is. They’d ask: Really? Never? Why not?"),"c) “These days I’m working a lot.” → "+A("It’s a busy period, it will end. They’d ask: Why? Is it the end of the year?"),"d) “I work a lot.” → "+A("She’s a person who works a lot, always. They’d ask: Do you like your job?"))+on(1,"1A"),'''
+T:1A. You’re the listener now. For each sentence: what do you understand, and what would you ask?
+S:a) It’s temporary. I’d ask: Oh, why?
+T:And b)?
+S:She never wears jeans. I’d ask: Never? Why not?
+T:See the difference? Both are “why”, but in a) it’s “what happened?”, and in b) it’s “why don’t you ever?”. Now c) and d).
+S:c) It’s a busy period… d) It’s who she is…
+N:Let her write short notes, then say them. Don’t accept just “simple / continuous”: ask “And what does it tell you about her life?”''',"She describes meaning, not form.","The question “what would they ask?” makes the meaning concrete.",[]),
+ex("1B","Change the tense. What changes in the meaning?",L("a) We live in Kyiv. → We’re living in Kyiv. "+A("Now it’s only for a while: maybe we’ll move."),"b) My son plays the piano. → My son’s playing the piano. "+A("Simple: he can play, it’s his hobby. Continuous: right now he’s at the piano."),"c) She doesn’t eat meat. → She isn’t eating meat. "+A("Simple: she’s a vegetarian. Continuous: just for now, e.g. a diet or fasting."),"d) I read a lot. → I’m reading a lot. "+A("Simple: I’m a reader. Continuous: this period, e.g. the holidays."))+on(1,"1B"),'''
+T:1B. Same words, different tense. What changes? a): “We live in Kyiv” and “We’re living in Kyiv”.
+S:The second one is temporary. Maybe they’ll move.
+T:Exactly. What would you ask in the second case?
+S:Oh, how long are you staying?
+T:c) is a good one. “She doesn’t eat meat.”
+S:She’s a vegetarian.
+T:And “She isn’t eating meat”?
+S:Just now. Maybe a diet.
+N:If she gets stuck, give her a situation: “Imagine you meet her at New Year’s dinner…”''',"She hears that the tense alone changes the story.","This is the heart of “grammar gives meaning”.",[]),
+ex("1C","Explain to a friend why it’s the other way round, with your own example.","<p>"+A("Open. e.g. If I say “I’m not drinking coffee”, it means just now, maybe I’m ill. If I say “I don’t drink coffee”, I never drink it.")+"</p>"+on(1,"1C"),'''
+T:1C. On Tuesday you said: “I thought it was the other way round.” Now imagine your friend thinks the same. Explain it to her, with your own example, not jeans.
+S:If I say “I’m not drinking coffee”, it’s just now…
+T:Brilliant. That’s exactly it. You can explain it now!
+N:This is the check of understanding. If her example is a state verb, say “Good example for 1E!” and ask for another one.''',"She can teach the idea to somebody else.","Explaining is the highest level of understanding.",[]),
+ex("1D","Your life in periods.","<p>"+A("Open. e.g. My routine: I work in a school. Right now: I’m having an English lesson. Today: I’m cooking for tonight. These days: I’m sleeping a lot, because it’s the holidays.")+"</p>"+on(1,"1D"),'''
+T:1D. Now your life, in periods. First your routine: something that is true today, tomorrow and in a month.
+S:I work…
+T:Right now, this minute?
+S:I’m having an English lesson!
+T:Today?
+S:Today I’m cooking…
+T:This week, these days: something different from your routine. And why?
+S:These days I’m sleeping a lot, because it’s the holidays.
+T:You see? You widened the period, just like in point four.
+N:🎯 “these days”, “at the moment”, “this week I’m …-ing” are in the box. Tick!''',"She uses the idea of periods for her own life.","Personal sentences make the meaning hers.",[]),
+ex("1E","Why is “I’m having a cat” strange, but “I’m having breakfast” is fine?","<p>"+A("Because having a cat isn’t something you start and finish quickly: it’s a state. Having breakfast is an action: have is part of the expression.")+"</p>"+on(1,"1E"),'''
+T:Last one. On Tuesday you asked: “But isn’t it the same, I’m having a cat right now?” Now answer your own question.
+S:Because having a cat is a state. Having breakfast is an action.
+T:Perfect. Can you give me two more actions with have?
+S:Have a shower, have a party…
+T:Great: I’m having a shower, we’re having a party.''',"She answers her own question from Tuesday.","Closing the question she asked herself.",[])]))
 P.append(("18–27","Three short dialogues",2,"Tuesday: “Valentyna will give reading dialogues”",[
 ex("2A","A · On the phone, 31 December (Olivia and Ethan): read in roles, then decide.",L("1 “We usually go to my sister’s.” → "+A("routine"),"2 “This year she’s staying in Spain.” → "+A("a period"),"3 “I’m not doing anything special tonight.” → "+A("a period"),"4 “We need someone to help.” → "+A("a state: need"))+"<p><b>2A+:</b> "+A("Open. e.g. Oh, why? Are you ill? / I usually stay at home and watch the fireworks.")+"</p>"+on(2,"2A"),'''
 T:Open step 2. Three short dialogues. You’re Olivia, I’m Ethan. Let’s read.
