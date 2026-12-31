@@ -48,13 +48,15 @@ T:Good. Now e): “I work a lot.” And d): “These days I’m working a lot.�
 S:In e) you always work a lot. In d) it’s just now, the end of the year.
 T:Exactly. In d) I can ask “Oh, why?”. In e) I think: okay, she’s a workaholic.
 N:🎯 “these days” is in the Use today box.''',"She sees that a period can be a minute, a day or a few weeks.","On 29.12 this was the idea she hadn’t seen yet: the period gets wider.",[]),
-ex("1C","Now pairs. What does the other person understand?",L("a) I don’t wear jeans. → "+A("my routine"),"b) I’m not wearing jeans. → "+A("a period"),"c) She works from home. → "+A("my routine"),"d) She’s working from home this month. → "+A("a period"),"e) We’re staying with my mum over the holidays. → "+A("a period"),"f) We stay with my mum every summer. → "+A("my routine"),"g) He’s reading Harry Potter in English. → "+A("a period"),"h) He reads for twenty minutes before bed. → "+A("my routine"))+on(1,"1C"),'''
-T:1C. Quick now. For each one: routine or period, and what would you ask?
-S:a) Routine. b) Period: why?…
-T:Look at g). He’s reading Harry Potter. Is he reading at this second?
-S:Maybe not.
-T:Right. It’s this period of his life, like “I’m learning to drive”.
-N:If she chooses wrong, ask the test: “Will it be the same next month?”''',"She chooses by meaning, fast.","Pairs of almost the same sentences show that only the meaning changes.",[]),
+ex("1C","Your friend says this. Which reply fits better? Then say your own reply.",L("a) “I don’t wear jeans.” → "+A("Really? Is it always like that?"),"b) “I’m not wearing jeans.” → "+A("Oh, why? What’s happened?"),"c) “I work from home.” → "+A("Really? Is it always like that?"),"d) “I’m working from home this month.” → "+A("Oh, why? What’s happened?"),"e) “We’re staying with my mum.” → "+A("Oh, why? What’s happened?"),"f) “We stay with my mum every summer.” → "+A("Really? Is it always like that?"),"g) “My son’s reading Harry Potter in English.” → "+A("Oh, why? What’s happened?"),"h) “My son reads before bed.” → "+A("Really? Is it always like that?"))+on(1,"1C"),'''
+T:1C. Now you’re the listener. Your friend says these sentences. Which reply fits: “Is it always like that?” or “Oh, why? What’s happened?”
+S:a) Is it always like that? b) Oh, why?…
+T:Good. Now give me your own reply to d), not the one on the page.
+S:Oh, really? Why are you working from home? Is your office closed?
+T:Great! And g): “My son’s reading Harry Potter in English.” What do you say?
+S:Wow, why? Is he learning English?
+T:Perfect. You hear the continuous, and you want to ask why. That’s the meaning.
+N:If she chooses the wrong reply, ask: “Will it be the same next month?” Don’t explain more.''',"She reacts to the meaning, as in real life.","Reacting shows that she hears what the tense tells her.",[]),
 ex("1D","Make it true for you: your routine, and this period.","<p>"+A("Open. e.g. I usually get up at six, but this week I’m sleeping till nine.")+"</p>"+on(1,"1D"),'''
 T:Now about you. One thing in your life: what’s your routine, and what’s different in this period?
 S:I usually get up at six, but this week I’m sleeping till nine.
@@ -69,39 +71,40 @@ T:Right. Having a cat, a phone or a habit is a state, not something you start an
 S:a) have, it’s a state. b) we’re having, it’s an action…
 T:Perfect.''',"She keeps state verbs simple and knows why.","This was her own question on Tuesday.",[])]))
 P.append(("18–27","Three short dialogues",2,"Tuesday: “Valentyna will give reading dialogues”",[
-ex("2A","A · On the phone, 31 December (Olivia and Ethan)",L("1 What "+A("are you doing")+"?","2 I "+A("’m cooking")+" a huge dinner for tonight.","3 We "+A("’re having")+" twelve guests tonight.","4 Twelve! "+A("Do you always celebrate")+" at home?","5 Not as a rule. We usually "+A("go")+" to my sister’s,","6 but this year she "+A("’s staying")+" in Spain.","7 Lucky her! I "+A("’m not doing")+" anything special tonight.","8 Then come over! We "+A("need")+" someone to help with the dessert.")+on(2,"2A"),'''
-T:Open step 2. Three short dialogues. First fill in the verbs in dialogue A, then we read it in roles. You’re Olivia, I’m Ethan.
-N:Give her two minutes. Don’t help. Then check with the Check answers button.
-T:Let’s check. Number 3: “We’re having twelve guests.” Why not “we have”?
-S:Because it’s an event, not owning.
-T:Exactly. And 6, “this year she’s staying”. Which words help?
-S:This year.
-T:Now let’s read. You start: “Hi! What are you doing?”
+ex("2A","A · On the phone, 31 December (Olivia and Ethan): read in roles, then decide.",L("1 “We usually go to my sister’s.” → "+A("routine"),"2 “This year she’s staying in Spain.” → "+A("a period"),"3 “I’m not doing anything special tonight.” → "+A("a period"),"4 “We need someone to help.” → "+A("a state: need"))+"<p><b>2A+:</b> "+A("Open. e.g. Oh, why? Are you ill? / I usually stay at home and watch the fireworks.")+"</p>"+on(2,"2A"),'''
+T:Open step 2. Three short dialogues. You’re Olivia, I’m Ethan. Let’s read.
 S:(reads Olivia)
-N:🎯 “Not as a rule” is in the box. When she reads it, say: “Tick!”''',"She chooses the form in a real conversation.","Dialogues show the grammar the way people really speak.",[]),
-ex("2B","B · At work (Lauren and Mark)",L("1 "+A("Are you sleeping")+" badly these days?","2 We "+A("’re moving")+" offices this month,","3 so I "+A("’m working")+" late every day.","4 Normally you "+A("leave")+" at five, right?","5 I "+A("hate")+" working late, but it’s only for two weeks.","6 The new office "+A("looks")+" nice,","7 but I "+A("don’t understand")+" the new booking system. I’m totally baffled.")+on(2,"2B"),'''
-T:Dialogue B. Fill it in, then you’re Mark.
-T:Look at 3: “I’m working late every day.” Every day is a habit, no? Why continuous?
-S:Because it’s only this month.
-T:Yes! “Every day, but only for now” is continuous. And 5: “I hate working late”. Why not “I’m hating”?
-S:Hate is a state.
-T:Great. And the last word: “baffled”. Do you remember it from Tuesday?
-S:Very confused.
-N:🎯 baffled is in the box.''',"She sees that a time period, not the word “every”, decides.","This is the hardest part of the topic, so we show it in a story.",[]),
-ex("2C","C · About a series (Hannah and Chris)",L("1 "+A("Are you watching")+" anything good at the moment?","2 I "+A("watch")+" one episode every evening. (I’m watching is possible too)","3 It’s mediocre. The plot "+A("doesn’t make")+" sense,","4 So why "+A("are you still watching")+" it?","5 Because my wife "+A("loves")+" it!","6 She "+A("thinks")+" it’s a masterpiece.")+on(2,"2C"),'''
-T:Last one, about a series. It reminds me of your film with the aliens! Fill it in, then you’re Chris.
-S:(fills in, reads)
-T:Why “she thinks”, not “she’s thinking”?
-S:Because it’s her opinion.
-T:Right. We’ll look at think in a minute. Have you ever watched something mediocre just because somebody else loved it?
-S:Yes…
-N:🎯 Listen for mediocre and I can’t wrap my head around it.''',"Three dialogues, three situations: home, work, free time.","She asked for reading dialogues on Tuesday.",[]),
-ex("2D","Read each dialogue with me. Change one detail so it’s about you.","<p>"+A("Open. e.g. We usually stay at home, but this year we’re going to friends.")+"</p>"+on(2,"2D"),'''
-T:Choose one dialogue. Read your part again, but change one detail so it’s true for you.
-S:We usually stay at home, but this year we’re going to our friends…
-T:Nice change! Is that true?
-S:Yes…
-N:If time is short, do 2D with one dialogue only.''',"She turns the text into her own story.","Personalising is where the grammar becomes hers.",[])]))
+T:Now the questions. “We usually go to my sister’s”: what does that tell you?
+S:It’s their routine.
+T:And “this year she’s staying in Spain”?
+S:A period. Next year she’ll come back.
+T:Exactly. And “we need someone”: why not “we’re needing”?
+S:Need is a state.
+T:Now 2A+. Olivia says she isn’t doing anything special tonight. What would you ask her?
+S:Oh, why? Are you tired?
+T:And you? What do you usually do on the thirty-first?
+S:Usually we…
+N:🎯 “not as a rule” is in the dialogue: point at the box when she reads it.''',"She explains why each speaker chose the tense, and reacts.","She asked for dialogues on Tuesday; now she reads for meaning, not gaps.",[]),
+ex("2B","B · At work (Lauren and Mark): read in roles, then decide.",L("1 “I’m working late every day.” Why continuous? → "+A("Because it’s only this month"),"2 “Normally you leave at five.” → "+A("routine"),"3 “I hate working late.” → "+A("a state: hate"),"4 Which sentence says his life will be normal again soon? → "+A("We’re moving offices this month"))+"<p><b>2B+:</b> "+A("Open. e.g. Try to go to bed earlier this month. What do you normally do after work?")+"</p>"+on(2,"2B"),'''
+T:Dialogue B. You’re Mark this time.
+S:(reads Mark)
+T:Look at question 1. “I’m working late every day.” Every day sounds like a routine. So why continuous?
+S:Because it’s only this month. They’re moving offices.
+T:Yes! That’s the most important idea today: every day, but only for this period, is continuous. And “I hate working late”?
+S:A state.
+T:Now be Lauren. Give Mark one piece of advice for this period, and ask him about his normal week.
+S:Try to go to bed earlier. What do you normally do after work?
+N:🎯 baffled is in the dialogue. Ask: “Do you remember baffled from Tuesday?”''',"She sees that a period, not the word every, decides.","This is the hardest point of the topic, shown in a real story.",[]),
+ex("2C","C · About a series (Hannah and Chris): read in roles, then decide.",L("1 Why “Are you watching anything…?” → "+A("She’s asking about this period of his life"),"2 “The plot doesn’t make sense.” → "+A("a fact about the series"),"3 “Why are you still watching it?” → "+A("It’s strange: he should stop soon"))+"<p><b>2C+:</b> "+A("Open. e.g. At the moment I’m watching a Swedish crime series because my husband loves it. Honestly, it’s mediocre.")+"</p>"+on(2,"2C"),'''
+T:Last one. It reminds me of your film with the aliens! You’re Hannah.
+S:(reads Hannah)
+T:Why does Hannah ask “Are you watching anything good?”, not “Do you watch”?
+S:Because she means now, this period.
+T:And “Why are you still watching it?” What does she think?
+S:That it’s strange. He should stop.
+T:Ha, yes! Now you: is there something you’re watching or reading at the moment just because somebody else loves it?
+S:At the moment I’m watching…
+N:🎯 Listen for at the moment, mediocre, I can’t wrap my head around it.''',"She answers about her own life with the target phrases.","The dialogue ends in real speaking.",[])]))
 P.append(("27–33","Verbs with two meanings",3,"Tuesday: I’m having a cat",[
 ex("3A","Choose the right form.",L("a) "+A("I think")+" it’s a good idea. (opinion)","b) "+A("I’m thinking")+" about learning Swedish properly. (considering)","c) "+A("I’m seeing")+" my dentist on Monday. (meeting)","d) Oh, "+A("I see")+". That makes sense now. (understand)","e) We "+A("’re having")+" a great time here! (experience)","f) Why "+A("are you looking")+" at me like that? (action)")+on(3,"3A"),'''
 T:Open step 3. Some verbs can do two jobs. Read the cards on the left. Which pair surprises you?
@@ -122,8 +125,8 @@ T:Are you having a good holiday so far?
 S:Yes, I’m having…
 N:🎯 Count her phrases from the box so far. If she has three or more, tell her.''',"The two meanings come out in her own answers.","Questions force the right form without a gap-fill.",[])]))
 P.append(("33–42","Fix my sentences",4,"Feedback 29.12: What to work on",[
-ex("4","These sentences are from our lesson on Tuesday. Write the correct sentence. The reason is next to each one.",L("a) I’m having a cat right now. → "+A("I have a cat."),"b) Maybe people just saving pictures. → "+A("Maybe people just save pictures."),"c) They are not showing so much emotions. → "+A("They don’t show so many emotions."),"d) It’s very long movies. → "+A("They’re very long movies."),"e) We go on concerts at least twice a year. → "+A("We go to concerts at least twice a year."),"f) How to say “збагнути”? → "+A("How do you say “збагнути”?"),"g) She sitted next to me. → "+A("She sat next to me."),"h) I’m not understanding the end of the film. → "+A("I don’t understand the end of the film."))+on(4,"4"),'''
-T:Open step 4. These are your sentences from Tuesday. You did very well on Tuesday, and these are the small things that are left. Correct them, and read the reason next to each one.
+ex("4","These sentences are from our lesson on Tuesday. First decide: routine, period or state? Then fix it. (No reasons on her page: she explains, you check with the reasons below.)",L("a) I’m having a cat right now. → "+A("I have a cat."),"b) Maybe people just saving pictures. → "+A("Maybe people just save pictures."),"c) They are not showing so much emotions. → "+A("They don’t show so many emotions."),"d) It’s very long movies. → "+A("They’re very long movies."),"e) We go on concerts at least twice a year. → "+A("We go to concerts at least twice a year."),"f) How to say “збагнути”? → "+A("How do you say “збагнути”?"),"g) She sitted next to me. → "+A("She sat next to me."),"h) I’m not understanding the end of the film. → "+A("I don’t understand the end of the film."))+on(4,"4"),'''
+T:Open step 4. These are your sentences from Tuesday. You did very well on Tuesday, and these are the small things that are left. For each one, first tell me: is it a routine, a period or a state? Then correct it.
 N:Give her four minutes. Then check together.
 T:Let’s go through them. Read your correct sentence and tell me why.
 S:a) I have a cat, because have is a state…
