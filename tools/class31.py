@@ -15,6 +15,7 @@ def OPT(p,items,hint="Always, or just for now?"):
         k=f"{p}_{l}";key(k,[ans],why or hint,"eq",dict(vals)[ans])
         o+=f'<div class="row"><span class="w">{l})</span>{t}<br>{opt(k,vals)}{fb(k)}</div>'
     return o+ctl(p)
+R=[("ever","Really? Is it always like that?"),("why","Oh, why? What’s happened?")]
 AN=[("always","My routine: always like this"),("now","A period: it will change")]
 VOC=[("Always or just for now",[("I don’t usually … / I usually …","a habit, always true"),("at the moment · these days","just for now, this period"),("this week I’m …-ing","only this week"),("not as a rule","usually no, but sometimes yes"),("at least twice a week","two times a week or more")]),
 ("From Tuesday",[("I can’t wrap my head around it","I can’t understand it, it’s too difficult"),("baffled","very confused","ˈbæfld"),("mediocre","not very good, just average","ˌmiːdiˈəʊkə"),("go on holiday · go to a concert","on + something that takes time; to + a place or an event"),("How do you say …?","ask for a word in English")])]
@@ -38,11 +39,11 @@ S.append(("Meaning","Why two tenses?","13 min",left("Look closer","The tense its
  ("d","These days I’m working a lot. It’s the end of the year.",AN,"now","these days"),
  ("e","I work a lot. I’m that kind of person.",AN,"always","who I am"),
  ("f","I have a dog.",AN,"always","Tomorrow I’ll wake up and still have a dog.")],"Is it who I am, or this period?")+
- T("1C","Now pairs. What does the other person understand? Then say why.")+OPT("c1a",[
- ("a","I don’t wear jeans.",AN,"always",""),("b","I’m not wearing jeans.",AN,"now",""),
- ("c","She works from home.",AN,"always",""),("d","She’s working from home this month.",AN,"now",""),
- ("e","We’re staying with my mum over the holidays.",AN,"now",""),("f","We stay with my mum every summer.",AN,"always",""),
- ("g","He’s reading Harry Potter in English.",AN,"now",""),("h","He reads for twenty minutes before bed.",AN,"always","")],"Who I am, or this period?")+
+ T("1C","Your friend says this. Which reply fits better? Then say your own reply to her.")+OPT("c1a",[
+ ("a","“I don’t wear jeans.”",R,"ever",""),("b","“I’m not wearing jeans.”",R,"why",""),
+ ("c","“I work from home.”",R,"ever",""),("d","“I’m working from home this month.”",R,"why",""),
+ ("e","“We’re staying with my mum.”",R,"why",""),("f","“We stay with my mum every summer.”",R,"ever",""),
+ ("g","“My son’s reading Harry Potter in English.”",R,"why",""),("h","“My son reads before bed.”",R,"ever","")],"")+
  T("1D","Make it true for you. One thing in your life: what is your routine, and what is different in this period?")+ex0('I usually <b>get up</b> at six, but this week I’<b>m sleeping</b> till nine.')+ta("n1b","My two sentences")+
  T("1E","Some verbs are never a period, they’re a state. Choose the right form.")+OPT("c1c",[
  ("a","I ___ a cat.",[("have","have"),("having","’m having")],"have","Having a cat isn’t something you start and finish quickly. It’s a state."),
@@ -51,33 +52,23 @@ S.append(("Meaning","Why two tenses?","13 min",left("Look closer","The tense its
  ("d","I ___ the answer, sorry.",[("dontknow","don’t know"),("notknowing","’m not knowing")],"dontknow","know is a state."),
  ("e","She ___ a new phone. Hers broke yesterday.",[("needs","needs"),("needing","’s needing")],"needs","need is a state."),
  ("f","This soup ___ amazing!",[("tastes","tastes"),("tasting","is tasting")],"tastes","Here taste = how it is, a quality: simple.")],"State or action?")))
-S.append(("Reading","Three short dialogues","9 min",left("Read in roles","How we do it","",[
- "First fill in the verbs.","Then we read each dialogue aloud: you’re the first person, I’m the second. Then we swap.","Listen for the time words: <i>this year, this month, at the moment, usually, every evening</i>."]),
- '<div class="box"><b>A · On the phone, 31 December</b> · Olivia and Ethan</div>'+T("2A","Put the verbs in the right form.")+rows("c2a",[
- ("1","<b>Olivia:</b> Hi! What ___ (you / do)?",V("are you doing"),"It’s happening right now, on the phone.","are you doing"),
- ("2","<b>Ethan:</b> I ___ (cook) a huge dinner for tonight.",V("'m cooking"),"Right now, today.","’m cooking"),
- ("3","<b>Ethan:</b> We ___ (have) twelve guests tonight.",V("'re having"),"have guests = an event, an action, not owning.","’re having"),
- ("4","<b>Olivia:</b> Twelve! ___ (you / always / celebrate) at home?",V("do you always celebrate"),"always = a habit.","Do you always celebrate"),
- ("5","<b>Ethan:</b> Not as a rule. We usually ___ (go) to my sister’s,",V("go"),"usually = a habit.","go"),
- ("6","<b>Ethan:</b> … but this year she ___ (stay) in Spain.",V("'s staying","is staying"),"this year = just for now.","’s staying"),
- ("7","<b>Olivia:</b> Lucky her! I ___ (not do) anything special tonight.",V("'m not doing"),"tonight = now, this period.","’m not doing"),
- ("8","<b>Ethan:</b> Then come over! We ___ (need) someone to help with the dessert.",V("need"),"need is a state.","need")],w=200,gw=170)+
- '<div class="box"><b>B · At work</b> · Lauren and Mark</div>'+T("2B","Put the verbs in the right form.")+rows("c2b",[
- ("1","<b>Lauren:</b> You look exhausted. ___ (you / sleep) badly these days?",V("are you sleeping"),"these days = this period.","Are you sleeping"),
- ("2","<b>Mark:</b> A bit. We ___ (move) offices this month,",V("'re moving"),"this month = just for now.","’re moving"),
- ("3","<b>Mark:</b> … so I ___ (work) late every day.",V("'m working"),"every day, but only this month: just for now.","’m working"),
- ("4","<b>Lauren:</b> Normally you ___ (leave) at five, right?",V("leave"),"normally = a habit.","leave"),
- ("5","<b>Mark:</b> Yes. I ___ (hate) working late, but it’s only for two weeks.",V("hate"),"hate is a state.","hate"),
- ("6","<b>Mark:</b> The new office ___ (look) nice,",V("looks"),"look = seem: a state.","looks"),
- ("7","<b>Mark:</b> … but I ___ (not understand) the new booking system. I’m totally baffled.",V("don't understand"),"understand is a state.","don’t understand")],w=200,gw=170)+
- '<div class="box"><b>C · About a series</b> · Hannah and Chris</div>'+T("2C","Put the verbs in the right form.")+rows("c2c",[
- ("1","<b>Hannah:</b> ___ (you / watch) anything good at the moment?",V("are you watching"),"at the moment = just for now.","Are you watching"),
- ("2","<b>Chris:</b> Yes, a sci-fi series with aliens. I ___ (watch) one episode every evening.",V("watch","'m watching"),"every evening = a habit (both are possible: watch is more neutral).","watch"),
- ("3","<b>Chris:</b> Honestly? It’s mediocre. The plot ___ (not make) sense,",V("doesn't make"),"a fact about the series: always true.","doesn’t make"),
- ("4","<b>Chris:</b> … and I can’t wrap my head around the endings. <b>Hannah:</b> So why ___ (you / still / watch) it?",V("are you still watching"),"still … now: this period.","are you still watching"),
- ("5","<b>Chris:</b> Because my wife ___ (love) it!",V("loves"),"love is a state.","loves"),
- ("6","<b>Chris:</b> She ___ (think) it’s a masterpiece.",V("thinks"),"think = an opinion: a state.","thinks")],w=200,gw=170)+
- T("2D","Read each dialogue aloud with me. Then change one detail so that it’s about you.")+ex0('“We usually go to my sister’s” → <i>We usually stay at home, but this year we’re going to friends.</i>')))
+DLG=[("A · On the phone, 31 December","Olivia and Ethan",[("Olivia","Hi! What are you doing?"),("Ethan","I’m cooking a huge dinner. We’re having twelve guests tonight."),("Olivia","Twelve! Do you always celebrate at home?"),("Ethan","Not as a rule. We usually go to my sister’s, but this year she’s staying in Spain."),("Olivia","Lucky her! I’m not doing anything special tonight. I’m so tired."),("Ethan","Then come over! We need someone to help with the dessert.")],
+ [("1","“We usually go to my sister’s.”",AN,"always"),("2","“This year she’s staying in Spain.”",AN,"now"),("3","“I’m not doing anything special tonight.”",AN,"now"),("4","“We need someone to help.”",[("state","A state: need"),("now","A period: it will change")],"state")],
+ "Olivia says “I’m not doing anything special tonight.” What would you ask her? And what do <b>you</b> usually do on 31 December?"),
+("B · At work","Lauren and Mark",[("Lauren","You look exhausted. Are you sleeping badly these days?"),("Mark","A bit. We’re moving offices this month, so I’m working late every day."),("Lauren","But normally you leave at five, right?"),("Mark","Yes, and I hate working late. The new office looks nice, but I don’t understand the new booking system. I’m totally baffled.")],
+ [("1","“I’m working late every day.” Every day… so why continuous?",[("always","Because it’s his routine"),("now","Because it’s only this month")],"now"),("2","“Normally you leave at five.”",AN,"always"),("3","“I hate working late.”",[("state","A state: hate"),("now","A period: it will change")],"state"),("4","Which sentence tells you that Mark’s life will be normal again soon?",[("a","We’re moving offices this month"),("b","The new office looks nice")],"a")],
+ "Be Lauren. Give Mark one piece of advice for this period, and ask him one question about his normal week."),
+("C · About a series","Hannah and Chris",[("Hannah","Are you watching anything good at the moment?"),("Chris","A sci-fi series with aliens. I watch one episode every evening."),("Hannah","Is it good?"),("Chris","Honestly? It’s mediocre. The plot doesn’t make sense, and I can’t wrap my head around the endings."),("Hannah","So why are you still watching it?"),("Chris","Because my wife loves it! She thinks it’s a masterpiece.")],
+ [("1","Hannah asks “Are you watching anything…?”, not “Do you watch…?”. Why?",[("now","She’s asking about this period of his life"),("always","She’s asking about his routine")],"now"),("2","“The plot doesn’t make sense.”",[("fact","A fact about the series"),("now","A period: it will change")],"fact"),("3","“Why are you still watching it?” What does Hannah think?",[("now","It’s strange: he should stop soon"),("always","He always watches series")],"now")],
+ "Is there something you’re watching or reading at the moment just because someone else loves it? Tell me, with “at the moment” and “mediocre” or “baffled”.")]
+b2=""
+for i,(t,who,lines,qs,task) in enumerate(DLG):
+    L="abc"[i]
+    b2+=f'<div class="box"><b>{t}</b> · {who}<div class="read" style="margin-top:8px">'+"".join(f"<p><b>{w}:</b> {x}</p>" for w,x in lines)+'</div></div>'
+    b2+=T(f"2{L.upper()}","Read it aloud with me in roles. Then decide: what does each sentence tell you?")+OPT(f"d2{L}",[(n,q,o,ans,"") for n,q,o,ans in qs],"")
+    b2+=T(f"2{L.upper()}+",task)+ta(f"n2{L}","Your answer")
+S.append(("Reading","Three short dialogues","9 min",left("Read and think","Why this tense?","",[
+ "Read each dialogue aloud in roles: you’re the first person, I’m the second.","Then decide what each sentence tells the listener: routine, or a period?","Then react, as in real life."]),b2))
 S.append(("Grammar","Verbs with two meanings","6 min",left("Look closer","Same verb, different job","",[
  "<b>think</b>: <i>I think it’s mediocre</i> (opinion, simple) · <i>I’m thinking about a trip</i> (considering, continuous).",
  "<b>have</b>: <i>I have a cat</i> (own, simple) · <i>We’re having lunch / a party / a great time</i> (action).",
@@ -93,16 +84,16 @@ S.append(("Grammar","Verbs with two meanings","6 min",left("Look closer","Same v
  T("3B","Answer with the verbs from the box.")+ql(["What do you <b>think</b> about New Year’s resolutions?","What <b>are</b> you <b>thinking</b> about doing in 2027?","Who <b>are</b> you <b>seeing</b> during the holidays?","<b>Are</b> you <b>having</b> a good holiday so far? Why, or why not?"])+ta("n3b","Notes")))
 S.append(("Accuracy","Fix my sentences","9 min",left("From our lesson on Tuesday","Before you correct","",[
  "Is it always true, or just for now?","Is the verb a state (<i>have, know, want, like</i>)?","Is there a small word missing: <i>to, do, am / is / are</i>?"]),
- T("4","These sentences are from our lesson on Tuesday. Write the correct sentence. The reason is next to each one.")+
+ T("4","These sentences are from our lesson on Tuesday. Write the correct sentence. First decide: is it a routine, a period or a state? Then fix it.")+
  "".join([])+rows("c4",[
- ("a","I’m having a cat right now. <span class='why'>have = стан, тому Simple · have (own) is a state</span>",["have a cat"],"Can you finish having a cat?","I have a cat.","has"),
- ("b","Maybe people just saving pictures. <span class='why'>звичка → Simple; -ing без am/is/are не буває · a habit; -ing needs am/is/are</span>",["people just save","people save"],"A general habit: present simple.","Maybe people just save pictures.","has"),
- ("c","They are not showing so much emotions. <span class='why'>загалом про фільми → Simple; emotions злічувані → many · in general: simple; many + countable</span>",["don't show so many","do not show so many","don't show as many","do not show as many"],"In general, and emotions can be counted.","They don’t show so many emotions.","has"),
- ("d","It’s very long movies. <span class='why'>movies — множина → they · plural noun → they</span>",["they're very long","they are very long"],"Movies = plural.","They’re very long movies.","has"),
- ("e","We go on concerts at least twice a year. <span class='why'>концерт — подія → to · an event → go to</span>",["go to concerts"],"A concert is an event at a place.","We go to concerts at least twice a year.","has"),
- ("f","How to say “збагнути”? <span class='why'>у питанні потрібне do you · a question needs do you</span>",["how do you say"],"A question needs do you.","How do you say “збагнути”?","has"),
- ("g","She sitted next to me. <span class='why'>неправильне дієслово sit – sat – sat · irregular verb</span>",["she sat"],"sit – sat – sat","She sat next to me.","has"),
- ("h","I’m not understanding the end of the film. <span class='why'>understand — стан → Simple · understand is a state</span>",["don't understand","do not understand"],"understand is a state.","I don’t understand the end of the film.","has")],w=460)))
+ ("a","I’m having a cat right now.",["have a cat"],"Can you finish having a cat?","I have a cat.","has"),
+ ("b","Maybe people just saving pictures.",["people just save","people save"],"A general habit: present simple.","Maybe people just save pictures.","has"),
+ ("c","They are not showing so much emotions.",["don't show so many","do not show so many","don't show as many","do not show as many"],"In general, and emotions can be counted.","They don’t show so many emotions.","has"),
+ ("d","It’s very long movies.",["they're very long","they are very long"],"Movies = plural.","They’re very long movies.","has"),
+ ("e","We go on concerts at least twice a year.",["go to concerts"],"A concert is an event at a place.","We go to concerts at least twice a year.","has"),
+ ("f","How to say “збагнути”?",["how do you say"],"A question needs do you.","How do you say “збагнути”?","has"),
+ ("g","She sitted next to me.",["she sat"],"sit – sat – sat","She sat next to me.","has"),
+ ("h","I’m not understanding the end of the film.",["don't understand","do not understand"],"understand is a state.","I don’t understand the end of the film.","has")],w=460)))
 S.append(("Speaking","Usually, but this week …","12 min",left("Say it like this","Two pictures in one answer","",[
  "Usually I …, but this week I’m …","As a rule, I … · Not as a rule.","At the moment I’m … · These days I’m …","I … at least twice a week."]),
  T("5A","Your normal week and your holiday week. Choose four topics. Say what you usually do and what you’re doing this week. I’ll ask questions.")+
