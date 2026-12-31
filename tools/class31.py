@@ -37,41 +37,17 @@ b2=""
 for i,(t,who,lines,qs,task) in enumerate(DLG):
     L="abc"[i]
     b2+=f'<div class="box"><b>{t}</b> · {who}<div class="read" style="margin-top:8px">'+"".join(f"<p><b>{w}:</b> {x}</p>" for w,x in lines)+'</div></div>'
-    b2+=T(f"2{L.upper()}","Read it aloud with me in roles. Then decide: what does each sentence tell you?")+OPT(f"d2{L}",[(n,q,o,ans,"") for n,q,o,ans in qs],"")
+    b2+=T(f"2{L.upper()}","Read it aloud with me in roles. Then explain: what does each sentence really tell you, and why this tense?")+"".join(f'<div class="row"><span class="w">{n})</span>{q}<br>{ta(f"n2{L}_{n}","It tells me … because …")}</div>' for n,q,o,ans in qs)
     b2+=T(f"2{L.upper()}+",task)+ta(f"n2{L}","Your answer")
 S.append(("Reading","Three short dialogues","9 min",left("Read and think","Why this tense?","",[
  "Read each dialogue aloud in roles: you’re the first person, I’m the second.","Then decide what each sentence tells the listener: routine, or a period?","Then react, as in real life."]),b2))
-S.append(("Grammar","Verbs with two meanings","6 min",left("Look closer","Same verb, different job","",[
- "<b>think</b>: <i>I think it’s mediocre</i> (opinion, simple) · <i>I’m thinking about a trip</i> (considering, continuous).",
- "<b>have</b>: <i>I have a cat</i> (own, simple) · <i>We’re having lunch / a party / a great time</i> (action).",
- "<b>see</b>: <i>I see what you mean</i> (understand, simple) · <i>I’m seeing my dentist on Monday</i> (meeting, plan).",
- "<b>look</b>: <i>You look tired</i> (seem, simple) · <i>Why are you looking at me?</i> (action)."]),
- T("3A","Same verb, two meanings. What’s the difference in each pair? Explain, then make your own pair.")+
- "".join(f'<div class="row"><span class="w">{l})</span><b>{t}</b><br>{ta("n3a_"+l,"The first means … The second means …")}</div>' for l,t in [("a","I think it’s mediocre. / I’m thinking about a trip."),("b","I see what you mean. / I’m seeing my dentist on Monday."),("c","You look tired. / Why are you looking at me?"),("d","I have a cat. / We’re having a party.")])+
- T("3B","Answer with the verbs from the box.")+ql(["What do you <b>think</b> about New Year’s resolutions?","What <b>are</b> you <b>thinking</b> about doing in 2027?","Who <b>are</b> you <b>seeing</b> during the holidays?","<b>Are</b> you <b>having</b> a good holiday so far? Why, or why not?"])+ta("n3b","Notes")))
-S.append(("Accuracy","Fix my sentences","9 min",left("From our lesson on Tuesday","Before you correct","",[
- "Is it always true, or just for now?","Is the verb a state (<i>have, know, want, like</i>)?","Is there a small word missing: <i>to, do, am / is / are</i>?"]),
- T("4","These sentences are from our lesson on Tuesday. Write the correct sentence. First decide: is it a routine, a period or a state? Then fix it.")+
- "".join([])+rows("c4",[
- ("a","I’m having a cat right now.",["have a cat"],"Can you finish having a cat?","I have a cat.","has"),
- ("b","Maybe people just saving pictures.",["people just save","people save"],"A general habit: present simple.","Maybe people just save pictures.","has"),
- ("c","They are not showing so much emotions.",["don't show so many","do not show so many","don't show as many","do not show as many"],"In general, and emotions can be counted.","They don’t show so many emotions.","has"),
- ("d","It’s very long movies.",["they're very long","they are very long"],"Movies = plural.","They’re very long movies.","has"),
- ("e","We go on concerts at least twice a year.",["go to concerts"],"A concert is an event at a place.","We go to concerts at least twice a year.","has"),
- ("f","How to say “збагнути”?",["how do you say"],"A question needs do you.","How do you say “збагнути”?","has"),
- ("g","She sitted next to me.",["she sat"],"sit – sat – sat","She sat next to me.","has"),
- ("h","I’m not understanding the end of the film.",["don't understand","do not understand"],"understand is a state.","I don’t understand the end of the film.","has")],w=460)))
-S.append(("Speaking","Usually, but this week …","12 min",left("Say it like this","Two pictures in one answer","",[
- "Usually I …, but this week I’m …","As a rule, I … · Not as a rule.","At the moment I’m … · These days I’m …","I … at least twice a week."]),
- T("5A","Your normal week and your holiday week. Choose four topics. Say what you usually do and what you’re doing this week. I’ll ask questions.")+
- '<div class="box">get up · work or study · cook · watch · read · do sport · see friends · go to bed · speak English · go out</div>'+
- ex0('Usually I <b>get up</b> at six because I start work at eight. This week I’<b>m sleeping</b> till nine and I’<b>m not checking</b> my emails at all!')+ta("n5a","My four topics")+
- T("5B","Phone call, 31 December. You call me. Ask what I’m doing right now, and tell me what people usually do in Sweden on New Year’s Eve and what you’re doing this year. Then we swap.")+
- ex0('“Hi! What are you doing?” · “Swedes usually watch fireworks at midnight, but this year we’re staying at home.”')+ta("n5b","Notes")))
+from games31 import STEP3,STEP4,STEP5
+for _st in (STEP3,STEP4,STEP5):
+    S.append((_st[0],_st[1],_st[2],left("Think like a detective" if _st is STEP3 else "Before you speak","Ask yourself","",_st[3]),_st[4]))
 S.append(("Wrap-up","One minute, no notes","5 min",left("Today you practised","Look how much you can say","",[
- "what is always true and what is just for now","state verbs that stay simple","verbs with two meanings: think, have, see, look","your own sentences from Tuesday, now correct"]),
+ "what is always true and what is just for now","state verbs that stay simple","reading between the lines like a detective","an interview with a star"]),
  T("6A","Talk for one minute: <b>my normal life and my holiday life</b>. No notes.")+
- T("6B","What can you do better than an hour ago?")+ticks("c6b",["I can explain I don’t wear jeans / I’m not wearing jeans","I know which verbs stay simple","I can use think and have in two ways","I can talk about my normal week and this week"])+
+ T("6B","What can you do better than an hour ago?")+ticks("c6b",["I can explain I don’t wear jeans / I’m not wearing jeans","I know which verbs stay simple","I can guess the story behind a tense and ask the right question","I can talk about my normal week and this week"])+
  T("6C","🎯 Exit task. Write three sentences about yourself: one that is <b>always</b> true, one that is true <b>just for now</b>, and one with a <b>state</b> verb. Use a phrase from the Use today box in each.")+
  '<textarea class="g notes" data-k="n6c" placeholder="1. Always:" aria-label="Sentence 1"></textarea><textarea class="g notes" data-k="n6c2" placeholder="2. Just for now:" aria-label="Sentence 2"></textarea><textarea class="g notes" data-k="n6c3" placeholder="3. A state verb:" aria-label="Sentence 3"></textarea>'))
 OUT="class-1a-2026-12-31.html"
