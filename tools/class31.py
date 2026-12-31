@@ -20,38 +20,26 @@ AN=[("always","My routine: always like this"),("now","A period: it will change")
 VOC=[("Always or just for now",[("I don’t usually … / I usually …","a habit, always true"),("at the moment · these days","just for now, this period"),("this week I’m …-ing","only this week"),("not as a rule","usually no, but sometimes yes"),("at least twice a week","two times a week or more")]),
 ("From Tuesday",[("I can’t wrap my head around it","I can’t understand it, it’s too difficult"),("baffled","very confused","ˈbæfld"),("mediocre","not very good, just average","ˌmiːdiˈəʊkə"),("go on holiday · go to a concert","on + something that takes time; to + a place or an event"),("How do you say …?","ask for a word in English")])]
 S=[]
-S.append(("Meaning","Why two tenses?","13 min",left("Look closer","The tense itself tells a story","",[
- "<b>Grammar is the plan of the house, words are the bricks.</b> The tense you choose already tells the other person something, even without extra words.",
- "<b>Present simple = my routine, how it is in general.</b> Today, tomorrow, next month, it’s the same. <i>I have a dog. I’m a teacher. I work a lot</i> = I’m a person who works a lot.",
- "<b>Present continuous = a period of my life.</b> Life is made of periods: this minute → today → this week → these days. <i>This week I’m working a lot. I’m not wearing jeans</i> = for now, it will change.",
- "<b>You don’t need to say why or for how long.</b> The continuous already says “it’s temporary”, so the other person asks: <i>Oh, why? What happened?</i>"]),
- T("1A","Two stories, two sentences. Which sentence goes with which story?")+
- '<div class="box"><b>Story A.</b> Hannah grew up in a family where women never wore trousers. She still feels strange in them, so she only wears skirts and dresses.</div>'+
- '<div class="box"><b>Story B.</b> Hannah put on some weight over the holidays. None of her ten pairs of jeans fit at the moment. She knows it will change in a month or two.</div>'+
- OPT("c1j",[
- ("a","Story A:",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"dont","Story A is who she is, always: present simple."),
- ("b","Story B:",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"isnt","Story B is a period that will change: continuous."),
- ("c","Which sentence makes the other person ask “Oh, why? What happened?”",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"isnt","The continuous tells them something has changed for a while.")],"Routine, or a period?")+
- T("1B","From this minute to these days. Is it my routine, or a period?")+ex0('I’m a teacher. → <i>My routine: always like this</i>')+OPT("c1p",[
- ("a","Sorry, I can’t talk now. I’m having a lesson.",AN,"now","this minute"),
- ("b","Today I’m working a lot. I have six lessons.",AN,"now","today"),
- ("c","This week I’m working a lot.",AN,"now","this week"),
- ("d","These days I’m working a lot. It’s the end of the year.",AN,"now","these days"),
- ("e","I work a lot. I’m that kind of person.",AN,"always","who I am"),
- ("f","I have a dog.",AN,"always","Tomorrow I’ll wake up and still have a dog.")],"Is it who I am, or this period?")+
- T("1C","Your friend says this. Which reply fits better? Then say your own reply to her.")+OPT("c1a",[
- ("a","“I don’t wear jeans.”",R,"ever",""),("b","“I’m not wearing jeans.”",R,"why",""),
- ("c","“I work from home.”",R,"ever",""),("d","“I’m working from home this month.”",R,"why",""),
- ("e","“We’re staying with my mum.”",R,"why",""),("f","“We stay with my mum every summer.”",R,"ever",""),
- ("g","“My son’s reading Harry Potter in English.”",R,"why",""),("h","“My son reads before bed.”",R,"ever","")],"")+
- T("1D","Make it true for you. One thing in your life: what is your routine, and what is different in this period?")+ex0('I usually <b>get up</b> at six, but this week I’<b>m sleeping</b> till nine.')+ta("n1b","My two sentences")+
- T("1E","Some verbs are never a period, they’re a state. Choose the right form.")+OPT("c1c",[
- ("a","I ___ a cat.",[("have","have"),("having","’m having")],"have","Having a cat isn’t something you start and finish quickly. It’s a state."),
- ("b","We ___ lunch. Can I call you back?",[("have","have"),("having","’re having")],"having","have lunch = an action: we’re eating now."),
- ("c","I ___ what you mean.",[("understand","understand"),("understanding","’m understanding")],"understand","understand is a state."),
- ("d","I ___ the answer, sorry.",[("dontknow","don’t know"),("notknowing","’m not knowing")],"dontknow","know is a state."),
- ("e","She ___ a new phone. Hers broke yesterday.",[("needs","needs"),("needing","’s needing")],"needs","need is a state."),
- ("f","This soup ___ amazing!",[("tastes","tastes"),("tasting","is tasting")],"tastes","Here taste = how it is, a quality: simple.")],"State or action?")))
+EXPL=[
+ ("Two tenses, two meanings","<b>Present simple</b> is what happens in general: <i>так завжди</i>. It’s your routine. <i>I’m a teacher. I have a dog</i>: I know that tomorrow I’ll wake up and I’ll still have a dog, and the day after tomorrow too.<br><b>Present continuous</b> is an action that is going on for some time. It makes the action specific for <b>this period</b>."),
+ ("I don’t wear jeans / I’m not wearing jeans","<i>I don’t wear jeans</i> = I don’t wear them at all. Maybe I’m from a country where women don’t wear trousers, or jeans just aren’t my thing.<br><i>I’m not wearing jeans</i> = for now. I put on some weight, and none of my jeans fit. But I know I’ll lose it, and my ten pairs are waiting for me at home. <b>Simple is about routine. Continuous is about something temporary.</b>"),
+ ("The tense already says it","When I say <i>I’m not wearing jeans</i>, I don’t need to say “because” or “for how long”. The continuous itself tells the other person: it’s temporary. So they ask: <i>Oh, why?</i> When I say <i>I don’t wear jeans</i>, it’s clear: I don’t do it at all."),
+ ("A period can be wider","Continuous is what’s happening right now, this minute. But we can make the period wider: this hour, today (<i>Today I’m working a lot. I have six lessons.</i>), this week (<i>This week I’m working a lot.</i>), these days (<i>Now I’m working a lot: it’s the end of the year.</i>). <b>Our life is made of periods, and we show these periods with the continuous.</b>"),
+ ("Routine or period?","<i>I work a lot</i> = today, tomorrow, in a month: it’s your routine, you’re a person who works a lot.<br><i>This week I’m working a lot</i> = just this piece of time inside your life."),
+ ("Why not “I’m having a dog”?","<i>I’m having a lesson / breakfast</i>: here <i>have</i> is part of an expression, an action that starts and finishes. But having a dog, a phone or a habit isn’t something you quickly start and finish. It’s a state, so: <i>I have a dog.</i>"),
+ ("Why grammar matters","Words are the bricks. Grammar is the plan of the house: it tells you where everything goes. And grammar gives meaning: the same words in a different tense tell a different story.")]
+ex_html='<div class="box"><b>How we explained it on Tuesday</b><div class="read" style="margin-top:8px">'+"".join(f"<p><b>{i}. {h}.</b><br>{t}</p>" for i,(h,t) in enumerate(EXPL,1))+'</div></div>'
+S.append(("Meaning","Why two tenses?","13 min",left("Think about meaning","Ask yourself","",[
+ "Is it my routine, how it is in general?","Or is it a period that will change?","What does the other person understand without extra words?","What would they ask me?"]),
+ T("1","Read the explanation from our lesson on Tuesday aloud, point by point. After each point, give me one example from your own life.")+ex_html+ta("n1","My examples")+
+ T("1A","What does each sentence tell the listener? What would they ask? Write it in your own words.")+
+ "".join(f'<div class="row"><span class="w">{l})</span><b>{t}</b><br>{ta("n1a_"+l,"The listener understands … They would ask …")}</div>' for l,t in [("a","“I’m not wearing jeans.”"),("b","“I don’t wear jeans.”"),("c","“These days I’m working a lot.”"),("d","“I work a lot.”")])+
+ T("1B","Change the tense. What changes in the meaning? Explain.")+
+ "".join(f'<div class="row"><span class="w">{l})</span><b>{t}</b><br>{ta("n1b_"+l,"With the other tense, it means …")}</div>' for l,t in [("a","We live in Kyiv. → We’re living in Kyiv."),("b","My son plays the piano. → My son’s playing the piano."),("c","She doesn’t eat meat. → She isn’t eating meat."),("d","I read a lot. → I’m reading a lot.")])+
+ T("1C","A friend thinks that “I’m not wearing jeans” means “I never wear jeans”. Explain to her why it’s the other way round. Use your own example, not jeans.")+ta("n1c","My explanation")+
+ T("1D","Your life in periods. Write about you.")+
+ "".join(f'<div class="row"><span class="w">{l})</span>{t}<br>{ta("n1d_"+l)}</div>' for l,t in [("a","<b>My routine:</b> something that is true today, tomorrow and in a month."),("b","<b>Right now, this minute:</b>"),("c","<b>Today:</b>"),("d","<b>This week / these days:</b> something different from my routine. Why?")])+
+ T("1E","Why is “I’m having a cat” strange, but “I’m having breakfast” is fine? Explain in one or two sentences.")+ta("n1e","Because …")))
 DLG=[("A · On the phone, 31 December","Olivia and Ethan",[("Olivia","Hi! What are you doing?"),("Ethan","I’m cooking a huge dinner. We’re having twelve guests tonight."),("Olivia","Twelve! Do you always celebrate at home?"),("Ethan","Not as a rule. We usually go to my sister’s, but this year she’s staying in Spain."),("Olivia","Lucky her! I’m not doing anything special tonight. I’m so tired."),("Ethan","Then come over! We need someone to help with the dessert.")],
  [("1","“We usually go to my sister’s.”",AN,"always"),("2","“This year she’s staying in Spain.”",AN,"now"),("3","“I’m not doing anything special tonight.”",AN,"now"),("4","“We need someone to help.”",[("state","A state: need"),("now","A period: it will change")],"state")],
  "Olivia says “I’m not doing anything special tonight.” What would you ask her? And what do <b>you</b> usually do on 31 December?"),
