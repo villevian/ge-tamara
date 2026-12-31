@@ -15,9 +15,10 @@ N:🎯 <b>Use today.</b> Point at the yellow box at the top of her page.
 T:Look at the yellow box: ten phrases. Every time you really use one, tick it. I’ll count too. Our goal is six or more. Deal?
 S:Deal!''',"She knows the plan and the goal: six phrases from the box.","The New Year’s Eve questions show the contrast naturally before any rule.",[])]))
 P.append(("5–18","Why two tenses?",1,"29.12: your explanation",[
-ex("1","Read the explanation from Tuesday aloud, point by point. After each point, one example from her life.","<p>On her page: your explanation from 29.12 in seven points, in your order: two tenses, two meanings → jeans → the tense already says it (Oh, why?) → a period can be wider → I work a lot / this week I’m working a lot → why not “I’m having a dog” → grammar is the plan, words are the bricks.</p>"+on(1,"1 (explanation)"),'''
-T:Open step 1. On Tuesday you told me: “This rule doesn’t give me any sense.” So today we start with the sense. Here is what I explained on Tuesday. Read point one aloud, please.
-S:Present simple is what happens in general…
+ex("1","Read the rule aloud, block by block. After each block, one example from her life.","<p>On her page: a colourful rule in six blocks, your explanation from 29.12: 🏗️ bricks and the plan of the house → 🔁 blue card Simple (my routine, так завжди) and ⏳ orange card Continuous (a period, тимчасовість) → 📏 timeline (the whole line vs just this piece) → 👖 your jeans story → 💬 the tense already says it: Oh, why? → 🔍 a period can be wider → 🗄️ the state shelf.</p>"+on(1,"1 (explanation)"),'''
+T:Open step 1. On Tuesday you told me: “This rule doesn’t give me any sense.” So today we start with the sense. First the house: words are the bricks, grammar is the plan. The tense you choose already gives meaning. Now read the blue card and the orange card.
+S:Present simple: my routine… Present continuous: a period of my life…
+T:Look at the timeline. The blue line goes all the way: always. The orange piece is just around now.
 T:Yes. Your routine. “I have a dog”: tomorrow I’ll wake up, and I’ll still have a dog. Give me one sentence about your routine.
 S:I live in Sweden. / I have a cat.
 T:Perfect. Point two, the jeans.
@@ -75,41 +76,41 @@ S:Because having a cat is a state. Having breakfast is an action.
 T:Perfect. Can you give me two more actions with have?
 S:Have a shower, have a party…
 T:Great: I’m having a shower, we’re having a party.''',"She answers her own question from Tuesday.","Closing the question she asked herself.",[])]))
-P.append(("18–27","Three short dialogues",2,"Tuesday: “Valentyna will give reading dialogues”",[
-ex("2A","A · On the phone, 31 December (Olivia and Ethan): read in roles, then decide.",L("1 “We usually go to my sister’s.” → "+A("routine"),"2 “This year she’s staying in Spain.” → "+A("a period"),"3 “I’m not doing anything special tonight.” → "+A("a period"),"4 “We need someone to help.” → "+A("a state: need"))+"<p><b>2A+:</b> "+A("Open. e.g. Oh, why? Are you ill? / I usually stay at home and watch the fireworks.")+"</p>"+on(2,"2A"),'''
-T:Open step 2. Three short dialogues. You’re Olivia, I’m Ethan. Let’s read.
-S:(reads Olivia)
-T:Now the questions. “We usually go to my sister’s”: what does that tell you?
-S:It’s their routine.
-T:And “this year she’s staying in Spain”?
-S:A period. Next year she’ll come back.
-T:Exactly. And “we need someone”: why not “we’re needing”?
-S:Need is a state.
-T:Now 2A+. Olivia says she isn’t doing anything special tonight. What would you ask her?
-S:Oh, why? Are you tired?
-T:And you? What do you usually do on the thirty-first?
-S:Usually we…
-N:🎯 “not as a rule” is in the dialogue: point at the box when she reads it.''',"She explains why each speaker chose the tense, and reacts.","She asked for dialogues on Tuesday; now she reads for meaning, not gaps.",[]),
-ex("2B","B · At work (Lauren and Mark): read in roles, then decide.",L("1 “I’m working late every day.” Why continuous? → "+A("Because it’s only this month"),"2 “Normally you leave at five.” → "+A("routine"),"3 “I hate working late.” → "+A("a state: hate"),"4 Which sentence says his life will be normal again soon? → "+A("We’re moving offices this month"))+"<p><b>2B+:</b> "+A("Open. e.g. Try to go to bed earlier this month. What do you normally do after work?")+"</p>"+on(2,"2B"),'''
-T:Dialogue B. You’re Mark this time.
-S:(reads Mark)
-T:Look at question 1. “I’m working late every day.” Every day sounds like a routine. So why continuous?
-S:Because it’s only this month. They’re moving offices.
-T:Yes! That’s the most important idea today: every day, but only for this period, is continuous. And “I hate working late”?
-S:A state.
-T:Now be Lauren. Give Mark one piece of advice for this period, and ask him about his normal week.
-S:Try to go to bed earlier. What do you normally do after work?
-N:🎯 baffled is in the dialogue. Ask: “Do you remember baffled from Tuesday?”''',"She sees that a period, not the word every, decides.","This is the hardest point of the topic, shown in a real story.",[]),
-ex("2C","C · About a series (Hannah and Chris): read in roles, then decide.",L("1 Why “Are you watching anything…?” → "+A("She’s asking about this period of his life"),"2 “The plot doesn’t make sense.” → "+A("a fact about the series"),"3 “Why are you still watching it?” → "+A("It’s strange: he should stop soon"))+"<p><b>2C+:</b> "+A("Open. e.g. At the moment I’m watching a Swedish crime series because my husband loves it. Honestly, it’s mediocre.")+"</p>"+on(2,"2C"),'''
-T:Last one. It reminds me of your film with the aliens! You’re Hannah.
-S:(reads Hannah)
-T:Why does Hannah ask “Are you watching anything good?”, not “Do you watch”?
-S:Because she means now, this period.
-T:And “Why are you still watching it?” What does she think?
-S:That it’s strange. He should stop.
-T:Ha, yes! Now you: is there something you’re watching or reading at the moment just because somebody else loves it?
-S:At the moment I’m watching…
-N:🎯 Listen for at the moment, mediocre, I can’t wrap my head around it.''',"She answers about her own life with the target phrases.","The dialogue ends in real speaking.",[])]))
+P.append(("18–27","Three short dialogues",2,"Vocabulary from 1A and 29.12",[
+ex("2A","A · Not his usual thing (Rachel and Dan): read in roles, then decide.",L("1 “I’m binge-watching a crime series.” → "+A("a period"),"2 “I hardly ever watch TV.” → "+A("routine"),"3 Why is Rachel surprised? → "+A("Because this period is different from his routine"),"4 Which makes you ask “Oh, why?” → "+A("I’m reading less at the moment."))+"<p><b>2A+:</b> "+A("Open. e.g. As a rule I don’t watch series, I tend to read. But at the moment I’m watching a Swedish crime series. It keeps me on the edge of my seat.")+"</p>"+on(2,"2A"),'''
+T:Open step 2. These dialogues use the words from our unit: gripping, on the edge of my seat, catchy. You’re Rachel, I’m Dan.
+S:(reads Rachel)
+T:Question 1: “I’m binge-watching a crime series.” What does it tell you?
+S:It’s a period. Not his routine.
+T:And how do we know his routine?
+S:“I hardly ever watch TV. I tend to read.”
+T:Exactly. So why is Rachel surprised?
+S:Because this period is different from his routine.
+T:That’s the whole idea! Routine in simple, the exception in continuous. Now tell Rachel about you.
+S:As a rule I… but at the moment I’m…
+N:🎯 as a rule, at the moment, tend to are in the box.''',"She sees routine and the exception side by side.","Natural B2 dialogue with unit vocabulary.",[]),
+ex("2B","B · Just a December thing (Kelly and Josh): read in roles, then decide.",L("1 “I’m playing it all the time this week.” Why continuous? → "+A("Because it’s only this week"),"2 “Pop songs tend to fall flat for me.” → "+A("routine"),"3 “So you’re becoming a pop fan?” → "+A("A change that is happening in this period"),"4 “It’s just a December thing.” → "+A("It’s temporary: the continuous was the right choice"))+"<p><b>2B+:</b> "+A("Open. e.g. These days I’m listening to Christmas songs all the time. Usually it’s not my thing, it’s just a holiday thing.")+"</p>"+on(2,"2B"),'''
+T:Dialogue B. You’re Josh.
+S:(reads Josh)
+T:“I’m playing it all the time this week.” All the time sounds like a routine. Why continuous?
+S:Because it’s only this week.
+T:Yes! “All the time, but only this week” is a period. And how does Josh prove it at the end?
+S:“It’s just a December thing.”
+T:Perfect. And “you’re becoming a pop fan”: what’s happening?
+S:A change, in this period.
+T:Now you: what are you into these days? Your usual thing, or a holiday thing?
+S:These days I’m…
+N:Words from 1A: catchy, cracks me up, over the top, fall flat. Ask her to use one in her answer.''',"She understands why “all the time” can go with continuous.","The hardest point, shown in a lively context.",[]),
+ex("2C","C · It’s her turn this month (Megan and Chris): read in roles, then decide.",L("1 “The plot doesn’t add up.” → "+A("a fact about the film"),"2 “She thinks it’s a masterpiece.” → "+A("an opinion, a state"),"3 “She’s choosing the films this month.” → "+A("a temporary deal: next month it changes"),"4 “Why are you watching the sequel tonight?” → "+A("a period: tonight"))+"<p><b>2C+:</b> "+A("Open. e.g. Usually my husband chooses the films, but these days our son is choosing. Honestly, some of them are mediocre!")+"</p>"+on(2,"2C"),'''
+T:Last one, with the words from Tuesday: mediocre, baffled, wrap my head around. You’re Megan.
+S:(reads Megan)
+T:“She’s choosing the films this month.” What does that tell you about the deal?
+S:It’s temporary. Next month it’s his turn.
+T:And “She thinks it’s a masterpiece”: why not continuous?
+S:It’s her opinion, a state.
+T:Great. And in your family? Who usually chooses, and who’s choosing these days?
+S:Usually… but these days…
+N:🎯 mediocre, baffled, I can’t wrap my head around it are in the box.''',"She uses both tenses about her own family with Tuesday’s words.","The dialogue ends in real speaking.",[])]))
 P.append(("27–33","Verbs with two meanings",3,"Tuesday: I’m having a cat",[
 ex("3A","Same verb, two meanings: explain the difference, then make your own pair.",L("a) I think it’s mediocre / I’m thinking about a trip → "+A("opinion (a state) / considering, a process now"),"b) I see what you mean / I’m seeing my dentist → "+A("understand / a meeting, a plan"),"c) You look tired / Why are you looking at me? → "+A("seem / an action right now"),"d) I have a cat / We’re having a party → "+A("own, a state / an event, an action"))+on(3,"3A"),'''
 T:Open step 3. Some verbs have two meanings, and the tense shows which one. Look at a). What’s the difference?
