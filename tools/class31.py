@@ -15,29 +15,43 @@ def OPT(p,items,hint="Always, or just for now?"):
         k=f"{p}_{l}";key(k,[ans],why or hint,"eq",dict(vals)[ans])
         o+=f'<div class="row"><span class="w">{l})</span>{t}<br>{opt(k,vals)}{fb(k)}</div>'
     return o+ctl(p)
-AN=[("always","Always / a habit"),("now","Just for now")]
+AN=[("always","My routine: always like this"),("now","A period: it will change")]
 VOC=[("Always or just for now",[("I don’t usually … / I usually …","a habit, always true"),("at the moment · these days","just for now, this period"),("this week I’m …-ing","only this week"),("not as a rule","usually no, but sometimes yes"),("at least twice a week","two times a week or more")]),
 ("From Tuesday",[("I can’t wrap my head around it","I can’t understand it, it’s too difficult"),("baffled","very confused","ˈbæfld"),("mediocre","not very good, just average","ˌmiːdiˈəʊkə"),("go on holiday · go to a concert","on + something that takes time; to + a place or an event"),("How do you say …?","ask for a word in English")])]
 S=[]
-S.append(("Grammar","Always, or just for now?","10 min",left("Look closer","Two pictures of your life","",[
- "<b>Present simple</b>: it’s always like this, or it’s a habit. <i>I <b>don’t wear</b> jeans.</i> = I never wear them.",
- "<b>Present continuous</b>: it’s happening now, or only for this period. <i>I’<b>m not wearing</b> jeans.</i> = today I’m not.",
- "<b>The test:</b> Will it still be true next year? → <b>simple</b>. Only now, this week, this month? → <b>am / is / are + -ing</b>.",
- "<b>States stay simple</b>, even right now: <i>have (a cat), know, understand, want, need, like, believe, mean</i>."]),
- T("1A","Always or just for now? Choose. Then say why.")+ex0('I don’t drink coffee. → <i>Always / a habit</i>')+OPT("c1a",[
+S.append(("Meaning","Why two tenses?","13 min",left("Look closer","The tense itself tells a story","",[
+ "<b>Grammar is the plan of the house, words are the bricks.</b> The tense you choose already tells the other person something, even without extra words.",
+ "<b>Present simple = my routine, how it is in general.</b> Today, tomorrow, next month, it’s the same. <i>I have a dog. I’m a teacher. I work a lot</i> = I’m a person who works a lot.",
+ "<b>Present continuous = a period of my life.</b> Life is made of periods: this minute → today → this week → these days. <i>This week I’m working a lot. I’m not wearing jeans</i> = for now, it will change.",
+ "<b>You don’t need to say why or for how long.</b> The continuous already says “it’s temporary”, so the other person asks: <i>Oh, why? What happened?</i>"]),
+ T("1A","Two stories, two sentences. Which sentence goes with which story?")+
+ '<div class="box"><b>Story A.</b> Hannah grew up in a family where women never wore trousers. She still feels strange in them, so she only wears skirts and dresses.</div>'+
+ '<div class="box"><b>Story B.</b> Hannah put on some weight over the holidays. None of her ten pairs of jeans fit at the moment. She knows it will change in a month or two.</div>'+
+ OPT("c1j",[
+ ("a","Story A:",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"dont","Story A is who she is, always: present simple."),
+ ("b","Story B:",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"isnt","Story B is a period that will change: continuous."),
+ ("c","Which sentence makes the other person ask “Oh, why? What happened?”",[("dont","She doesn’t wear jeans."),("isnt","She isn’t wearing jeans.")],"isnt","The continuous tells them something has changed for a while.")],"Routine, or a period?")+
+ T("1B","From this minute to these days. Is it my routine, or a period?")+ex0('I’m a teacher. → <i>My routine: always like this</i>')+OPT("c1p",[
+ ("a","Sorry, I can’t talk now. I’m having a lesson.",AN,"now","this minute"),
+ ("b","Today I’m working a lot. I have six lessons.",AN,"now","today"),
+ ("c","This week I’m working a lot.",AN,"now","this week"),
+ ("d","These days I’m working a lot. It’s the end of the year.",AN,"now","these days"),
+ ("e","I work a lot. I’m that kind of person.",AN,"always","who I am"),
+ ("f","I have a dog.",AN,"always","Tomorrow I’ll wake up and still have a dog.")],"Is it who I am, or this period?")+
+ T("1C","Now pairs. What does the other person understand? Then say why.")+OPT("c1a",[
  ("a","I don’t wear jeans.",AN,"always",""),("b","I’m not wearing jeans.",AN,"now",""),
  ("c","She works from home.",AN,"always",""),("d","She’s working from home this month.",AN,"now",""),
  ("e","We’re staying with my mum over the holidays.",AN,"now",""),("f","We stay with my mum every summer.",AN,"always",""),
- ("g","He’s reading Harry Potter in English.",AN,"now",""),("h","He reads for twenty minutes before bed.",AN,"always","")])+
- T("1B","Make it true for you. Say two sentences about one thing: what you <b>always</b> do and what you’re doing <b>just for now</b>.")+ex0('I usually <b>get up</b> at six, but this week I’<b>m sleeping</b> till nine.')+ta("n1b","My two sentences")+
- T("1C","States stay simple. Choose the right form.")+OPT("c1c",[
- ("a","I ___ a cat.",[("have","have"),("having","’m having")],"have","Can you finish having a cat in five minutes? No, it’s a state."),
- ("b","We ___ lunch. Can I call you back?",[("have","have"),("having","’re having")],"having","Lunch is an action that’s happening now."),
+ ("g","He’s reading Harry Potter in English.",AN,"now",""),("h","He reads for twenty minutes before bed.",AN,"always","")],"Who I am, or this period?")+
+ T("1D","Make it true for you. One thing in your life: what is your routine, and what is different in this period?")+ex0('I usually <b>get up</b> at six, but this week I’<b>m sleeping</b> till nine.')+ta("n1b","My two sentences")+
+ T("1E","Some verbs are never a period, they’re a state. Choose the right form.")+OPT("c1c",[
+ ("a","I ___ a cat.",[("have","have"),("having","’m having")],"have","Having a cat isn’t something you start and finish quickly. It’s a state."),
+ ("b","We ___ lunch. Can I call you back?",[("have","have"),("having","’re having")],"having","have lunch = an action: we’re eating now."),
  ("c","I ___ what you mean.",[("understand","understand"),("understanding","’m understanding")],"understand","understand is a state."),
  ("d","I ___ the answer, sorry.",[("dontknow","don’t know"),("notknowing","’m not knowing")],"dontknow","know is a state."),
  ("e","She ___ a new phone. Hers broke yesterday.",[("needs","needs"),("needing","’s needing")],"needs","need is a state."),
  ("f","This soup ___ amazing!",[("tastes","tastes"),("tasting","is tasting")],"tastes","Here taste = how it is, a quality: simple.")],"State or action?")))
-S.append(("Reading","Three short dialogues","10 min",left("Read in roles","How we do it","",[
+S.append(("Reading","Three short dialogues","9 min",left("Read in roles","How we do it","",[
  "First fill in the verbs.","Then we read each dialogue aloud: you’re the first person, I’m the second. Then we swap.","Listen for the time words: <i>this year, this month, at the moment, usually, every evening</i>."]),
  '<div class="box"><b>A · On the phone, 31 December</b> · Olivia and Ethan</div>'+T("2A","Put the verbs in the right form.")+rows("c2a",[
  ("1","<b>Olivia:</b> Hi! What ___ (you / do)?",V("are you doing"),"It’s happening right now, on the phone.","are you doing"),
@@ -64,7 +78,7 @@ S.append(("Reading","Three short dialogues","10 min",left("Read in roles","How w
  ("5","<b>Chris:</b> Because my wife ___ (love) it!",V("loves"),"love is a state.","loves"),
  ("6","<b>Chris:</b> She ___ (think) it’s a masterpiece.",V("thinks"),"think = an opinion: a state.","thinks")],w=200,gw=170)+
  T("2D","Read each dialogue aloud with me. Then change one detail so that it’s about you.")+ex0('“We usually go to my sister’s” → <i>We usually stay at home, but this year we’re going to friends.</i>')))
-S.append(("Grammar","Verbs with two meanings","8 min",left("Look closer","Same verb, different job","",[
+S.append(("Grammar","Verbs with two meanings","6 min",left("Look closer","Same verb, different job","",[
  "<b>think</b>: <i>I think it’s mediocre</i> (opinion, simple) · <i>I’m thinking about a trip</i> (considering, continuous).",
  "<b>have</b>: <i>I have a cat</i> (own, simple) · <i>We’re having lunch / a party / a great time</i> (action).",
  "<b>see</b>: <i>I see what you mean</i> (understand, simple) · <i>I’m seeing my dentist on Monday</i> (meeting, plan).",
@@ -77,7 +91,7 @@ S.append(("Grammar","Verbs with two meanings","8 min",left("Look closer","Same v
  ("e","We ___ a great time here!",[("have","have"),("having","’re having")],"having","have a good time = an experience now."),
  ("f","Why ___ at me like that?",[("doyou","do you look"),("areyou","are you looking")],"areyou","look at = an action right now.")],"Opinion or action?")+
  T("3B","Answer with the verbs from the box.")+ql(["What do you <b>think</b> about New Year’s resolutions?","What <b>are</b> you <b>thinking</b> about doing in 2027?","Who <b>are</b> you <b>seeing</b> during the holidays?","<b>Are</b> you <b>having</b> a good holiday so far? Why, or why not?"])+ta("n3b","Notes")))
-S.append(("Accuracy","Fix my sentences","10 min",left("From our lesson on Tuesday","Before you correct","",[
+S.append(("Accuracy","Fix my sentences","9 min",left("From our lesson on Tuesday","Before you correct","",[
  "Is it always true, or just for now?","Is the verb a state (<i>have, know, want, like</i>)?","Is there a small word missing: <i>to, do, am / is / are</i>?"]),
  T("4","These sentences are from our lesson on Tuesday. Write the correct sentence. The reason is next to each one.")+
  "".join([])+rows("c4",[
@@ -103,7 +117,7 @@ S.append(("Wrap-up","One minute, no notes","5 min",left("Today you practised","L
  T("6C","🎯 Exit task. Write three sentences about yourself: one that is <b>always</b> true, one that is true <b>just for now</b>, and one with a <b>state</b> verb. Use a phrase from the Use today box in each.")+
  '<textarea class="g notes" data-k="n6c" placeholder="1. Always:" aria-label="Sentence 1"></textarea><textarea class="g notes" data-k="n6c2" placeholder="2. Just for now:" aria-label="Sentence 2"></textarea><textarea class="g notes" data-k="n6c3" placeholder="3. A state verb:" aria-label="Sentence 3"></textarea>'))
 OUT="class-1a-2026-12-31.html"
-build({**CL,"num":"1A","tag":"In class · Thursday 31 December","h1":"I don’t wear jeans, or I’m not wearing jeans?","lead":"On Tuesday we started a new topic: what you always do and what you’re doing just for now. Today we take it slowly, with a lot of examples, and finish with your normal week and your holiday week.","out":["feel the difference between always and just for now","keep state verbs simple","use think, have, see and look in two ways","talk about your normal week and this week"],"lesson":"GE B2 Tamara 1A: In class 31 Dec"},S,VOC,OUT)
+build({**CL,"num":"1A","tag":"In class · Thursday 31 December","h1":"I don’t wear jeans, or I’m not wearing jeans?","lead":"Why does English need two present tenses at all? Because the tense itself tells the other person something: this is my routine, or this is just a period of my life. Today we take it slowly, with a lot of examples.","out":["understand why English has two present tenses","hear what each tense tells the other person","keep state verbs simple","talk about your routine and this period"],"lesson":"GE B2 Tamara 1A: In class 31 Dec"},S,VOC,OUT)
 # Use today box (same as 29.12)
 CH=["I don’t usually … / I usually …","at the moment · these days","this week I’m …-ing","not as a rule","at least twice a week","I can’t wrap my head around it","baffled","mediocre","go on holiday · go to a concert","How do you say …?"]
 p=G+OUT; s=open(p,encoding='utf8').read()
