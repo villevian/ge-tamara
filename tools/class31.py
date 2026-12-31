@@ -20,18 +20,10 @@ AN=[("always","My routine: always like this"),("now","A period: it will change")
 VOC=[("Always or just for now",[("I don’t usually … / I usually …","a habit, always true"),("at the moment · these days","just for now, this period"),("this week I’m …-ing","only this week"),("not as a rule","usually no, but sometimes yes"),("at least twice a week","two times a week or more")]),
 ("From Tuesday",[("I can’t wrap my head around it","I can’t understand it, it’s too difficult"),("baffled","very confused","ˈbæfld"),("mediocre","not very good, just average","ˌmiːdiˈəʊkə"),("go on holiday · go to a concert","on + something that takes time; to + a place or an event"),("How do you say …?","ask for a word in English")])]
 S=[]
-EXPL=[
- ("Two tenses, two meanings","<b>Present simple</b> is what happens in general: <i>так завжди</i>. It’s your routine. <i>I’m a teacher. I have a dog</i>: I know that tomorrow I’ll wake up and I’ll still have a dog, and the day after tomorrow too.<br><b>Present continuous</b> is an action that is going on for some time. It makes the action specific for <b>this period</b>."),
- ("I don’t wear jeans / I’m not wearing jeans","<i>I don’t wear jeans</i> = I don’t wear them at all. Maybe I’m from a country where women don’t wear trousers, or jeans just aren’t my thing.<br><i>I’m not wearing jeans</i> = for now. I put on some weight, and none of my jeans fit. But I know I’ll lose it, and my ten pairs are waiting for me at home. <b>Simple is about routine. Continuous is about something temporary.</b>"),
- ("The tense already says it","When I say <i>I’m not wearing jeans</i>, I don’t need to say “because” or “for how long”. The continuous itself tells the other person: it’s temporary. So they ask: <i>Oh, why?</i> When I say <i>I don’t wear jeans</i>, it’s clear: I don’t do it at all."),
- ("A period can be wider","Continuous is what’s happening right now, this minute. But we can make the period wider: this hour, today (<i>Today I’m working a lot. I have six lessons.</i>), this week (<i>This week I’m working a lot.</i>), these days (<i>Now I’m working a lot: it’s the end of the year.</i>). <b>Our life is made of periods, and we show these periods with the continuous.</b>"),
- ("Routine or period?","<i>I work a lot</i> = today, tomorrow, in a month: it’s your routine, you’re a person who works a lot.<br><i>This week I’m working a lot</i> = just this piece of time inside your life."),
- ("Why not “I’m having a dog”?","<i>I’m having a lesson / breakfast</i>: here <i>have</i> is part of an expression, an action that starts and finishes. But having a dog, a phone or a habit isn’t something you quickly start and finish. It’s a state, so: <i>I have a dog.</i>"),
- ("Why grammar matters","Words are the bricks. Grammar is the plan of the house: it tells you where everything goes. And grammar gives meaning: the same words in a different tense tell a different story.")]
-ex_html='<div class="box"><b>How we explained it on Tuesday</b><div class="read" style="margin-top:8px">'+"".join(f"<p><b>{i}. {h}.</b><br>{t}</p>" for i,(h,t) in enumerate(EXPL,1))+'</div></div>'
+from rule31 import RULE
 S.append(("Meaning","Why two tenses?","13 min",left("Think about meaning","Ask yourself","",[
  "Is it my routine, how it is in general?","Or is it a period that will change?","What does the other person understand without extra words?","What would they ask me?"]),
- T("1","Read the explanation from our lesson on Tuesday aloud, point by point. After each point, give me one example from your own life.")+ex_html+ta("n1","My examples")+
+ T("1","Read the rule aloud, block by block. After each block, give me one example from your own life.")+RULE+ta("n1","My examples")+
  T("1A","What does each sentence tell the listener? What would they ask? Write it in your own words.")+
  "".join(f'<div class="row"><span class="w">{l})</span><b>{t}</b><br>{ta("n1a_"+l,"The listener understands … They would ask …")}</div>' for l,t in [("a","“I’m not wearing jeans.”"),("b","“I don’t wear jeans.”"),("c","“These days I’m working a lot.”"),("d","“I work a lot.”")])+
  T("1B","Change the tense. What changes in the meaning? Explain.")+
