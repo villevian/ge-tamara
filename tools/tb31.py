@@ -1,0 +1,154 @@
+from tblib import *
+PG="class-1a-2026-12-31.html"
+def on(s,n): return f'<p><a href="{U}{PG}#{s}" target="_blank" rel="noopener">▶ Exercise {n} on her page (step {s})</a></p>'
+P=[]
+P.append(("0–5","Hello and today’s plan",0,"Feedback 29.12",[ex("0","Before the first task","<p>No homework was due today (the feedback for 29.12 says: “There’s nothing you have to do before Thursday”), so don’t ask about homework. Open her lesson page and the yellow 🎯 Use today box.</p>"+f'<p><a href="{U}{PG}#use-today" target="_blank" rel="noopener">▶ Use today box on her page</a></p>','''
+T:Hi Tamara! Happy New Year’s Eve! How are you today?
+S:Fine, thanks. A bit tired…
+T:So, what are you doing today? Are you cooking? Are you going out tonight?
+S:I’m… / We’re staying at home…
+T:And what do you usually do on the thirty-first? Every year, I mean.
+S:Usually we…
+T:Did you notice what we just did? “What are you doing today?” and “What do you usually do?” That’s exactly our topic. On Tuesday we started it: I don’t wear jeans, or I’m not wearing jeans. Today we take it slowly, with a lot of examples.
+T:Here’s the plan. First the rule and short examples. Then three short dialogues that we read together. Then we fix some of your sentences from Tuesday. And at the end you tell me about your normal week and your holiday week.
+N:🎯 <b>Use today.</b> Point at the yellow box at the top of her page.
+T:Look at the yellow box: ten phrases. Every time you really use one, tick it. I’ll count too. Our goal is six or more. Deal?
+S:Deal!''',"She knows the plan and the goal: six phrases from the box.","The New Year’s Eve questions show the contrast naturally before any rule.",[])]))
+P.append(("5–15","Always, or just for now?",1,"Feedback 29.12: pattern 1",[
+ex("Look closer","The rule on the left","<p>Four cards: present simple = always or a habit; present continuous = now or just for this period; the test “Will it still be true next year?”; states stay simple.</p>"+on(1,"rule cards"),'''
+T:Open step 1. Read the first two cards aloud, please.
+S:Present simple: it’s always like this… Present continuous: it’s happening now…
+T:So: “I don’t wear jeans.” What does it mean about my life?
+S:You never wear jeans.
+T:And “I’m not wearing jeans”?
+S:Only today. Now you’re wearing something else.
+T:Exactly. Here’s a test you can use every time: will it still be true next year? Yes, simple. Only now, this week? Am, is, are plus -ing.
+N:Say it slowly. Give one more example of your own: “I drink tea. But this week I’m drinking coffee, because I’m so tired!”''',"She can say the rule in her own words.","She asked for slow work with many examples, so the rule comes first and short.",[]),
+ex("1A","Always or just for now? Choose. Then say why.",L("a) I don’t wear jeans. → "+A("always"),"b) I’m not wearing jeans. → "+A("just for now"),"c) She works from home. → "+A("always"),"d) She’s working from home this month. → "+A("just for now"),"e) We’re staying with my mum over the holidays. → "+A("just for now"),"f) We stay with my mum every summer. → "+A("always"),"g) He’s reading Harry Potter in English. → "+A("just for now"),"h) He reads for twenty minutes before bed. → "+A("always"))+on(1,"1A"),'''
+T:Now 1A. Read a) and choose: always or just for now?
+S:Always.
+T:Why?
+S:Because it’s present simple. It’s a habit.
+T:Good. Go on, and tell me the word that helped you each time.
+S:d) Just for now, because of “this month”. e) Just for now, “over the holidays”…
+T:Look at g). He’s reading Harry Potter. Is he reading at this second?
+S:Maybe not.
+T:Right! Continuous can mean “this period of my life”, not only this second. Like: I’m learning to drive.
+N:If she chooses wrong, ask the test question: “Will it still be true next year?”''',"She chooses by meaning and names the time word.","Pairs of almost the same sentences make the difference visible.",[]),
+ex("1B","Make it true for you: one sentence about always, one about just for now.","<p>"+A("Open. e.g. I usually get up at six, but this week I’m sleeping till nine.")+"</p>"+on(1,"1B"),'''
+T:Now about you. Choose one thing, for example getting up, cooking or work. Tell me what you always do and what you’re doing just for now.
+S:I usually get up at six, but this week I’m sleeping till nine.
+T:Lucky you! Another one, about cooking or food.
+S:I usually cook… but these days I’m…
+N:🎯 If she says “usually” and “these days”, point at the box: “Tick them!”
+N:If she says “I am usually get up”, say: “Usually is always, so…?” and wait.''',"Two true sentences about her own life.","Personal examples stick better than book sentences.",[]),
+ex("1C","States stay simple. Choose the right form.",L("a) I "+A("have")+" a cat.","b) We "+A("’re having")+" lunch. Can I call you back?","c) I "+A("understand")+" what you mean.","d) I "+A("don’t know")+" the answer, sorry.","e) She "+A("needs")+" a new phone. Hers broke yesterday.","f) This soup "+A("tastes")+" amazing!")+on(1,"1C"),'''
+T:Now the tricky part. On Tuesday you said: “I’m having a cat right now.” Can you finish having a cat in five minutes?
+S:No!
+T:So it isn’t an action. It’s a state. States stay simple, even right now. Do 1C.
+S:a) have, because it’s a state. b) we’re having, because lunch is an action…
+T:Perfect. Look at f). Can you say “This soup is tasting amazing”?
+S:No, tastes.
+T:Right, because it’s a quality. But a cook can say: “I’m tasting the soup” – that’s an action with a spoon.''',"She keeps have, know, need, understand and taste simple.","This was her own mistake on Tuesday.",[])]))
+P.append(("15–25","Three short dialogues",2,"Tuesday: “Valentyna will give reading dialogues”",[
+ex("2A","A · On the phone, 31 December (Olivia and Ethan)",L("1 What "+A("are you doing")+"?","2 I "+A("’m cooking")+" a huge dinner for tonight.","3 We "+A("’re having")+" twelve guests tonight.","4 Twelve! "+A("Do you always celebrate")+" at home?","5 Not as a rule. We usually "+A("go")+" to my sister’s,","6 but this year she "+A("’s staying")+" in Spain.","7 Lucky her! I "+A("’m not doing")+" anything special tonight.","8 Then come over! We "+A("need")+" someone to help with the dessert.")+on(2,"2A"),'''
+T:Open step 2. Three short dialogues. First fill in the verbs in dialogue A, then we read it in roles. You’re Olivia, I’m Ethan.
+N:Give her two minutes. Don’t help. Then check with the Check answers button.
+T:Let’s check. Number 3: “We’re having twelve guests.” Why not “we have”?
+S:Because it’s an event, not owning.
+T:Exactly. And 6, “this year she’s staying”. Which words help?
+S:This year.
+T:Now let’s read. You start: “Hi! What are you doing?”
+S:(reads Olivia)
+N:🎯 “Not as a rule” is in the box. When she reads it, say: “Tick!”''',"She chooses the form in a real conversation.","Dialogues show the grammar the way people really speak.",[]),
+ex("2B","B · At work (Lauren and Mark)",L("1 "+A("Are you sleeping")+" badly these days?","2 We "+A("’re moving")+" offices this month,","3 so I "+A("’m working")+" late every day.","4 Normally you "+A("leave")+" at five, right?","5 I "+A("hate")+" working late, but it’s only for two weeks.","6 The new office "+A("looks")+" nice,","7 but I "+A("don’t understand")+" the new booking system. I’m totally baffled.")+on(2,"2B"),'''
+T:Dialogue B. Fill it in, then you’re Mark.
+T:Look at 3: “I’m working late every day.” Every day is a habit, no? Why continuous?
+S:Because it’s only this month.
+T:Yes! “Every day, but only for now” is continuous. And 5: “I hate working late”. Why not “I’m hating”?
+S:Hate is a state.
+T:Great. And the last word: “baffled”. Do you remember it from Tuesday?
+S:Very confused.
+N:🎯 baffled is in the box.''',"She sees that a time period, not the word “every”, decides.","This is the hardest part of the topic, so we show it in a story.",[]),
+ex("2C","C · About a series (Hannah and Chris)",L("1 "+A("Are you watching")+" anything good at the moment?","2 I "+A("watch")+" one episode every evening. (I’m watching is possible too)","3 It’s mediocre. The plot "+A("doesn’t make")+" sense,","4 So why "+A("are you still watching")+" it?","5 Because my wife "+A("loves")+" it!","6 She "+A("thinks")+" it’s a masterpiece.")+on(2,"2C"),'''
+T:Last one, about a series. It reminds me of your film with the aliens! Fill it in, then you’re Chris.
+S:(fills in, reads)
+T:Why “she thinks”, not “she’s thinking”?
+S:Because it’s her opinion.
+T:Right. We’ll look at think in a minute. Have you ever watched something mediocre just because somebody else loved it?
+S:Yes…
+N:🎯 Listen for mediocre and I can’t wrap my head around it.''',"Three dialogues, three situations: home, work, free time.","She asked for reading dialogues on Tuesday.",[]),
+ex("2D","Read each dialogue with me. Change one detail so it’s about you.","<p>"+A("Open. e.g. We usually stay at home, but this year we’re going to friends.")+"</p>"+on(2,"2D"),'''
+T:Choose one dialogue. Read your part again, but change one detail so it’s true for you.
+S:We usually stay at home, but this year we’re going to our friends…
+T:Nice change! Is that true?
+S:Yes…
+N:If time is short, do 2D with one dialogue only.''',"She turns the text into her own story.","Personalising is where the grammar becomes hers.",[])]))
+P.append(("25–33","Verbs with two meanings",3,"Tuesday: I’m having a cat",[
+ex("3A","Choose the right form.",L("a) "+A("I think")+" it’s a good idea. (opinion)","b) "+A("I’m thinking")+" about learning Swedish properly. (considering)","c) "+A("I’m seeing")+" my dentist on Monday. (meeting)","d) Oh, "+A("I see")+". That makes sense now. (understand)","e) We "+A("’re having")+" a great time here! (experience)","f) Why "+A("are you looking")+" at me like that? (action)")+on(3,"3A"),'''
+T:Open step 3. Some verbs can do two jobs. Read the cards on the left. Which pair surprises you?
+S:See. I’m seeing my dentist.
+T:Yes, that’s a plan, a meeting. And “I see” means “I understand”. Do 3A.
+S:a) I think, it’s an opinion. b) I’m thinking, because it’s about…
+T:Good. Now give me one sentence with “I’m thinking about” for 2027.
+S:I’m thinking about…
+N:If she mixes them up, ask: “Opinion or action?”''',"She uses think, have, see and look in two ways.","These verbs explain why “I’m having a cat” is wrong but “I’m having lunch” is right.",[]),
+ex("3B","Answer with the verbs from the box.",L("What do you think about New Year’s resolutions?","What are you thinking about doing in 2027?","Who are you seeing during the holidays?","Are you having a good holiday so far?")+"<p>"+A("Open. e.g. I think they’re a bit silly. I’m thinking about taking up yoga.")+"</p>"+on(3,"3B"),'''
+T:Now real questions. What do you think about New Year’s resolutions?
+S:I think…
+T:And what are you thinking about doing in 2027?
+S:I’m thinking about…
+T:Who are you seeing during the holidays?
+S:I’m seeing my…
+T:Are you having a good holiday so far?
+S:Yes, I’m having…
+N:🎯 Count her phrases from the box so far. If she has three or more, tell her.''',"The two meanings come out in her own answers.","Questions force the right form without a gap-fill.",[])]))
+P.append(("33–43","Fix my sentences",4,"Feedback 29.12: What to work on",[
+ex("4","These sentences are from our lesson on Tuesday. Write the correct sentence. The reason is next to each one.",L("a) I’m having a cat right now. → "+A("I have a cat."),"b) Maybe people just saving pictures. → "+A("Maybe people just save pictures."),"c) They are not showing so much emotions. → "+A("They don’t show so many emotions."),"d) It’s very long movies. → "+A("They’re very long movies."),"e) We go on concerts at least twice a year. → "+A("We go to concerts at least twice a year."),"f) How to say “збагнути”? → "+A("How do you say “збагнути”?"),"g) She sitted next to me. → "+A("She sat next to me."),"h) I’m not understanding the end of the film. → "+A("I don’t understand the end of the film."))+on(4,"4"),'''
+T:Open step 4. These are your sentences from Tuesday. You did very well on Tuesday, and these are the small things that are left. Correct them, and read the reason next to each one.
+N:Give her four minutes. Then check together.
+T:Let’s go through them. Read your correct sentence and tell me why.
+S:a) I have a cat, because have is a state…
+T:Yes. Number c) has two things to fix. What are they?
+S:Don’t show, because it’s in general. And many emotions.
+T:Perfect. And f): you need this sentence every lesson. Say it to me now: How do you say…?
+S:How do you say “збагнути”?
+T:“To grasp”, or “to wrap your head around”. You know that already!
+N:🎯 How do you say …? and at least twice a week are in the box.
+N:After the check, say each correct sentence once more quickly, as a drill. She repeats.''',"Her own patterns, now correct, with the reason.","Mistakes that she made herself are the most useful to fix.",[])]))
+P.append(("43–55","Usually, but this week …",5,"Tuesday: tend to, at least twice a week",[
+ex("5A","Your normal week and your holiday week: choose four topics.","<p>Topics: get up · work or study · cook · watch · read · do sport · see friends · go to bed · speak English · go out</p><p>"+A("Open. e.g. Usually I get up at six because I start work at eight. This week I’m sleeping till nine and I’m not checking my emails at all!")+"</p>"+on(5,"5A"),'''
+T:Open step 5. Choose four topics. For each, tell me what you usually do and what you’re doing this week. I’ll ask questions.
+S:Usually I get up at six, but this week I’m sleeping till nine.
+T:And do you feel better?
+S:Yes…
+T:What about cooking? Do you cook every day?
+S:Not as a rule. Usually… but this week I’m cooking a lot, because…
+T:And English? How often do you usually speak English?
+S:At least twice a week…
+N:🎯 Write down her sentences, don’t correct now. If she avoids a box phrase, say once: “Can you say that with a phrase from the box?”''',"Longer answers with both forms in one story.","This is where the grammar becomes speaking, not exercises.",["What are you reading these days?","Is there anything you’re not doing this week that you usually do?","What do you miss about your normal week?"]),
+ex("5B","Phone call, 31 December. She calls you.","<p><b>Her role:</b> ask what you’re doing, tell you what people usually do in Sweden on New Year’s Eve and what she’s doing this year.</p><p><b>Your role:</b> you’re cooking and the music is loud; you usually celebrate with friends, but this year you’re staying with your mum.</p>"+on(5,"5B"),'''
+T:Now a phone call. It’s the thirty-first. You call me. Ready? Ring ring!
+S:Hi Valentyna! What are you doing?
+T:Hi! I’m cooking, and my son is playing music very loud. Sorry! What are you doing?
+S:I’m… We’re…
+T:What do Swedes usually do on New Year’s Eve?
+S:They usually watch fireworks…
+T:And you? Are you going out this year?
+S:No, this year we’re staying at home…
+T:Lovely! Now we swap: I call you.
+N:Then read back two of her sentences and let her upgrade them with a box phrase.''',"She uses both forms in a natural, fast conversation.","A phone call on New Year’s Eve is a real situation today.",[])]))
+P.append(("55–60","One minute, no notes",6,"everything",[
+ex("6","A. One minute: my normal life and my holiday life. B. What can you do better? C. Exit task: three sentences, one with each form and a state verb.","<p>"+A("Open. A strong answer has usually, at the moment / these days, this week I’m …-ing and one state verb used correctly.")+"</p>"+on(6,"6A–6C"),'''
+T:Last one. One minute, no notes: my normal life and my holiday life. Go!
+S:Usually I… but this week I’m…
+N:Write down her three best sentences and one thing to fix, word for word.
+T:Your best sentences were: … And one small thing: … Can you say it again?
+S:(says it correctly)
+T:Now the exit task: write three sentences. One that is always true, one that is true just for now, and one with a state verb.
+S:I usually go to bed late. This week I’m reading a lot. I have a cat.
+T:Lovely. Now count your ticks in the box. How many phrases did you use today?
+S:Seven!
+T:Brilliant! Your holiday homework is on your page: short dialogues, ten minutes a day, one for each day. Your feedback will be there too.
+T:I’m on holiday until the eleventh, and I’ll write to you about our next lesson. Thank you, Tamara. Happy New Year! Bye!''',"She leaves with her own sentences and knows what to do in the holidays.","Ending with a count shows her progress clearly.",[])]))
+tb({"num":"1A · 31 Dec","tag":"Thursday 31 December · 11:00 Kyiv (10:00 Sweden) · 60 min","h1":"I don’t wear jeans, or I’m not wearing jeans?","file":"tb-1a-2026-12-31.html","page":PG,"lead":"Present simple or present continuous, slowly and with many examples, as you planned on 29.12. Her page has a 🎯 Use today box with ten phrases.","out":["say what is always true and what is just for now","keep state verbs simple","use think, have, see, look in two ways","talk about her normal week and this week"],"idea":"<p><b>The idea of the lesson.</b> Rule first, then many short examples, then dialogues, then her own sentences. No homework was due today, so don’t ask about it. Every exercise has a link to its place on her page.</p><p>🎯 <b>Use today:</b> she ticks a box phrase every time she says one; you count too. Goal: six of ten. If she goes around a phrase, say once: “Can you say that with the phrase from the box?”</p>"+LEX},P)
